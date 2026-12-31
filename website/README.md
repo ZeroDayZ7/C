@@ -1,6 +1,6 @@
 # Strona książki C
 
-Statyczny landing page zbudowany w HTML, CSS i JavaScript — bez frameworków, procesu budowania i zależności npm.
+Statyczny landing page zbudowany w HTML, CSS i JavaScript — bez frameworków i zależności npm.
 
 ## Podgląd lokalny
 
@@ -12,4 +12,6 @@ Otwórz `index.html` w przeglądarce. Strona korzysta z istniejących materiał�
 
 ## Publikacja przez GitHub Actions
 
-Workflow powinien udostępnić HTML, CSS i JavaScript z tego katalogu oraz uwzględnić trzy pliki z katalogu głównego. Odnośniki do nich używają ścieżek `../`, dlatego publikowany artefakt musi zachować ten układ albo workflow powinien odpowiednio zmienić ścieżki przy spłaszczaniu strony do katalogu głównego artefaktu. Nie publikuj wyłącznie zawartości `website/` bez materiałów, do których strona prowadzi. Sam PDF pozostaje w głównym katalogu repozytorium — nie utrzymujemy drugiej kopii źródłowej.
+Workflow z `.github/workflows/deploy-pages.yml` publikuje stronę po pushu na główną gałąź `master`. Przygotowuje artefakt z zawartości `website/`, dokłada do niego okładkę, schemat i PDF z katalogu głównego oraz dostosowuje ścieżki do publikacji. Oryginalny PDF pozostaje w katalogu głównym repozytorium — nie utrzymujemy drugiej kopii źródłowej.
+
+W ustawieniach repozytorium wybierz **Settings → Pages → Build and deployment → Source: GitHub Actions**. Workflow używa środowiska `github-pages`, oficjalnych akcji przypiętych do pełnych SHA i ograniczonych uprawnień.

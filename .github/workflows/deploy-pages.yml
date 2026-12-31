@@ -1,0 +1,88 @@
+name: Deploy static site to GitHub Pages
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Assemble static site
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          test -s website/index.html
+          test -d website/css
+          test -d website/js
+          test -d website/assets
+          test -s cover.png
+          test -s "Schemat kompilacji programu w C.png"
+          test -s c-embedded.pdf
+
+          mkdir -p _site
+          cp website/index.html _site/index.html
+          cp -R website/css website/js website/assets _site/
+          cp cover.png _site/cover.png
+          cp "Schemat kompilacji programu w C.png" "_site/Schemat kompilacji programu w C.png"
+          cp c-embedded.pdf _site/c-embedded.pdf
+
+          python3 - <<'PY'
+          from pathlib import Path
+
+          page = Path("_site/index.html")
+          html = page.read_text(encoding="utf-8")
+          replacements = {
+              "../c-embedded.pdf": "c-embedded.pdf",
+              "../cover.png": "cover.png",
+              "../Schemat%20kompilacji%20programu%20w%20C.png": "Schemat%20kompilacji%20programu%20w%20C.png",
+          }
+          for old, new in replacements.items():
+              if old not in html:
+                  raise SystemExit(f"Expected local asset path was not found: {old}")
+              html = html.replace(old, new)
+
+          page.write_text(html, encoding="utf-8")
+          PY
+
+          test -s _site/index.html
+          test -s _site/cover.png
+          test -s "_site/Schemat kompilacji programu w C.png"
+          test -s _site/c-embedded.pdf
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

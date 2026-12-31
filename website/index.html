@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111411">
-  <meta name="description" content="Bezpłatna książka techniczna o języku C — od pierwszego programu do programowania systemów wbudowanych.">
-  <title>C / THE LANGUAGE — Nauka C od podstaw do Embedded</title>
+  <meta name="description" content="Rozwijany na bieżąco projekt edukacyjny. Autor uczy się C i Embedded, a kolejne materiały publikuje w bezpłatnej książce PDF.">
+  <title>C / THE LANGUAGE — Projekt nauki C i Embedded</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
@@ -26,6 +26,7 @@
         <a href="#ksiazka">O książce</a>
         <a href="#podglad">Podgląd</a>
         <a href="#plan">Plan nauki</a>
+        <a href="#postep">Postęp projektu</a>
         <a class="nav-cta" href="#pobierz">Pobierz PDF <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -35,13 +36,13 @@
     <section class="hero section" id="top" aria-labelledby="hero-title">
       <div class="hero-grid container">
         <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="status-dot"></span> Otwarta książka techniczna <span class="eyebrow-line"></span></p>
+          <p class="eyebrow"><span class="status-dot"></span> Projekt edukacyjny w trakcie tworzenia <span class="eyebrow-line"></span></p>
           <p class="hero-kicker">C / THE LANGUAGE</p>
           <h1 id="hero-title">Nauka C.<br><span>Od podstaw</span><br>do Embedded.</h1>
-          <p class="hero-description">Zrozum język, pamięć i sprzęt. Praktyczna ścieżka od pierwszego programu w C do fundamentów programowania systemów wbudowanych.</p>
+          <p class="hero-description">Autor równolegle uczy się języka C i Embedded, rozwija swoją wiedzę i dokumentuje ją w kolejnych rozdziałach. To otwarty zapis nauki — nie ukończona publikacja ekspercka.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="../c-embedded.pdf" download>
-              <span class="button-icon" aria-hidden="true">↓</span> Pobierz książkę <span class="button-meta">PDF · bezpłatnie</span>
+              <span class="button-icon" aria-hidden="true">↓</span> Pobierz aktualny PDF <span class="button-meta">bezpłatnie</span>
             </a>
             <a class="text-link" href="#ksiazka">Poznaj zawartość <span aria-hidden="true">↓</span></a>
           </div>
@@ -68,8 +69,8 @@
           <h2 id="intro-title">Nie tylko naucz się pisać C.<br><span>Zrozum, co robi komputer.</span></h2>
         </div>
         <div class="intro-body reveal">
-          <p class="lead">C daje bezpośredni kontakt z tym, jak program współpracuje z pamięcią i procesorem. Ta książka prowadzi przez te zagadnienia krok po kroku — bez zakładania, że znasz już embedded.</p>
-          <p>Zaczynamy od narzędzi i składni. Potem zaglądamy do reprezentacji danych, wskaźników, kompilacji oraz architektury mikrokontrolera. Po drodze uczysz się odróżniać reguły standardu C od szczegółów konkretnej platformy.</p>
+          <p class="lead">C daje bezpośredni kontakt z tym, jak program współpracuje z pamięcią i procesorem. Materiały powstają wraz z nauką autora — od podstaw, z miejscem na poprawki i kolejne odkrycia.</p>
+          <p>Kolejne rozdziały dokumentują poznawane narzędzia, składnię, reprezentację danych, wskaźniki i kompilację. Równolegle rozwijana jest perspektywa embedded: od architektury mikrokontrolera po pracę ze sprzętem.</p>
           <a class="underlined-link" href="#plan">Zobacz ścieżkę nauki <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -145,15 +146,50 @@
       </div>
     </section>
 
+    <section class="project-progress section" id="postep" aria-labelledby="progress-title">
+      <div class="container">
+        <div class="section-heading progress-heading reveal">
+          <p class="eyebrow">04 / STATUS PROJEKTU</p>
+          <h2 id="progress-title">Uczymy się.<br><span>Dokumentujemy. Rozwijamy.</span></h2>
+          <p>To projekt edukacyjny tworzony na bieżąco. Autor uczy się C i Embedded, sprawdza swoją wiedzę w praktyce i zapisuje wnioski w następnych materiałach. Wróć po aktualizacje — plan i treść będą rosły razem z projektem.</p>
+        </div>
+
+        <div class="progress-panel reveal">
+          <div class="progress-panel-top">
+            <p class="progress-status"><span class="status-dot"></span> AKTUALNIE: FUNDAMENTY C</p>
+            <span class="progress-label">RÓWNOLEGLE: PIERWSZE TEMATY EMBEDDED</span>
+          </div>
+          <div class="progress-stats">
+            <div class="progress-stat"><strong>69</strong><span>rozdziałów w docelowej mapie nauki</span></div>
+            <div class="progress-stat"><strong>25</strong><span>podrozdziałów oznaczonych w mapie jako istniejące</span></div>
+            <div class="progress-stat"><strong>7</strong><span>osobnych plików lekcji z zakresu 1.2–2.4</span></div>
+          </div>
+          <div class="progress-meter-wrap">
+            <div class="progress-meter-heading"><span>Oznaczone podrozdziały w mapie</span><strong>25 / 653 · 3,8%</strong></div>
+            <div class="progress-meter" role="progressbar" aria-label="Podrozdziały oznaczone jako istniejące w mapie nauki" aria-valuemin="0" aria-valuemax="100" aria-valuenow="3.8"><span></span></div>
+            <p>Licznik odzwierciedla wyłącznie znaczniki „ISTNIEJE” w mapie. Nie oznacza ukończenia ani eksperckiej weryfikacji materiałów.</p>
+          </div>
+        </div>
+
+        <div class="development-plan" aria-label="Plan dalszego rozwoju książki">
+          <article class="development-step is-current reveal"><span class="development-index">TERAZ / 01</span><h3>Budowanie podstaw C</h3><p>Porządkowanie materiałów o narzędziach, typach, składni i pracy z pamięcią.</p><span class="development-state">ETAP BIEŻĄCY</span></article>
+          <article class="development-step reveal"><span class="development-index">NASTĘPNIE / 02</span><h3>Program, kompilacja, narzędzia</h3><p>Rozwijanie tematów funkcji, procesu budowania, debugowania, testów i architektury programu.</p></article>
+          <article class="development-step reveal"><span class="development-index">DALEJ / 03</span><h3>Sprzęt i firmware</h3><p>Stopniowe przejście do mikrokontrolerów, peryferiów, komunikacji, RTOS i projektów praktycznych.</p></article>
+        </div>
+
+        <a class="underlined-link follow-link" href="https://github.com/ZeroDayZ7/C" target="_blank" rel="noreferrer">Śledź repozytorium i wracaj po nowe materiały <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
     <section class="download section" id="pobierz" aria-labelledby="download-title">
       <div class="container download-panel reveal">
         <div class="download-decoration" aria-hidden="true">C</div>
         <div class="download-content">
-          <p class="eyebrow"><span class="status-dot"></span> TWOJA DROGA DO EMBEDDED ZACZYNA SIĘ TUTAJ</p>
+          <p class="eyebrow"><span class="status-dot"></span> PROJEKT ROŚNIE Z KAŻDYM ROZDZIAŁEM</p>
           <h2 id="download-title">Zacznij od<br><span>pierwszej linijki.</span></h2>
-          <p>Bezpłatna książka w języku polskim. Pobierz PDF i ucz się we własnym tempie.</p>
-          <a class="button button-primary" href="../c-embedded.pdf" download><span class="button-icon" aria-hidden="true">↓</span> Pobierz książkę <span class="button-meta">PDF · bezpłatnie</span></a>
-          <span class="download-note">Plik PDF znajduje się w głównym katalogu repozytorium.</span>
+          <p>Bezpłatny, rozwijany na bieżąco materiał po polsku. Pobierz aktualny PDF i ucz się razem z projektem.</p>
+          <a class="button button-primary" href="../c-embedded.pdf" download><span class="button-icon" aria-hidden="true">↓</span> Pobierz aktualny PDF <span class="button-meta">bezpłatnie</span></a>
+          <span class="download-note">To wersja robocza, która będzie uzupełniana wraz z kolejnymi rozdziałami.</span>
         </div>
         <div class="download-side" aria-hidden="true"><span>int main(void)</span><span>{</span><span class="indent">return 0;</span><span>}</span><span class="side-cursor"></span></div>
       </div>

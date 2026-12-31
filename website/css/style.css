@@ -136,6 +136,35 @@ h2 { margin-bottom: 0; font-size: clamp(36px, 4vw, 52px); font-weight: 500; line
 .roadmap-step p { margin: 0; color: #939d91; font-size: 11px; }
 .step-range { padding-left: 10px; }
 
+.project-progress { border-top: 1px solid #252c25; background: #111511; }
+.progress-heading { display: grid; grid-template-columns: 1fr .68fr; column-gap: 80px; align-items: end; margin-bottom: 42px; }
+.progress-heading .eyebrow { grid-column: 1 / -1; }
+.progress-heading h2 { max-width: 600px; }
+.progress-heading > p:last-child { margin: 0 0 4px; color: var(--muted); font-size: 13px; }
+.progress-panel { padding: 26px 29px 23px; border: 1px solid #354134; background: #161c16; }
+.progress-panel-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid #303a30; }
+.progress-status { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--accent); font: 500 10px var(--mono); letter-spacing: .11em; }
+.progress-label { color: #899487; font: 9px var(--mono); letter-spacing: .09em; }
+.progress-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-block: 24px 22px; }
+.progress-stat { display: flex; flex-direction: column; gap: 6px; }
+.progress-stat strong { color: var(--text); font: 500 38px/.95 var(--display); letter-spacing: -.06em; }
+.progress-stat span { max-width: 230px; color: #98a193; font-size: 11px; line-height: 1.55; }
+.progress-meter-wrap { padding-top: 18px; border-top: 1px solid #303a30; }
+.progress-meter-heading { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 10px; color: #aeb8aa; font-size: 10px; }
+.progress-meter-heading strong { color: var(--accent); font: 10px var(--mono); }
+.progress-meter { height: 5px; overflow: hidden; background: #303a30; }
+.progress-meter span { display: block; width: 3.8%; height: 100%; background: var(--accent); }
+.progress-meter-wrap > p { margin: 9px 0 0; color: #788474; font-size: 10px; }
+.development-plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 18px; }
+.development-step { position: relative; min-height: 185px; padding: 20px 19px; border: 1px solid #2b332c; background: #151a16; }
+.development-step.is-current { border-color: #566d49; background: linear-gradient(145deg, #1b2419, #151a16 72%); }
+.development-index { color: #8b9785; font: 9px var(--mono); letter-spacing: .08em; }
+.development-step.is-current .development-index { color: var(--accent); }
+.development-step h3 { margin: 19px 0 8px; font-size: 16px; font-weight: 500; }
+.development-step p { margin: 0; color: #929d8f; font-size: 11px; line-height: 1.6; }
+.development-state { position: absolute; right: 12px; bottom: 12px; color: #b6f36b; font: 8px var(--mono); letter-spacing: .08em; }
+.follow-link { margin-top: 24px; }
+
 .download { padding-block: 95px; }
 .download-panel { position: relative; display: grid; min-height: 365px; grid-template-columns: 1.1fr .9fr; align-items: center; overflow: hidden; border: 1px solid #3b4b37; background: radial-gradient(ellipse at 80% 80%, rgb(91 145 63 / 18%), transparent 53%), #171e17; }
 .download-content { position: relative; z-index: 1; padding: 53px 60px; }
@@ -171,6 +200,7 @@ h2 { margin-bottom: 0; font-size: clamp(36px, 4vw, 52px); font-weight: 500; line
   .hero-code { left: -34%; font-size: 9px; }
   .cover-caption { right: -29px; font-size: 7px; }
   .intro-layout, .roadmap-layout { gap: 52px; }
+  .progress-heading { column-gap: 36px; }
   .preview-grid { grid-template-columns: 1fr 1fr; }
   .preview-card:last-child { grid-column: 1 / -1; }
   .preview-card:last-child .type-sample { min-height: 185px; }
@@ -217,6 +247,16 @@ h2 { margin-bottom: 0; font-size: clamp(36px, 4vw, 52px); font-weight: 500; line
   .preview-card:last-child { grid-column: auto; }
   .code-window pre { min-height: 175px; }
   .roadmap-layout { grid-template-columns: 1fr; gap: 35px; }
+  .progress-heading { grid-template-columns: 1fr; gap: 16px; }
+  .progress-heading .eyebrow { grid-column: auto; margin-bottom: 3px; }
+  .progress-panel { padding: 20px 17px; }
+  .progress-panel-top { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .progress-stats { gap: 15px; padding-block: 20px; }
+  .progress-stat strong { font-size: 31px; }
+  .progress-stat span { font-size: 10px; }
+  .progress-meter-heading { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .development-plan { grid-template-columns: 1fr; }
+  .development-step { min-height: 155px; }
   .roadmap-intro > p:not(.eyebrow) { margin-block: 18px; }
   .roadmap-total { max-width: 230px; }
   .roadmap-step { grid-template-columns: 26px 1fr; gap: 9px; padding-block: 15px; }
