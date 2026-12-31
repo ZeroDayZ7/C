@@ -1,0 +1,11160 @@
+![Okładka książki](./cover.png)
+
+<div style="page-break-after: always;"></div>
+
+# Kolejność realizacji materiałów
+
+| Etap | Zakres          | Cel                                                            |
+| ---- | --------------- | -------------------------------------------------------------- |
+| 1    | Rozdziały 1–10  | Solidne opanowanie języka C                                    |
+| 2    | Rozdziały 11–15 | Kompilacja, linker, zaawansowane C, biblioteka, testy          |
+| 3    | Rozdziały 16–19 | Reprezentacja danych, elektronika, CPU i dokumentacja          |
+| 4    | Rozdziały 20–29 | Bare-metal i podstawowe peryferia MCU                          |
+| 5    | Rozdziały 30–34 | Komunikacja sprzętowa                                          |
+| 6    | Rozdziały 35–39 | Architektura firmware, niezawodność, pamięć trwała, bootloader |
+| 7    | Rozdziały 40–42 | RTOS i FreeRTOS                                                |
+| 8    | Rozdziały 43–45 | Konkretne architektury i platformy                             |
+| 9    | Rozdziały 46–50 | Sieci, IoT, bezpieczeństwo i jakość                            |
+| 10   | Rozdziały 51–56 | Optymalizacja, narzędzia, workflow i CI/CD                     |
+| 11   | Rozdziały 57–59 | Projekty praktyczne i laboratoria                              |
+| 12   | Rozdziały 60–69 | Specjalizacje, słownik i materiały referencyjne                |
+
+## Zasady przygotowywania kolejnych lekcji
+
+Każdy przyszły plik powinien – odpowiednio do tematu – zawierać:
+
+1. **Cel lekcji** – czego nauczysz się po jej ukończeniu.
+2. **Wyjaśnienie pojęć** – od intuicji do precyzyjnej definicji.
+3. **Składnię i reguły języka** – jeśli temat dotyczy C.
+4. **Przykłady kodu** – kompletne, czytelne i możliwe do skompilowania, o ile nie są zależne od sprzętu.
+5. **Wyjaśnienie kodu** – co robi każda istotna instrukcja i dlaczego.
+6. **Perspektywę embedded** – gdzie i po co wykorzystuje się dane zagadnienie w firmware.
+7. **Pułapki i błędy** – szczególnie UB, błędy pamięci, wyścigi i problemy sprzętowe.
+8. **Zależności platformowe** – wyraźne wskazanie, co jest standardem C, a co zależy od MCU, kompilatora lub SDK.
+9. **Ćwiczenia** – od prostych do trudniejszych.
+10. **Podsumowanie** – najważniejsze reguły i pojęcia.
+11. **Pytania kontrolne** – sprawdzenie zrozumienia.
+12. **Mini-projekt** – jeśli temat nadaje się do praktycznego zastosowania.
+
+## Ważne rozróżnienia, które mają być zachowane w całym kursie
+
+- **C standard** – co gwarantuje język.
+- **Compiler/toolchain** – co zapewnia konkretny kompilator i linker.
+- **Architecture** – co wynika z CPU i ABI.
+- **MCU vendor** – co wynika z konkretnego mikrokontrolera.
+- **SDK/HAL/RTOS** – co zapewnia biblioteka lub system.
+- **Board** – co wynika ze schematu i połączeń konkretnej płytki.
+
+Nie należy przedstawiać przykładu dla jednego mikrokontrolera jako uniwersalnej reguły dla całego embedded.
+
+---
+
+## Docelowy rezultat nauki
+
+Po przejściu głównej ścieżki powinieneś umieć:
+
+- pisać poprawny, czytelny i bezpieczny kod C;
+- rozumieć wskaźniki, pamięć, stos, stertę i reprezentację danych;
+- analizować kompilację, pliki obiektowe, symbole i linker script;
+- czytać datasheet i reference manual;
+- konfigurować rejestry i peryferia mikrokontrolera;
+- tworzyć sterowniki GPIO, timerów, ADC, DMA i interfejsów komunikacyjnych;
+- projektować firmware bez RTOS i z RTOS;
+- diagnozować błędy sprzętowe i programowe;
+- testować, profilować i optymalizować firmware;
+- budować kompletne urządzenia z aktualizacją, diagnostyką i zabezpieczeniami.
+
+# CZĘŚĆ I – Fundamenty języka C
+
+## 1. Środowisko programistyczne i pierwszy program
+
+### 1.1. Czym jest język C?
+
+- Historia i przeznaczenie języka C.
+- C jako język kompilowany.
+- C a C++ – najważniejsze różnice.
+- C a języki wysokiego poziomu.
+- Typowe zastosowania C: systemy operacyjne, firmware, sterowniki, biblioteki, narzędzia.
+- Zalety i ograniczenia języka C.
+- Co oznacza przenośność kodu C?
+
+### 1.2. Narzędzia
+
+- Kompilator GCC.
+- Clang/LLVM.
+- Kompilatory producentów mikrokontrolerów.
+- Edytor i IDE.
+- Terminal i podstawowe polecenia.
+- Instalacja toolchaina.
+- Zmienne środowiskowe i `PATH`.
+- Debug build i release build.
+
+### 1.3. Pierwszy program
+
+- Struktura programu C.
+- Funkcja `main`.
+- `#include`.
+- `printf` i `puts`.
+- Zwracanie kodu zakończenia.
+- Kompilacja i uruchamianie programu.
+- Komunikaty ostrzeżeń i błędów.
+- Komentarze jedno- i wieloliniowe.
+
+### 1.4. Standardy języka
+
+- C90/C95.
+- C99.
+- C11.
+- C17.
+- C23 – najważniejsze zmiany.
+- Jak wybrać standard kompilacji?
+- Różnice między standardem a rozszerzeniami kompilatora.
+- Dokumentacja standardu i dokumentacja kompilatora.
+
+## 2. Typy danych i reprezentacja wartości
+
+### 2.1. Podstawowe typy danych
+
+- `char`, `signed char`, `unsigned char`.
+- `short`, `int`, `long`, `long long`.
+- `float`, `double`, `long double`.
+- `_Bool` i `bool` z `<stdbool.h>`.
+- `void`.
+- Typy arytmetyczne i typy skalarne.
+
+### 2.2. Modyfikatory typów `[ISTNIEJE]`
+
+- `signed`.
+- `unsigned`.
+- `short`.
+- `long`.
+- Zakresy typów.
+- Minimalne gwarancje standardu.
+- Różnice między platformami.
+- Typy zależne od implementacji.
+
+### 2.3. Typy o jawnej szerokości `[ISTNIEJE]`
+
+- `<stdint.h>`.
+- `int8_t`, `uint8_t`.
+- `int16_t`, `uint16_t`.
+- `int32_t`, `uint32_t`.
+- `int64_t`, `uint64_t`.
+- Typy `least` i `fast`.
+- `intptr_t` i `uintptr_t`.
+- `intmax_t` i `uintmax_t`.
+- Kiedy typ o konkretnej szerokości jest wymagany?
+- Typy do rejestrów i protokołów.
+
+### 2.4. Rozmiary i wyrównanie `[ISTNIEJE]`
+
+- Operator `sizeof`.
+- `sizeof` typu i obiektu.
+- `CHAR_BIT`.
+- `<limits.h>`.
+- `<float.h>`.
+- Wyrównanie obiektów.
+- `_Alignof` / `alignof`.
+- Padding.
+- Różnice ABI.
+- Dlaczego `int` nie zawsze ma 32 bity?
+
+### 2.5. Przepełnienie i konwersje `[ISTNIEJE]`
+
+- Przepełnienie typów unsigned.
+- Przepełnienie signed i undefined behavior.
+- Konwersje niejawne.
+- Konwersje jawne – rzutowanie.
+- Utrata danych przy konwersji.
+- Konwersje signed/unsigned.
+- Promocje całkowite.
+- Konwersje arytmetyczne.
+- Stałe liczbowe i ich sufiksy.
+- Bezpieczne porównywanie różnych typów.
+- Pułapki związane z `size_t`.
+
+### 2.6. Liczby zmiennoprzecinkowe
+
+- Reprezentacja IEEE 754.
+- Mantysa, wykładnik i znak.
+- Precyzja `float` i `double`.
+- Błędy zaokrągleń.
+- Porównywanie liczb zmiennoprzecinkowych.
+- `NaN` i nieskończoność.
+- `isnan`, `isfinite`.
+- Koszt obliczeń zmiennoprzecinkowych na MCU.
+- Fixed-point vs floating-point.
+
+## 3. Zmienne, stałe, zakres i czas życia
+
+### 3.1. Deklaracja i inicjalizacja `[ISTNIEJE]`
+
+- Deklaracja obiektu.
+- Definicja obiektu.
+- Inicjalizacja.
+- Przypisanie.
+- Inicjalizacja zerowa.
+- Inicjalizacja częściowa.
+- Nieokreślona wartość zmiennej lokalnej.
+- Inicjalizacja agregatów.
+- Designated initializers.
+
+### 3.2. Zakres identyfikatorów `[ISTNIEJE]`
+
+- Zakres blokowy.
+- Zakres plikowy.
+- Zakres prototypu funkcji.
+- Zakres funkcji.
+- Zagnieżdżone bloki.
+- Przesłanianie nazw.
+- Dobre nazewnictwo i unikanie konfliktów.
+
+### 3.3. Czas życia i storage duration `[ISTNIEJE]`
+
+- Automatic storage duration.
+- Static storage duration.
+- Allocated storage duration.
+- Obiekty globalne.
+- Obiekty lokalne.
+- Lokalne `static`.
+- Czas życia a zakres.
+- Kiedy obiekt przestaje istnieć?
+- Wiszące wskaźniki.
+
+### 3.4. Linkage i widoczność
+
+- External linkage.
+- Internal linkage.
+- No linkage.
+- `static` na poziomie pliku.
+- `extern`.
+- Deklaracje i definicje.
+- Widoczność symboli.
+- Zasada jednej definicji obiektu w programie.
+
+### 3.5. Kwalifikatory i specyfikatory
+
+- `const`.
+- `volatile`.
+- `restrict`.
+- `_Atomic`.
+- `static` w różnych kontekstach.
+- `register` – znaczenie historyczne i współczesne.
+- `_Thread_local`.
+- Kombinowanie kwalifikatorów.
+- Deklaracje złożone.
+
+## 4. Operatory i wyrażenia
+
+### 4.1. Operatory arytmetyczne
+
+- `+`, `-`, `*`, `/`, `%`.
+- Dzielenie całkowite.
+- Reszta z dzielenia.
+- Priorytet operatorów.
+- Nawiasy i czytelność.
+- Dzielenie przez zero.
+
+### 4.2. Operatory porównania i logiczne
+
+- `==`, `!=`.
+- `<`, `>`, `<=`, `>=`.
+- `&&`, `||`, `!`.
+- Short-circuit evaluation.
+- Różnica między `&` a `&&`.
+- Różnica między `|` a `||`.
+- Typowe błędy w warunkach.
+
+### 4.3. Operatory przypisania i inkrementacji
+
+- `=`.
+- `+=`, `-=`, `*=`, `/=`, `%=`.
+- `++`, `--`.
+- Preinkrementacja i postinkrementacja.
+- Sekwencjonowanie efektów ubocznych.
+- Niebezpieczne wyrażenia z wielokrotną modyfikacją.
+
+### 4.4. Operator warunkowy i pozostałe
+
+- Operator `?:`.
+- Operator przecinka.
+- Operator `sizeof`.
+- Operator `_Alignof`.
+- Operator adresu `&`.
+- Operator dereferencji `*`.
+- Operator dostępu `.` i `->`.
+- Rzutowanie.
+- Priorytet i łączność operatorów.
+
+### 4.5. Operacje bitowe `[ISTNIEJE]`
+
+- System binarny.
+- AND, OR, XOR, NOT.
+- Przesunięcia `<<` i `>>`.
+- Maski bitowe.
+- SET, CLEAR, TOGGLE, CHECK.
+- Maskowanie pól bitowych.
+- Wyciąganie wartości z pola bitowego.
+- Modyfikacja wybranych bitów.
+- Typy unsigned w operacjach bitowych.
+- Pułapki promocji całkowitych.
+- Bezpieczne tworzenie masek.
+- Makra i funkcje do operacji bitowych.
+
+## 5. Sterowanie przepływem programu
+
+### 5.1. Instrukcje warunkowe
+
+- `if`.
+- `if/else`.
+- `else if`.
+- Zagnieżdżone warunki.
+- `switch`.
+- `case`, `default`.
+- `break`.
+- Fall-through.
+- `enum` w `switch`.
+- Walidacja danych wejściowych.
+
+### 5.2. Pętle
+
+- `while`.
+- `do/while`.
+- `for`.
+- Pętle zagnieżdżone.
+- `break` i `continue`.
+- Pętle nieskończone.
+- Warunki zakończenia.
+- Off-by-one errors.
+- Pętle o przewidywalnym czasie wykonania.
+
+### 5.3. Sterowanie w firmware
+
+- Główna pętla `while(1)`.
+- Superloop.
+- Polling.
+- Harmonogramowanie zadań bez RTOS.
+- Maszyna stanów.
+- Flagi zdarzeń.
+- Unikanie blokujących opóźnień.
+- Reakcja na timeout.
+
+## 6. Funkcje
+
+### 6.1. Podstawy funkcji
+
+- Deklaracja funkcji.
+- Prototyp.
+- Definicja.
+- Wywołanie.
+- Parametry i argumenty.
+- Typ zwracany.
+- `void` jako lista parametrów.
+- `return`.
+- Funkcje bez wartości zwracanej.
+
+### 6.2. Przekazywanie argumentów
+
+- Przekazywanie przez wartość.
+- Kopiowanie argumentów.
+- Przekazywanie wskaźników.
+- Modyfikowanie obiektu wywołującego.
+- Parametry wejściowe, wyjściowe i wejścia/wyjścia.
+- Wskaźniki do `const`.
+- Walidacja wskaźników.
+
+### 6.3. Zaawansowane funkcje
+
+- Rekurencja.
+- Funkcje zwracające wskaźnik.
+- Wskaźniki do funkcji.
+- Tablice wskaźników do funkcji.
+- Callbacki.
+- Funkcje wariadyczne.
+- `inline` i `static inline`.
+- Funkcje czyste jako koncepcja optymalizacji.
+- Konwencje wywołań i ABI.
+
+### 6.4. Projektowanie interfejsów funkcji
+
+- Małe funkcje o jednej odpowiedzialności.
+- Kontrakty funkcji.
+- Precondition i postcondition.
+- Kody błędów.
+- Typy wyników.
+- Unikanie ukrytych efektów ubocznych.
+- Dokumentowanie parametrów.
+- Projektowanie API modułu.
+
+## 7. Tablice, tekst i bufory
+
+### 7.1. Tablice `[ISTNIEJE]`
+
+- Deklaracja tablic.
+- Inicjalizacja.
+- Indeksowanie.
+- Indeksy od zera.
+- Tablice o stałym rozmiarze.
+- Tablice o rozmiarze wyznaczanym przy deklaracji.
+- Tablice wielowymiarowe.
+- Tablice jako argumenty funkcji.
+- Przekazywanie długości tablicy.
+- `sizeof` tablicy.
+- Tablica a wskaźnik.
+
+### 7.2. Tablice znaków i tekst `[ISTNIEJE]`
+
+- Typ `char`.
+- Łańcuchy zakończone `'\0'`.
+- Literały tekstowe.
+- Tablice znaków.
+- Pojemność i długość.
+- `strlen`.
+- `strcmp`.
+- `strcpy` i ryzyka.
+- `strncpy` i jej ograniczenia.
+- `snprintf`.
+- Kodowanie ASCII.
+- UTF-8 i bajty.
+- Tekst a surowe dane binarne.
+
+### 7.3. Bufory `[ISTNIEJE]`
+
+- Bufor wejściowy i wyjściowy.
+- Bufory stałej wielkości.
+- Pojemność a aktualna długość.
+- Przepełnienie bufora.
+- Walidacja długości.
+- `memcpy`.
+- `memmove`.
+- `memset`.
+- `memcmp`.
+- Bufory pakietów.
+- Bufory UART/SPI/I²C.
+- Bufor kołowy.
+- Double buffering.
+- Ping-pong buffers.
+
+### 7.4. Bezpieczna obsługa danych
+
+- Kontrola granic.
+- Walidacja indeksów.
+- Walidacja długości.
+- Terminator null.
+- Błędy odczytu poza buforem.
+- Błędy zapisu poza buforem.
+- Integer overflow w obliczaniu rozmiaru.
+- Bezpieczne kopiowanie struktur.
+- Parsowanie danych z urządzeń.
+
+## 8. Wskaźniki i pamięć
+
+### 8.1. Wskaźniki – fundamenty `[ISTNIEJE]`
+
+- Adres obiektu.
+- Operator `&`.
+- Deklaracja wskaźnika.
+- Dereferencja `*`.
+- `NULL`.
+- Wskaźnik niezainicjalizowany.
+- Wskaźnik wiszący.
+- Wskaźnik do obiektu.
+- Wskaźnik do `const`.
+- Wskaźnik stały.
+- Wskaźnik do stałego obiektu.
+
+### 8.2. Arytmetyka wskaźników `[ISTNIEJE]`
+
+- Zależność przesunięcia od typu.
+- Wskaźniki i tablice.
+- Różnica wskaźników.
+- Porównywanie wskaźników.
+- Granice tablicy.
+- Wskaźnik jeden za końcem.
+- Niedozwolona dereferencja.
+- Wskaźniki do różnych typów.
+- `uintptr_t` i adresy.
+
+### 8.3. Wskaźniki zaawansowane `[ISTNIEJE]`
+
+- Wskaźnik do wskaźnika.
+- `void *`.
+- Wskaźnik do struktury.
+- Wskaźnik do tablicy.
+- Wskaźnik do funkcji.
+- Tablica wskaźników.
+- Wskaźnik do tablicy.
+- Kwalifikatory wskaźników.
+- Wskaźniki generyczne.
+- Callbacki z `void *context`.
+
+### 8.4. Pamięć dynamiczna `[ISTNIEJE]`
+
+- `malloc`.
+- `calloc`.
+- `realloc`.
+- `free`.
+- Sprawdzanie `NULL`.
+- Wycieki pamięci.
+- Double free.
+- Use-after-free.
+- Fragmentacja sterty.
+- Błędne rozmiary alokacji.
+- Własność pamięci.
+- Wzorce zarządzania pamięcią.
+- Dlaczego dynamiczna alokacja jest ograniczana w embedded?
+
+### 8.5. Model pamięci programu `[ISTNIEJE]`
+
+- Flash / pamięć programu.
+- RAM.
+- `.text`.
+- `.rodata`.
+- `.data`.
+- `.bss`.
+- Heap.
+- Stack.
+- Sekcje niestandardowe.
+- Obiekty globalne i statyczne.
+- Obiekty automatyczne.
+- Dane stałe.
+- Mapa pamięci procesu i MCU.
+
+### 8.6. Stos i sterta
+
+- Jak działa stos.
+- Ramka stosu.
+- Prolog i epilog funkcji.
+- Zmienne lokalne.
+- Parametry funkcji.
+- Przepełnienie stosu.
+- Głęboka rekurencja.
+- Wielkość stosu w MCU.
+- Heap i allocator.
+- Fragmentacja.
+- Statyczne pule pamięci.
+- Stack watermark.
+
+## 9. Struktury, enum, typedef i union
+
+### 9.1. Struktury `[ISTNIEJE]`
+
+- Definicja `struct`.
+- Tworzenie obiektów.
+- Inicjalizacja pozycyjna.
+- Designated initializers.
+- Dostęp przez `.`.
+- Dostęp przez `->`.
+- Zagnieżdżone struktury.
+- Tablice struktur.
+- Wskaźniki do struktur.
+- Przekazywanie struktur do funkcji.
+- Struktury jako interfejs danych.
+- `const struct *`.
+
+### 9.2. Układ struktury `[ISTNIEJE]`
+
+- `sizeof(struct)`.
+- Padding.
+- Alignment.
+- Kolejność pól.
+- ABI.
+- Struktury a formaty binarne.
+- Struktury a rejestry.
+- Dlaczego nie serializować struktury przez ślepe kopiowanie?
+- `offsetof`.
+- `_Static_assert`.
+- Kontrola layoutu.
+
+### 9.3. Typy wyliczeniowe `[ISTNIEJE]`
+
+- `enum`.
+- Wartości automatyczne.
+- Wartości jawne.
+- Stany urządzenia.
+- Kody błędów.
+- Maszyny stanów.
+- Reprezentacja i rozmiar.
+- Ograniczenia enum w protokołach.
+- Walidacja wartości pochodzącej z zewnątrz.
+
+### 9.4. `typedef` `[ISTNIEJE]`
+
+- Alias typu.
+- `typedef struct`.
+- Aliasy wskaźników.
+- Aliasy typów platformowych.
+- Czytelność i ukrywanie informacji.
+- Kiedy `typedef` pomaga, a kiedy przeszkadza?
+- Typy z `<stdint.h>`.
+
+### 9.5. Unie `[ISTNIEJE]`
+
+- `union`.
+- Wspólny obszar pamięci.
+- Rozmiar unii.
+- Aktywny człon.
+- Interpretowanie reprezentacji.
+- Ograniczenia aliasingu.
+- Unia z tagiem/enum.
+- Tagged union.
+- `memcpy` do kopiowania reprezentacji.
+- Endianness.
+
+### 9.6. Pola bitowe
+
+- Bit-fields.
+- Deklaracja pól bitowych.
+- Oszczędzanie miejsca.
+- Zależność layoutu od implementacji.
+- Kolejność bitów.
+- Pola bitowe a rejestry sprzętowe.
+- Dlaczego maski bitowe bywają bezpieczniejsze?
+- Kiedy używać pól bitowych?
+
+## 10. Preprocesor, nagłówki i moduły
+
+### 10.1. Preprocesor `[ISTNIEJE]`
+
+- Etapy przetwarzania.
+- `#include`.
+- `#define`.
+- `#undef`.
+- `#if`.
+- `#ifdef`.
+- `#ifndef`.
+- `#elif`.
+- `#else`.
+- `#endif`.
+- `defined`.
+- Predefined macros.
+- Makra zależne od kompilatora.
+
+### 10.2. Makra `[ISTNIEJE]`
+
+- Makra obiektowe.
+- Makra funkcyjne.
+- Nawiasowanie argumentów.
+- Wielokrotna ewaluacja.
+- Operator `#`.
+- Operator `##`.
+- Variadic macros.
+- Makra wieloliniowe.
+- Makra debug.
+- Makra do rejestrów.
+- Dlaczego funkcja `static inline` bywa lepsza?
+
+### 10.3. Pliki `.h` i `.c` `[ISTNIEJE]`
+
+- Rola nagłówka.
+- Rola pliku źródłowego.
+- Include guards.
+- `#pragma once` i jego status.
+- Deklaracje funkcji.
+- Definicje funkcji.
+- Deklaracje typów.
+- Zależności nagłówków.
+- Minimalizowanie include.
+- Samowystarczalne nagłówki.
+
+### 10.4. Linkage i symbole `[ISTNIEJE]`
+
+- `extern`.
+- `static`.
+- Internal linkage.
+- External linkage.
+- Symbol globalny.
+- Symbol lokalny.
+- Wielokrotna definicja.
+- Undefined reference.
+- Name collision.
+- Ukrywanie implementacji modułu.
+
+### 10.5. Organizacja modułów
+
+- Moduł i jego API.
+- Prywatne funkcje modułu.
+- Prywatny stan modułu.
+- Interfejs i implementacja.
+- Zależności między modułami.
+- Warstwy abstrakcji sprzętu.
+- Moduły sterowników.
+- Moduły usług.
+- Moduły aplikacyjne.
+- Unikanie cyklicznych zależności.
+
+---
+
+# CZĘŚĆ II – C na poziomie zaawansowanym
+
+## 11. Kompilacja, asembler i linker
+
+### 11.1. Pełny proces budowania `[ROZWINĄĆ]`
+
+- Preprocessing.
+- Kompilacja do kodu pośredniego.
+- Generowanie asemblera.
+- Asemblacja.
+- Pliki obiektowe.
+- Linkowanie.
+- Biblioteki statyczne.
+- Biblioteki współdzielone.
+- Plik wykonywalny.
+- Debug symbols.
+
+### 11.2. GCC i Clang
+
+- `-std`.
+- `-Wall`, `-Wextra`, `-Wpedantic`.
+- `-Werror`.
+- `-O0`, `-O1`, `-O2`, `-O3`, `-Os`, `-Og`.
+- `-g`.
+- `-c`.
+- `-I`, `-D`.
+- `-L`, `-l`.
+- `-S`, `-E`.
+- `-fno-common`.
+- `-ffunction-sections`, `-fdata-sections`.
+- `--gc-sections`.
+- `-flto`.
+- `-march`, `-mcpu`, `-mthumb`.
+- Odczytywanie pełnej komendy kompilatora.
+
+### 11.3. Asembler – podstawy
+
+- C a asembler.
+- Rejestry CPU.
+- Instrukcje load/store.
+- Operacje arytmetyczne.
+- Skoki i warunki.
+- Wywołanie funkcji.
+- Powrót z funkcji.
+- Stos w asemblerze.
+- Odczyt prostego disassembly.
+- Jak kompilator tłumaczy C na instrukcje?
+
+### 11.4. Linker
+
+- Rola linkera.
+- Symbole.
+- Relokacje.
+- Sekcje.
+- Biblioteki.
+- Rozwiązywanie referencji.
+- Plik mapy linkera.
+- Skrypt linkera.
+- Linker script.
+- Sekcje niestandardowe.
+- `ENTRY`.
+- `KEEP`.
+- `NOLOAD`.
+- `PROVIDE`.
+- Diagnostyka błędów linkera.
+
+### 11.5. Narzędzia binarne
+
+- `nm`.
+- `objdump`.
+- `readelf`.
+- `size`.
+- `strings`.
+- `ar`.
+- `objcopy`.
+- `hexdump`.
+- Analiza ELF.
+- Symbol table.
+- Sekcje i segmenty.
+- Analiza rozmiaru firmware.
+
+## 12. Zaawansowane reguły języka C
+
+### 12.1. Undefined, unspecified i implementation-defined behavior
+
+- Undefined behavior (UB).
+- Unspecified behavior.
+- Implementation-defined behavior.
+- Dlaczego UB jest groźne?
+- Przykłady UB.
+- Signed overflow.
+- Out-of-bounds.
+- Use-after-free.
+- Nieprawidłowe przesunięcia.
+- Strict aliasing.
+- Unsequenced modifications.
+
+### 12.2. Model obiektów i typowanie
+
+- Obiekt w rozumieniu C.
+- Reprezentacja obiektu.
+- Effective type.
+- Strict aliasing.
+- Compatible types.
+- Qualifiers.
+- Object representation.
+- Trap representations – zależnie od typu i implementacji.
+- `unsigned char` i dostęp do reprezentacji bajtowej.
+- `memcpy` a aliasing.
+
+### 12.3. Precyzyjne operacje na pamięci
+
+- `memcpy` vs `memmove`.
+- `memset` i zerowanie obiektów.
+- Czy `memset(..., 0, ...)` zawsze tworzy poprawny obiekt?
+- Kopiowanie struktur.
+- Padding i dane niezainicjalizowane.
+- Porównywanie struktur przez `memcmp`.
+- Bezpieczne parsowanie bajtów.
+- Wyrównanie adresów.
+- Nieprawidłowe rzutowania wskaźników.
+
+### 12.4. Zaawansowane deklaracje
+
+- Czytanie złożonych deklaracji.
+- Wskaźnik do funkcji.
+- Wskaźnik do tablicy.
+- Tablica wskaźników.
+- Kwalifikatory w deklaracjach.
+- `typedef` i złożone typy.
+- Deklaratory funkcji.
+- `restrict`.
+- `inline`.
+- `_Noreturn` / `noreturn`.
+
+### 12.5. Atomiki i model pamięci C11
+
+- `_Atomic`.
+- `<stdatomic.h>`.
+- `atomic_load`.
+- `atomic_store`.
+- `atomic_fetch_add`.
+- Compare-and-exchange.
+- Memory order.
+- `memory_order_relaxed`.
+- Acquire/release.
+- Sequential consistency.
+- Lock-free operations.
+- Atomiki a ISR – ograniczenia platformy.
+- Różnica między atomowością a `volatile`.
+
+## 13. Biblioteka standardowa C
+
+### 13.1. Wejście i wyjście
+
+- `<stdio.h>`.
+- `printf`.
+- `scanf` i ryzyka.
+- `puts`, `getchar`, `putchar`.
+- `snprintf`.
+- Strumienie.
+- Pliki.
+- `fopen`, `fclose`.
+- `fread`, `fwrite`.
+- `fseek`, `ftell`.
+- `perror`.
+- Dlaczego część funkcji stdio nie jest używana w małym firmware?
+
+### 13.2. Pamięć i alokacja
+
+- `<stdlib.h>`.
+- `malloc`, `calloc`, `realloc`, `free`.
+- `qsort`.
+- `bsearch`.
+- `abort`.
+- `exit`.
+- `atexit`.
+- Konwersje tekstu na liczby.
+- `strtol`, `strtoul`, `strtod`.
+
+### 13.3. Tekst i znaki
+
+- `<string.h>`.
+- `<ctype.h>`.
+- `<wchar.h>` – przegląd.
+- Funkcje `str*`.
+- Funkcje `mem*`.
+- Walidacja wejścia.
+- Bezpieczne parsowanie.
+- Kodowanie znaków.
+
+### 13.4. Matematyka i czas
+
+- `<math.h>`.
+- `<time.h>`.
+- Funkcje matematyczne.
+- Zaokrąglanie.
+- Funkcje trygonometryczne.
+- Pomiar czasu.
+- Czas kalendarzowy a czas monotoniczny.
+- Ograniczenia biblioteki na MCU.
+
+### 13.5. Nagłówki języka
+
+- `<assert.h>`.
+- `<errno.h>`.
+- `<limits.h>`.
+- `<float.h>`.
+- `<stddef.h>`.
+- `<stdint.h>`.
+- `<inttypes.h>`.
+- `<stdbool.h>`.
+- `<stdarg.h>`.
+- `<stdatomic.h>`.
+- `<stdalign.h>`.
+- `<setjmp.h>` – zastosowania i ryzyka.
+- `<signal.h>` – przegląd i ograniczenia.
+
+## 14. Algorytmy i struktury danych w C
+
+### 14.1. Podstawowe algorytmy
+
+- Wyszukiwanie liniowe.
+- Wyszukiwanie binarne.
+- Sortowanie bąbelkowe.
+- Selection sort.
+- Insertion sort.
+- Quicksort.
+- Mergesort.
+- Złożoność czasowa.
+- Złożoność pamięciowa.
+- Big O.
+
+### 14.2. Struktury danych
+
+- Tablica statyczna.
+- Tablica dynamiczna.
+- Lista jednokierunkowa.
+- Lista dwukierunkowa.
+- Stos.
+- Kolejka.
+- Kolejka cykliczna.
+- Ring buffer.
+- Hash table.
+- Drzewo.
+- Graf.
+- Heap jako struktura danych.
+- Pule obiektów.
+
+### 14.3. Struktury danych dla embedded
+
+- Bufor kołowy UART.
+- Kolejka zdarzeń.
+- Tablica próbek ADC.
+- Bufor DMA.
+- Kolejka komunikatów.
+- Statyczna pula struktur.
+- Kolejka bez blokad – podstawy.
+- Deterministyczne struktury danych.
+- Ograniczanie dynamicznej alokacji.
+
+## 15. Diagnostyka, debugowanie i testowanie C
+
+### 15.1. Debugowanie
+
+- Debugger.
+- Breakpoint.
+- Watchpoint.
+- Step into / over / out.
+- Call stack.
+- Watch variables.
+- Rejestry CPU.
+- Pamięć pod adresem.
+- Disassembly.
+- Debugowanie optymalizowanego kodu.
+
+### 15.2. GDB
+
+- Uruchamianie GDB.
+- Breakpointy.
+- Warunki breakpointów.
+- `print`.
+- `display`.
+- `x` – badanie pamięci.
+- `info registers`.
+- `backtrace`.
+- `disassemble`.
+- Core dump.
+- Debugowanie plików ELF.
+
+### 15.3. Sanitizery i analiza
+
+- AddressSanitizer.
+- UndefinedBehaviorSanitizer.
+- MemorySanitizer – dostępność i ograniczenia.
+- ThreadSanitizer.
+- Static analysis.
+- GCC analyzer.
+- Clang Static Analyzer.
+- Valgrind – środowiska wspierane.
+- Fuzz testing.
+- Code coverage.
+
+### 15.4. Testy
+
+- Test jednostkowy.
+- Test integracyjny.
+- Test systemowy.
+- Test regresyjny.
+- Test graniczny.
+- Test błędnych danych.
+- Mock i fake.
+- Testowanie modułów bez sprzętu.
+- Host-based testing.
+- Testowanie kodu zależnego od hardware.
+- Testy deterministyczne.
+
+---
+
+# CZĘŚĆ III – Architektura komputera i elektronika dla programisty
+
+## 16. Systemy liczbowe i cyfrowa reprezentacja danych
+
+### 16.1. Systemy liczbowe
+
+- Dziesiętny.
+- Binarny.
+- Szesnastkowy.
+- Ósemkowy.
+- Konwersje między systemami.
+- Zapis wartości w hex.
+- Grupowanie bitów i bajtów.
+
+### 16.2. Reprezentacja liczb całkowitych
+
+- Unsigned binary.
+- Znak i moduł.
+- Uzupełnienie do dwóch.
+- Zakres reprezentacji.
+- Negacja bitowa.
+- Przepełnienie.
+- Rozszerzanie znaku.
+- Obcinanie bitów.
+
+### 16.3. Bajty i kolejność danych
+
+- Bit, nibble, bajt, słowo.
+- Endianness.
+- Little-endian.
+- Big-endian.
+- Serializacja.
+- Deserializacja.
+- Wyrównanie danych.
+- Format pakietu.
+- Protokół binarny.
+
+### 16.4. Kody i formaty
+
+- ASCII.
+- UTF-8.
+- BCD.
+- Gray code.
+- Parzystość.
+- CRC.
+- Checksum.
+- Kodowanie danych pomiarowych.
+
+## 17. Podstawy elektroniki
+
+### 17.1. Wielkości elektryczne
+
+- Napięcie.
+- Prąd.
+- Rezystancja.
+- Moc.
+- Prawo Ohma.
+- Prawo Kirchhoffa.
+- Obwód otwarty i zwarcie.
+- Masa/GND.
+- Zasilanie i pobór prądu.
+
+### 17.2. Elementy elektroniczne
+
+- Rezystor.
+- Kondensator.
+- Cewka.
+- Dioda.
+- LED.
+- Tranzystor BJT.
+- MOSFET.
+- Stabilizator napięcia.
+- Przetwornica.
+- Kwarc i rezonator.
+- Przycisk i przełącznik.
+
+### 17.3. Sygnały
+
+- Sygnał analogowy.
+- Sygnał cyfrowy.
+- Stan logiczny HIGH/LOW.
+- Progi logiczne.
+- Pull-up.
+- Pull-down.
+- Open-drain.
+- Open-collector.
+- Debouncing.
+- Zakłócenia i szum.
+- Ochrona wejść.
+
+### 17.4. Pomiary
+
+- Multimetr.
+- Oscyloskop.
+- Analizator logiczny.
+- Generator sygnału.
+- Pomiar napięcia.
+- Pomiar prądu.
+- Pomiar częstotliwości.
+- Interpretacja przebiegów.
+- Bezpieczne pomiary.
+
+## 18. Architektura procesora i mikrokontrolera
+
+### 18.1. Komputer od środka
+
+- CPU.
+- ALU.
+- Jednostka sterująca.
+- Rejestry.
+- Magistrale.
+- Pamięć.
+- Wejście/wyjście.
+- Cykl pobrania i wykonania instrukcji.
+- Przerwania sprzętowe.
+
+### 18.2. Architektura CPU
+
+- RISC i CISC.
+- Rejestry ogólnego przeznaczenia.
+- Program Counter.
+- Stack Pointer.
+- Link Register.
+- Status Register.
+- Tryby procesora.
+- Endianness CPU.
+- Pipeline – podstawy.
+- Cache – podstawy.
+
+### 18.3. Mikrokontroler
+
+- CPU core.
+- Flash.
+- SRAM.
+- ROM/boot ROM.
+- GPIO.
+- Timery.
+- UART.
+- SPI.
+- I²C.
+- ADC.
+- DAC.
+- PWM.
+- DMA.
+- Watchdog.
+- RTC.
+- Clock controller.
+- Reset controller.
+- NVIC lub odpowiednik kontrolera przerwań.
+
+### 18.4. MCU a MPU i SoC
+
+- Mikrokontroler vs mikroprocesor.
+- SoC.
+- Pamięć zewnętrzna.
+- MMU.
+- MPU.
+- System operacyjny.
+- Bare-metal.
+- Linux embedded.
+- Kiedy wybrać MCU, MPU lub SoC?
+
+## 19. Dokumentacja sprzętowa
+
+### 19.1. Datasheet
+
+- Czym jest datasheet?
+- Parametry elektryczne.
+- Pinout.
+- Obudowa.
+- Tabela funkcji pinów.
+- Limity napięć i prądów.
+- Charakterystyki czasowe.
+- Wymagania zasilania.
+
+### 19.2. Reference manual
+
+- Mapa pamięci.
+- Opis rejestrów.
+- Bity rejestrów.
+- Peryferia.
+- Sekwencje konfiguracji.
+- Status i flagi.
+- Rejestry tylko do odczytu.
+- Rejestry write-one-to-clear.
+- Reserved bits.
+- Procedury producenta.
+
+### 19.3. Errata i dokumenty uzupełniające
+
+- Errata.
+- Application notes.
+- Programming manual.
+- Core technical reference manual.
+- Schemat płytki.
+- Dokumentacja bootloadera.
+- Dokumentacja SDK/HAL.
+- Weryfikacja rewizji układu.
+
+---
+
+# CZĘŚĆ IV – Embedded C i bare-metal
+
+## 20. Wprowadzenie do programowania embedded
+
+### 20.1. Czym jest firmware?
+
+- Firmware a aplikacja.
+- Bare-metal.
+- Bootloader.
+- Sterownik.
+- HAL.
+- BSP.
+- Middleware.
+- RTOS.
+- Warstwy firmware.
+
+### 20.2. Środowisko embedded
+
+- Host i target.
+- Cross-compilation.
+- Toolchain.
+- Debug probe.
+- Płytka rozwojowa.
+- Flashowanie.
+- Reset.
+- UART console.
+- Firmware image.
+- Plik HEX/BIN/ELF.
+
+### 20.3. Pierwszy projekt bare-metal
+
+- Utworzenie projektu.
+- Pliki źródłowe.
+- Startup code.
+- Tablica wektorów.
+- `main`.
+- Inicjalizacja zegara.
+- Konfiguracja pinów.
+- Pętla główna.
+- Budowanie i flashowanie.
+- Pierwsze GPIO blink.
+
+## 21. Pamięć i mapa adresowa mikrokontrolera
+
+### 21.1. Mapa pamięci
+
+- Przestrzeń adresowa.
+- Flash.
+- SRAM.
+- Boot ROM.
+- Rejestry peryferiów.
+- Aliasy pamięci.
+- Obszary zarezerwowane.
+- Memory-mapped I/O.
+
+### 21.2. Sekcje programu
+
+- `.text`.
+- `.rodata`.
+- `.data`.
+- `.bss`.
+- `.isr_vector`.
+- Sekcje inicjalizacyjne.
+- Sekcje no-init.
+- Sekcje peryferyjne.
+- Sekcje umieszczane w konkretnej pamięci.
+
+### 21.3. Startup i inicjalizacja RAM
+
+- Reset handler.
+- Kopiowanie `.data` z Flash do RAM.
+- Zerowanie `.bss`.
+- Ustawianie stosu.
+- Inicjalizacja runtime.
+- Wywołanie konstruktorów – jeśli środowisko ich używa.
+- Przejście do `main`.
+- Zachowanie po resecie.
+
+### 21.4. Skrypt linkera w praktyce
+
+- Definiowanie pamięci.
+- `MEMORY`.
+- `SECTIONS`.
+- Umieszczanie kodu.
+- Umieszczanie danych.
+- Stack i heap.
+- Symbole początku i końca sekcji.
+- Rezerwowanie pamięci.
+- Kontrola rozmiaru firmware.
+- Analiza map file.
+
+## 22. Rejestry sprzętowe i MMIO
+
+### 22.1. Dostęp do rejestrów `[ISTNIEJE]`
+
+- Adres rejestru.
+- Wskaźnik do rejestru.
+- `volatile`.
+- Typ o określonej szerokości.
+- Odczyt rejestru.
+- Zapis rejestru.
+- Maska bitowa.
+- SET/CLEAR/TOGGLE/CHECK.
+
+### 22.2. Rodzaje rejestrów
+
+- Control register.
+- Status register.
+- Data register.
+- Configuration register.
+- Interrupt enable register.
+- Interrupt status register.
+- FIFO register.
+- Rejestry read-only.
+- Rejestry write-only.
+- Rejestry write-one-to-clear.
+- Rejestry set/reset.
+
+### 22.3. Bezpieczna obsługa rejestrów
+
+- Reserved bits.
+- Read-modify-write.
+- Efekty uboczne odczytu.
+- Efekty uboczne zapisu.
+- Kolejność dostępu.
+- Szerokość operacji.
+- Wyrównanie.
+- Barriers.
+- Atomic bit set/clear registers.
+- Dokumentacja producenta.
+
+### 22.4. Abstrakcja rejestrów
+
+- Definicje adresów.
+- Struktury rejestrów.
+- Nagłówki producenta.
+- CMSIS.
+- Makra bitowe.
+- Funkcje drivera.
+- HAL vs LL vs direct register access.
+- Kiedy używać każdej warstwy?
+
+## 23. GPIO
+
+### 23.1. Podstawy GPIO
+
+- Pin wejściowy.
+- Pin wyjściowy.
+- Push-pull.
+- Open-drain.
+- Pull-up.
+- Pull-down.
+- High impedance.
+- Alternate function.
+- Stan logiczny.
+
+### 23.2. Konfiguracja GPIO
+
+- Włączenie zegara portu.
+- Tryb pinu.
+- Typ wyjścia.
+- Rezystory wewnętrzne.
+- Szybkość wyjścia.
+- Odczyt wejścia.
+- Zapis wyjścia.
+- Toggle.
+- Pin multiplexing.
+
+### 23.3. Praktyczne ćwiczenia GPIO
+
+- Miganie LED.
+- Przycisk.
+- Przycisk z pull-up.
+- Przycisk z pull-down.
+- Sterowanie kilkoma LED.
+- Odczyt stanu przełącznika.
+- Debouncing programowy.
+- Debouncing sprzętowy.
+- Obsługa wielu pinów.
+
+## 24. Zegary i reset mikrokontrolera
+
+### 24.1. Źródła zegara
+
+- HSI / wewnętrzny oscylator.
+- HSE / zewnętrzny oscylator.
+- LSI.
+- LSE.
+- Kwarc.
+- PLL.
+- Clock tree.
+
+### 24.2. Konfiguracja zegarów
+
+- Prescaler.
+- Mnożnik PLL.
+- AHB/APB lub odpowiedniki.
+- Zegar CPU.
+- Zegar peryferiów.
+- Zegar ADC.
+- Zegar USB.
+- Stabilizacja źródła.
+- Przełączanie źródeł zegara.
+- Clock security.
+
+### 24.3. Reset
+
+- Power-on reset.
+- Brown-out reset.
+- External reset.
+- Software reset.
+- Watchdog reset.
+- Reset flags.
+- Przyczyny restartu.
+- Sekwencja startowa.
+
+## 25. Przerwania i wyjątki
+
+### 25.1. Mechanizm przerwań `[ISTNIEJE]`
+
+- Zdarzenie sprzętowe.
+- Żądanie przerwania.
+- Kontroler przerwań.
+- Priorytety.
+- Maskowanie.
+- Wektor przerwania.
+- Wejście do ISR.
+- Powrót z ISR.
+
+### 25.2. ISR `[ISTNIEJE]`
+
+- Interrupt Service Routine.
+- Minimalna obsługa zdarzenia.
+- Potwierdzanie flag.
+- Odczyt danych.
+- Flagi zdarzeń.
+- Przekazywanie pracy do main.
+- Zakaz długich operacji w ISR.
+- Czas wykonania ISR.
+- Zagnieżdżanie przerwań.
+
+### 25.3. Synchronizacja ISR i main `[ROZWINĄĆ]`
+
+- `volatile`.
+- Atomowość dostępu.
+- Sekcje krytyczne.
+- Krótkie wyłączanie przerwań.
+- Spójność wielu pól.
+- Bufor producent-konsument.
+- Ring buffer.
+- Lost update.
+- Race condition.
+- Atomiki i ograniczenia MCU.
+
+### 25.4. NVIC i wyjątki ARM Cortex-M
+
+- NVIC.
+- IRQ.
+- Exception number.
+- Priorytety.
+- Pending i active.
+- SysTick.
+- NMI.
+- HardFault.
+- MemManage.
+- BusFault.
+- UsageFault.
+- Fault status registers.
+- Analiza fault handlera.
+
+## 26. Timery i liczniki
+
+### 26.1. Podstawy timerów
+
+- Timer.
+- Counter.
+- Prescaler.
+- Auto-reload.
+- Overflow.
+- Update event.
+- Input clock.
+- Częstotliwość i okres.
+- Rozdzielczość.
+- Timer 16-bitowy i 32-bitowy.
+
+### 26.2. Tryby pracy
+
+- Basic timer.
+- General-purpose timer.
+- Advanced-control timer.
+- Up-counting.
+- Down-counting.
+- Center-aligned.
+- One-pulse.
+- Input capture.
+- Output compare.
+- Encoder mode.
+
+### 26.3. Zastosowania
+
+- Opóźnienia nieblokujące.
+- Pomiar czasu.
+- Pomiar szerokości impulsu.
+- Pomiar częstotliwości.
+- Generowanie okresowych przerwań.
+- Harmonogram zadań.
+- Pomiar czasu wykonania.
+- Debouncing przycisku.
+
+## 27. PWM
+
+### 27.1. Podstawy PWM
+
+- Częstotliwość.
+- Okres.
+- Duty cycle.
+- Rozdzielczość.
+- Wartość compare.
+- Prescaler.
+- Auto-reload.
+
+### 27.2. Konfiguracja PWM
+
+- Kanały timerów.
+- Wyjście PWM.
+- Polaryzacja.
+- Preload.
+- Synchronizacja kanałów.
+- Dead time.
+- Complementary outputs.
+
+### 27.3. Zastosowania
+
+- Jasność LED.
+- Sterowanie silnikiem DC.
+- Serwomechanizm.
+- Przetwornice.
+- Generowanie sygnałów.
+- Ograniczenia elektryczne i termiczne.
+
+## 28. ADC i DAC
+
+### 28.1. ADC
+
+- Konwersja analogowo-cyfrowa.
+- Rozdzielczość.
+- Zakres wejściowy.
+- Vref.
+- Quantization.
+- Sampling rate.
+- Sample-and-hold.
+- Czas próbkowania.
+- Kanały.
+- Multipleksowanie.
+- Kalibracja.
+
+### 28.2. Obsługa ADC
+
+- Konwersja pojedyncza.
+- Continuous conversion.
+- Scan mode.
+- Trigger z timera.
+- Polling.
+- Interrupt.
+- DMA.
+- Oversampling.
+- Średnia i filtracja.
+- Obsługa błędów.
+
+### 28.3. DAC
+
+- Konwersja cyfrowo-analogowa.
+- Rozdzielczość.
+- Zakres wyjściowy.
+- Bufor wyjściowy.
+- Trigger.
+- DMA.
+- Generowanie przebiegów.
+- Ograniczenia obciążenia.
+
+### 28.4. Przetwarzanie pomiarów
+
+- Kalibracja.
+- Offset.
+- Gain error.
+- Szum.
+- Filtr średniej ruchomej.
+- Filtr medianowy.
+- Filtr IIR/FIR – wprowadzenie.
+- Jednostki fizyczne.
+- Konwersja wyniku na wartość rzeczywistą.
+
+## 29. DMA
+
+### 29.1. Podstawy DMA
+
+- Direct Memory Access.
+- Kanały i strumienie.
+- Źródło i cel.
+- Transfer memory-to-memory.
+- Peripheral-to-memory.
+- Memory-to-peripheral.
+- Transfer complete.
+- Half-transfer.
+- Transfer error.
+
+### 29.2. Konfiguracja DMA
+
+- Szerokość danych.
+- Increment mode.
+- Circular mode.
+- Normal mode.
+- Priorytet.
+- Burst.
+- FIFO – zależnie od MCU.
+- Żądania DMA.
+- Mapowanie peryferiów.
+
+### 29.3. DMA a współbieżność
+
+- Bufory DMA.
+- Wyrównanie.
+- Cache coherency w MCU z cache.
+- Double buffering.
+- Half-buffer processing.
+- Ring buffer.
+- Synchronizacja z ISR.
+- Własność bufora.
+- Unikanie modyfikacji podczas transferu.
+
+---
+
+# CZĘŚĆ V – Komunikacja i interfejsy sprzętowe
+
+## 30. UART i USART
+
+### 30.1. Podstawy UART
+
+- TX i RX.
+- Baud rate.
+- Start bit.
+- Data bits.
+- Parity.
+- Stop bits.
+- Full-duplex.
+- Half-duplex.
+- Poziomy logiczne.
+- UART a RS-232 i RS-485.
+
+### 30.2. Obsługa UART
+
+- Polling.
+- Interrupt.
+- DMA.
+- Odbiór bajtów.
+- Odbiór ramek.
+- Bufor kołowy.
+- Timeout.
+- Wykrywanie błędów.
+- Overrun.
+- Framing error.
+- Parity error.
+
+### 30.3. Protokoły nad UART
+
+- Ramkowanie.
+- Separator.
+- Długość ramki.
+- Nagłówek.
+- Payload.
+- CRC.
+- Parser stanowy.
+- Synchronizacja po błędzie.
+- Komendy tekstowe.
+- Protokół binarny.
+- CLI urządzenia.
+
+## 31. SPI
+
+### 31.1. Podstawy SPI
+
+- SCK.
+- MOSI.
+- MISO.
+- CS/SS.
+- Master i slave.
+- Full-duplex.
+- Shift register.
+- Tryby SPI.
+- CPOL.
+- CPHA.
+- Bit order.
+- Częstotliwość zegara.
+
+### 31.2. Obsługa SPI
+
+- Inicjalizacja.
+- Transmisja.
+- Odbiór.
+- Transakcja.
+- Chip select.
+- Polling.
+- Interrupt.
+- DMA.
+- Timeout.
+- Błędy komunikacji.
+- Wielu slave'ów.
+
+### 31.3. Urządzenia SPI
+
+- Pamięć Flash.
+- Wyświetlacz.
+- Czujnik.
+- ADC.
+- DAC.
+- Radio.
+- Karta SD.
+- Ograniczenia długości przewodów i sygnałów.
+
+## 32. I²C
+
+### 32.1. Podstawy I²C
+
+- SDA.
+- SCL.
+- Master i target/slave.
+- Adres 7-bitowy.
+- Adres 10-bitowy.
+- Start.
+- Stop.
+- ACK/NACK.
+- Open-drain.
+- Pull-up.
+- Clock stretching.
+- Arbitration.
+
+### 32.2. Tryby i parametry
+
+- Standard mode.
+- Fast mode.
+- Fast mode Plus.
+- High-speed mode.
+- Czas narastania.
+- Pojemność magistrali.
+- Dobór rezystorów pull-up.
+- Ograniczenia elektryczne.
+
+### 32.3. Obsługa I²C
+
+- Skanowanie adresów.
+- Odczyt rejestru urządzenia.
+- Zapis rejestru.
+- Repeated start.
+- Odczyt wielu bajtów.
+- Timeout.
+- Bus busy.
+- Bus recovery.
+- Obsługa błędów.
+- DMA – jeśli wspierane.
+
+## 33. CAN i CAN FD
+
+### 33.1. Podstawy CAN
+
+- Magistrala CAN.
+- Węzły.
+- CAN_H i CAN_L.
+- Terminacja.
+- Differential signaling.
+- Arbitration.
+- Identifier.
+- Ramka danych.
+- ACK.
+- Bit stuffing.
+- Error frame.
+
+### 33.2. CAN w praktyce
+
+- Standard ID.
+- Extended ID.
+- Filtry.
+- Mailbox/FIFO.
+- Transmisja.
+- Odbiór.
+- Bus-off.
+- Error counters.
+- Bit timing.
+- Priorytety komunikatów.
+
+### 33.3. CAN FD
+
+- Różnice względem klasycznego CAN.
+- Większy payload.
+- Data phase bitrate.
+- BRS.
+- Zastosowania.
+- Kompatybilność urządzeń.
+
+## 34. Inne interfejsy i standardy komunikacji
+
+### 34.1. USB
+
+- Host i device.
+- Endpoint.
+- Descriptor.
+- Enumeration.
+- Control transfer.
+- Bulk.
+- Interrupt.
+- Isochronous.
+- CDC.
+- HID.
+- MSC.
+- USB PHY i ograniczenia MCU.
+
+### 34.2. Ethernet
+
+- MAC.
+- PHY.
+- RMII/MII.
+- Ramka Ethernet.
+- ARP.
+- IP.
+- UDP.
+- TCP.
+- DHCP.
+- DNS.
+- Stos sieciowy.
+- Wbudowany serwer.
+
+### 34.3. Inne magistrale
+
+- 1-Wire.
+- LIN.
+- RS-232.
+- RS-485.
+- Modbus RTU.
+- Modbus TCP.
+- SDIO.
+- QSPI.
+- I²S.
+- PDM.
+- MIPI – przegląd.
+- SWD/JTAG jako interfejsy debugowania.
+
+---
+
+# CZĘŚĆ VI – Architektura firmware i projektowanie urządzeń
+
+## 35. Architektura aplikacji embedded
+
+### 35.1. Warstwy systemu
+
+- Application.
+- Service layer.
+- Middleware.
+- Driver.
+- HAL.
+- BSP.
+- Hardware.
+- Granice odpowiedzialności.
+- Zależności między warstwami.
+
+### 35.2. Organizacja projektu
+
+- `main.c`.
+- `app/`.
+- `drivers/`.
+- `bsp/`.
+- `middleware/`.
+- `platform/`.
+- `config/`.
+- `tests/`.
+- Nagłówki publiczne i prywatne.
+- Konwencje nazw.
+- Moduły i interfejsy.
+
+### 35.3. Wzorce architektoniczne
+
+- Superloop.
+- Event-driven architecture.
+- State machine.
+- Hierarchical state machine.
+- Producer-consumer.
+- Publish-subscribe.
+- Active object – przegląd.
+- Layered architecture.
+- Dependency inversion w C.
+- HAL abstraction.
+
+### 35.4. Maszyny stanów
+
+- Stany.
+- Zdarzenia.
+- Przejścia.
+- Akcje wejścia/wyjścia.
+- Guard conditions.
+- Timeouty.
+- Tabela przejść.
+- Maszyna stanów sterownika.
+- Maszyna stanów protokołu.
+- Testowanie stanów.
+
+## 36. Zarządzanie błędami i diagnostyka firmware
+
+### 36.1. Kody błędów
+
+- Status enum.
+- Error code.
+- `bool` vs kod statusu.
+- Propagowanie błędów.
+- Błędy sprzętowe.
+- Błędy timeout.
+- Błędy komunikacji.
+- Błędy konfiguracji.
+
+### 36.2. Logowanie
+
+- UART logging.
+- Log levels.
+- Debug/info/warning/error.
+- Logowanie w ISR – ograniczenia.
+- Bufor logów.
+- Timestamp.
+- Trace ID – koncepcja.
+- Wyłączanie logów w release.
+- Koszt logowania.
+
+### 36.3. Diagnostyka urządzenia
+
+- Rejestr przyczyn resetu.
+- Liczniki błędów.
+- Status peryferiów.
+- Watchdog reason.
+- Crash dump.
+- Fault handler.
+- Diagnostyka komunikacji.
+- Tryb serwisowy.
+
+## 37. Watchdog, reset i odporność
+
+### 37.1. Watchdog
+
+- Independent watchdog.
+- Window watchdog.
+- Timeout.
+- Refresh.
+- Watchdog a blokada programu.
+- Watchdog w RTOS.
+- Karmienie watchdogów z wielu zadań.
+- Diagnostyka resetu.
+
+### 37.2. Odporność firmware
+
+- Timeouty.
+- Retry.
+- Backoff.
+- Recovery.
+- Safe state.
+- Failsafe.
+- Brown-out.
+- Niepoprawne dane wejściowe.
+- Utrata komunikacji.
+- Odzyskiwanie peryferiów.
+
+### 37.3. Niezawodność
+
+- Determinizm.
+- Fault containment.
+- Graceful degradation.
+- Redundancja.
+- Self-test.
+- Startup checks.
+- Runtime checks.
+- Health monitoring.
+
+## 38. Pamięć nieulotna i przechowywanie konfiguracji
+
+### 38.1. Typy pamięci
+
+- Flash.
+- EEPROM.
+- Emulated EEPROM.
+- FRAM.
+- SRAM podtrzymywana.
+- QSPI Flash.
+- Wear leveling.
+
+### 38.2. Operacje na Flash
+
+- Erase.
+- Program.
+- Page.
+- Sector.
+- Alignment.
+- Write granularity.
+- Ograniczona liczba cykli.
+- Read-while-write.
+- Blokady i ochrona.
+
+### 38.3. Dane trwałe
+
+- Konfiguracja.
+- Wersjonowanie struktury danych.
+- Magic number.
+- CRC.
+- Walidacja.
+- Domyślna konfiguracja.
+- Aktualizacja atomowa.
+- Dwa sloty konfiguracji.
+- Odporność na zanik zasilania.
+
+## 39. Bootloader i aktualizacja firmware
+
+### 39.1. Start urządzenia
+
+- Boot ROM.
+- Boot pins.
+- Boot mode.
+- Reset vector.
+- Bootloader producenta.
+- Aplikacja.
+- Przekazanie sterowania.
+- Ustawienie wektorów i stosu.
+
+### 39.2. Własny bootloader
+
+- Protokół aktualizacji.
+- Odbiór obrazu.
+- Walidacja rozmiaru.
+- CRC.
+- Podpis cyfrowy.
+- Weryfikacja firmware.
+- Zapis Flash.
+- Obsługa przerwanej aktualizacji.
+- Tryb recovery.
+
+### 39.3. OTA
+
+- Aktualizacja przez UART.
+- Aktualizacja przez USB.
+- Aktualizacja przez Ethernet/Wi-Fi.
+- A/B slots.
+- Rollback.
+- Boot confirmation.
+- Secure update.
+- Zarządzanie wersją.
+
+---
+
+# CZĘŚĆ VII – RTOS i systemy czasu rzeczywistego
+
+## 40. Wprowadzenie do RTOS
+
+### 40.1. System czasu rzeczywistego
+
+- Real-time system.
+- Hard real-time.
+- Firm real-time.
+- Soft real-time.
+- Deadline.
+- Latency.
+- Jitter.
+- Determinism.
+- Throughput a latency.
+
+### 40.2. Bare-metal a RTOS
+
+- Superloop.
+- Cooperative scheduling.
+- Preemptive scheduling.
+- Kiedy RTOS jest potrzebny?
+- Koszt pamięci RTOS.
+- Złożoność współbieżności.
+- Architektura aplikacji z RTOS.
+
+### 40.3. Planista
+
+- Scheduler.
+- Tick.
+- Tick rate.
+- Context switch.
+- Priorytet.
+- Ready/blocked/suspended.
+- Time slicing.
+- Preemption.
+- Idle task.
+
+## 41. FreeRTOS
+
+### 41.1. Podstawy FreeRTOS
+
+- Kernel.
+- Port.
+- Konfiguracja `FreeRTOSConfig.h`.
+- Heap schemes.
+- Tick rate.
+- Minimalny stack.
+- Priorytety.
+- Idle hook.
+- Tick hook.
+
+### 41.2. Zadania
+
+- `xTaskCreate`.
+- `vTaskDelete`.
+- `vTaskDelay`.
+- `vTaskDelayUntil`.
+- Task handle.
+- Stack size.
+- Task priority.
+- Task states.
+- Task notification.
+- Parametry zadania.
+- Usuwanie zadań.
+
+### 41.3. Komunikacja między zadaniami
+
+- Queue.
+- Queue send/receive.
+- Queue from ISR.
+- Task notification.
+- Stream buffer.
+- Message buffer.
+- Event group.
+- Wybór mechanizmu komunikacji.
+
+### 41.4. Synchronizacja
+
+- Mutex.
+- Binary semaphore.
+- Counting semaphore.
+- Recursive mutex.
+- Critical section.
+- Scheduler suspension.
+- Priority inheritance.
+- Deadlock.
+- Race condition.
+- Starvation.
+
+### 41.5. RTOS i przerwania
+
+- API z ISR.
+- Priorytety przerwań.
+- `FromISR`.
+- Yield from ISR.
+- Krótka ISR.
+- Przekazywanie zdarzeń do tasków.
+- Synchronizacja DMA i tasków.
+
+## 42. Zaawansowane zagadnienia RTOS
+
+### 42.1. Problemy współbieżności
+
+- Race condition.
+- Deadlock.
+- Livelock.
+- Priority inversion.
+- Starvation.
+- Reentrancy.
+- Thread safety.
+- Data race.
+
+### 42.2. Planowanie czasu rzeczywistego
+
+- Rate Monotonic Scheduling.
+- Deadline Monotonic.
+- Earliest Deadline First.
+- WCET.
+- Response time.
+- Utilization.
+- Deadline miss.
+- Analiza obciążenia CPU.
+
+### 42.3. Projektowanie aplikacji RTOS
+
+- Podział na taski.
+- Priorytety.
+- Rozmiar stosów.
+- Kolejki.
+- Synchronizacja.
+- Monitoring tasków.
+- Watchdog.
+- Obsługa przeciążeń.
+- Unikanie blokowania.
+- Testowanie deterministyczności.
+
+### 42.4. Inne systemy
+
+- Zephyr.
+- ThreadX / Azure RTOS.
+- embOS.
+- RT-Thread.
+- NuttX.
+- Porównanie RTOS.
+- Portowanie aplikacji.
+- POSIX w embedded.
+
+---
+
+# CZĘŚĆ VIII – ARM Cortex-M i platformy sprzętowe
+
+## 43. ARM Cortex-M
+
+### 43.1. Rodzina Cortex-M
+
+- Cortex-M0/M0+.
+- Cortex-M3.
+- Cortex-M4.
+- Cortex-M7.
+- Cortex-M23/M33.
+- Cortex-M55/M85 – przegląd.
+- Różnice rdzeni.
+- Thumb/Thumb-2.
+- FPU.
+- DSP instructions.
+
+### 43.2. Rejestry i wyjątki
+
+- R0–R12.
+- SP.
+- MSP.
+- PSP.
+- LR.
+- PC.
+- xPSR.
+- CONTROL.
+- PRIMASK.
+- BASEPRI.
+- FAULTMASK.
+- Exception entry/return.
+- Stacking.
+
+### 43.3. CMSIS
+
+- CMSIS-Core.
+- CMSIS-Device.
+- CMSIS-DSP.
+- CMSIS-NN.
+- Startup.
+- Intrinsics.
+- NVIC API.
+- SysTick.
+- DWT.
+- Core peripherals.
+
+### 43.4. Debugowanie Cortex-M
+
+- SWD.
+- JTAG.
+- Breakpoint sprzętowy.
+- Watchpoint.
+- Core registers.
+- Memory view.
+- Fault registers.
+- Semihosting.
+- ITM.
+- SWO.
+- Trace.
+
+## 44. Platforma STM32 – ścieżka przykładowa
+
+### 44.1. Rodziny STM32
+
+- STM32F0/F1/F3/F4.
+- STM32G0/G4.
+- STM32L0/L4/U5.
+- STM32H7.
+- Dobór układu.
+- Różnice peryferiów.
+
+### 44.2. Narzędzia ST
+
+- STM32CubeIDE.
+- STM32CubeMX.
+- STM32CubeProgrammer.
+- HAL.
+- LL.
+- CMSIS.
+- ST-Link.
+- Debugowanie i flashowanie.
+
+### 44.3. Praktyka STM32
+
+- GPIO.
+- EXTI.
+- RCC.
+- TIM.
+- PWM.
+- ADC.
+- DMA.
+- UART.
+- SPI.
+- I²C.
+- RTC.
+- WDT.
+- USB.
+- CAN/FDCAN.
+- Low-power.
+
+## 45. Inne popularne platformy
+
+### 45.1. AVR
+
+- Architektura AVR.
+- Rejestry.
+- GPIO.
+- Timery.
+- ADC.
+- UART/SPI/I²C.
+- avr-gcc.
+- avr-libc.
+- Programowanie ISP.
+
+### 45.2. PIC
+
+- Rodziny PIC.
+- Rejestry.
+- MPLAB X.
+- XC8.
+- Konfiguracja fuse bits.
+- Peryferia.
+- Debugowanie.
+
+### 45.3. RP2040 / RP2350
+
+- Dual-core.
+- PIO.
+- DMA.
+- GPIO.
+- Timery.
+- SDK C/C++.
+- Pico SDK.
+- Synchronizacja rdzeni.
+- Bootrom i UF2.
+
+### 45.4. ESP32
+
+- Rodzina ESP32.
+- Xtensa/RISC-V – zależnie od modelu.
+- ESP-IDF.
+- GPIO.
+- UART/SPI/I²C.
+- Wi-Fi.
+- Bluetooth.
+- FreeRTOS.
+- NVS.
+- OTA.
+- Power management.
+
+### 45.5. RISC-V
+
+- ISA.
+- Rejestry.
+- ABI.
+- Privilege modes.
+- Interrupts.
+- Toolchain.
+- Embedded RISC-V MCU.
+- Debugowanie.
+
+---
+
+# CZĘŚĆ IX – Komunikacja sieciowa i IoT
+
+## 46. Podstawy sieci dla embedded
+
+### 46.1. Warstwy komunikacji
+
+- Model OSI.
+- TCP/IP.
+- Ethernet.
+- MAC.
+- IP.
+- UDP.
+- TCP.
+- Porty.
+- Adresowanie.
+
+### 46.2. Adresowanie i protokoły
+
+- IPv4.
+- IPv6 – podstawy.
+- Maska podsieci.
+- Gateway.
+- ARP.
+- DHCP.
+- DNS.
+- ICMP.
+- MTU.
+- Broadcast i multicast.
+
+### 46.3. Transport
+
+- UDP.
+- TCP.
+- Nawiązanie połączenia.
+- Retransmisja.
+- Timeout.
+- Flow control.
+- Congestion control – przegląd.
+- Gniazda i API sieciowe.
+
+## 47. Stosy i protokoły IoT
+
+### 47.1. lwIP
+
+- Architektura lwIP.
+- Raw API.
+- Netconn API.
+- Socket API.
+- Pbuf.
+- Memory pools.
+- TCP/UDP.
+- DHCP/DNS.
+- Integracja z RTOS.
+- Integracja z Ethernet MAC/DMA.
+
+### 47.2. Protokoły aplikacyjne
+
+- HTTP.
+- HTTPS.
+- MQTT.
+- MQTT topics.
+- QoS.
+- Retained messages.
+- Last Will.
+- CoAP.
+- WebSocket – przegląd.
+- Modbus TCP.
+
+### 47.3. Łączność bezprzewodowa
+
+- Wi-Fi.
+- Bluetooth Classic.
+- BLE.
+- Zigbee.
+- Thread.
+- Matter – przegląd.
+- LoRa/LoRaWAN.
+- NFC.
+- Cellular IoT.
+- Dobór technologii do zastosowania.
+
+### 47.4. IoT security
+
+- TLS.
+- Certyfikaty.
+- Klucze urządzenia.
+- Provisioning.
+- Secure storage.
+- Bezpieczna aktualizacja.
+- Uwierzytelnianie.
+- Autoryzacja.
+- Zarządzanie tożsamością urządzenia.
+
+---
+
+# CZĘŚĆ X – Bezpieczeństwo, niezawodność i jakość firmware
+
+## 48. Bezpieczeństwo programowania w C
+
+### 48.1. Błędy pamięci
+
+- Buffer overflow.
+- Out-of-bounds read/write.
+- Use-after-free.
+- Double free.
+- Dangling pointer.
+- Null pointer dereference.
+- Uninitialized read.
+- Integer overflow.
+- Format string vulnerability.
+
+### 48.2. Bezpieczne projektowanie
+
+- Walidacja danych.
+- Kontrola długości.
+- Jawna własność pamięci.
+- Bezpieczne API.
+- Ograniczanie globalnego stanu.
+- Minimalizacja uprawnień.
+- Defensive programming.
+- Fail-safe defaults.
+
+### 48.3. Standardy i wytyczne
+
+- CERT C.
+- MISRA C.
+- SEI CERT.
+- ISO/IEC 9899.
+- Coding standards.
+- Static analysis.
+- Code review.
+- Deviations i uzasadnienia.
+- Reguły projektu.
+
+## 49. Bezpieczeństwo urządzeń embedded
+
+### 49.1. Podstawy bezpieczeństwa
+
+- Threat model.
+- Attack surface.
+- Secure boot.
+- Chain of trust.
+- Root of trust.
+- Firmware integrity.
+- Secure debug.
+- Debug port protection.
+
+### 49.2. Kryptografia w urządzeniu
+
+- Hash.
+- MAC/HMAC.
+- Symmetric encryption.
+- Asymmetric cryptography.
+- Digital signature.
+- Random number generator.
+- Key storage.
+- Key provisioning.
+- Anti-rollback.
+- Nieimplementowanie własnej kryptografii.
+
+### 49.3. Ochrona urządzenia
+
+- Readout protection.
+- Flash protection.
+- MPU.
+- TrustZone – zależnie od MCU.
+- Secure element.
+- Tamper detection.
+- Debug authentication.
+- Bezpieczne logi.
+- Ochrona aktualizacji.
+
+## 50. Niezawodność i jakość
+
+### 50.1. Jakość kodu
+
+- Czytelność.
+- Spójność stylu.
+- Małe funkcje.
+- Modułowość.
+- Dokumentacja.
+- Code review.
+- Refactoring.
+- Technical debt.
+
+### 50.2. Testy sprzętowe
+
+- Unit tests.
+- Integration tests.
+- Hardware-in-the-loop.
+- System tests.
+- Regression tests.
+- Stress tests.
+- Long-run tests.
+- Fault injection.
+- Power-cycle tests.
+- Testy skrajnych temperatur – kontekst przemysłowy.
+
+### 50.3. Analiza awarii
+
+- Reprodukcja błędu.
+- Logi.
+- Trace.
+- Fault dump.
+- Root cause analysis.
+- FMEA – wprowadzenie.
+- Failure mode.
+- Recovery strategy.
+- Raportowanie defektów.
+
+### 50.4. Normy branżowe – przegląd
+
+- IEC 61508.
+- ISO 26262.
+- IEC 62304.
+- EN 50128.
+- DO-178C.
+- Cyber Resilience Act – kontekst produktu.
+- Kiedy normy są wymagane?
+- Safety vs security.
+- Traceability.
+
+---
+
+# CZĘŚĆ XI – Optymalizacja i wydajność
+
+## 51. Optymalizacja kodu C
+
+### 51.1. Optymalizacja kompilatora
+
+- Poziomy optymalizacji.
+- Inlining.
+- Constant folding.
+- Dead code elimination.
+- Loop optimization.
+- Link-time optimization.
+- Optymalizacja rozmiaru.
+- Różnice debug/release.
+- Dlaczego nie optymalizować na ślepo?
+
+### 51.2. Wydajność CPU
+
+- Cykl instrukcji.
+- Koszt funkcji.
+- Koszt operacji.
+- Branching.
+- Cache locality.
+- Pipeline.
+- Branch prediction – jeśli dotyczy.
+- Unaligned access.
+- DSP instructions.
+- Profilowanie.
+
+### 51.3. Pamięć
+
+- Rozmiar `.text`.
+- Rozmiar `.data` i `.bss`.
+- Zużycie stosu.
+- Zużycie sterty.
+- Padding struktur.
+- Cache.
+- DMA.
+- Pamięć zewnętrzna.
+- Kompromis RAM/Flash/CPU.
+
+### 51.4. Energooszczędność
+
+- Dynamic power.
+- Static power.
+- Clock gating.
+- Sleep.
+- Stop.
+- Standby.
+- Deep sleep.
+- Wake-up source.
+- Wake-up latency.
+- Duty cycling.
+- Pomiar poboru prądu.
+
+## 52. Profilowanie i pomiary
+
+### 52.1. Pomiar czasu
+
+- Timer sprzętowy.
+- Cycle counter.
+- DWT CYCCNT.
+- GPIO toggle.
+- Oscyloskop.
+- Analizator logiczny.
+- Timestamp.
+- Pomiar WCET.
+
+### 52.2. Profilowanie pamięci
+
+- Linker map.
+- `size`.
+- Stack usage.
+- Stack watermark.
+- Heap tracing.
+- Memory leak.
+- Fragmentacja.
+- Sekcje i symbole.
+
+### 52.3. Optymalizacja komunikacji
+
+- Throughput.
+- Latency.
+- Jitter.
+- DMA.
+- Buforowanie.
+- Batch transfer.
+- Interrupt rate.
+- Rozmiar ramki.
+- Narzut protokołu.
+
+---
+
+# CZĘŚĆ XII – Narzędzia, workflow i profesjonalny proces wytwarzania
+
+## 53. System budowania
+
+### 53.1. Make
+
+- Makefile.
+- Target.
+- Dependency.
+- Variable.
+- Pattern rules.
+- Phony targets.
+- Build directory.
+- Clean.
+- Cross-compilation.
+
+### 53.2. CMake
+
+- `project`.
+- `add_executable`.
+- `add_library`.
+- `target_include_directories`.
+- `target_compile_definitions`.
+- `target_compile_options`.
+- Toolchain file.
+- Presets.
+- CTest.
+- Cross-compiling.
+
+### 53.3. Build system embedded
+
+- Startup files.
+- Linker script.
+- Compiler flags.
+- Linker flags.
+- SDK.
+- HAL sources.
+- Generated code.
+- Reproducible build.
+- Firmware artifacts.
+
+## 54. Debuggery i sprzętowe narzędzia pracy
+
+### 54.1. Debug probes
+
+- ST-Link.
+- J-Link.
+- CMSIS-DAP.
+- DAPLink.
+- OpenOCD.
+- pyOCD.
+- GDB server.
+- Debug adapter configuration.
+
+### 54.2. Narzędzia pomiarowe
+
+- Multimetr.
+- Oscyloskop.
+- Analizator logiczny.
+- Zasilacz laboratoryjny.
+- Elektroniczne obciążenie.
+- Generator.
+- Sonda prądowa.
+- Pomiar poboru energii.
+
+### 54.3. Analiza komunikacji
+
+- UART terminal.
+- Logic analyzer decoder.
+- Wireshark.
+- CAN analyzer.
+- USB analyzer.
+- I²C/SPI decode.
+- Trace tools.
+
+## 55. Git i współpraca
+
+### 55.1. Git
+
+- Repozytorium.
+- Commit.
+- Branch.
+- Merge.
+- Rebase.
+- Tag.
+- Stash.
+- Diff.
+- Blame.
+- Bisect.
+- `.gitignore`.
+- Submodules – przegląd.
+
+### 55.2. Organizacja pracy
+
+- Issue.
+- Pull request.
+- Code review.
+- Commit message.
+- Release.
+- Changelog.
+- Versioning.
+- Semantic versioning.
+- Dokumentacja zmian.
+
+## 56. CI/CD dla firmware
+
+### 56.1. Continuous Integration
+
+- Automatyczna kompilacja.
+- Wiele konfiguracji.
+- Warnings as errors.
+- Static analysis.
+- Unit tests.
+- Test coverage.
+- Artifact upload.
+- Build matrix.
+
+### 56.2. Continuous Delivery
+
+- Wersjonowanie firmware.
+- Pakowanie BIN/HEX/ELF.
+- Manifest.
+- Hash.
+- Podpis.
+- Release notes.
+- Archiwizacja toolchaina.
+- Reproducible builds.
+
+### 56.3. Automatyzacja testów sprzętowych
+
+- Test bench.
+- Programator sterowany skryptem.
+- UART test harness.
+- HIL.
+- Power cycling.
+- Automatyczne pomiary.
+- Raport z testów.
+
+---
+
+# CZĘŚĆ XIII – Projekty praktyczne i laboratoria
+
+> Projekty powinny rosnąć stopniowo. Każdy projekt warto realizować w osobnym repozytorium lub katalogu, z README, schematem połączeń, opisem testów i listą znanych ograniczeń.
+
+## 57. Projekty C bez mikrokontrolera
+
+### 57.1. Poziom podstawowy
+
+- Kalkulator konsolowy.
+- Konwerter systemów liczbowych.
+- Analizator bitów.
+- Prosty rejestr pomiarów.
+- Menu tekstowe.
+- Parser komend.
+- Konwerter jednostek.
+- Program do analizy tablicy danych.
+
+### 57.2. Poziom średni
+
+- System zarządzania czujnikami.
+- Symulator rejestrów GPIO.
+- Symulator timera.
+- Parser ramek binarnych.
+- Ring buffer.
+- Logger.
+- Maszyna stanów.
+- Biblioteka do operacji bitowych.
+
+### 57.3. Poziom zaawansowany
+
+- Biblioteka protokołu.
+- System konfiguracji z walidacją.
+- Scheduler kooperacyjny.
+- Symulator urządzenia.
+- Test harness.
+- Parser strumienia bajtów.
+- Moduł pamięci/puli obiektów.
+
+## 58. Projekty na mikrokontrolerze
+
+### 58.1. Pierwsze urządzenia
+
+- Migająca LED.
+- Przycisk i LED.
+- Kilka LED i maski bitowe.
+- Buzzer.
+- Odczyt potencjometru przez ADC.
+- Sterowanie PWM.
+- Pomiar czasu timerem.
+- UART echo.
+
+### 58.2. Komunikacja i sensory
+
+- Czujnik I²C.
+- Pamięć SPI.
+- Wyświetlacz.
+- Odczyt temperatury.
+- Rejestrator pomiarów.
+- UART command interface.
+- Parser protokołu.
+- CAN node.
+
+### 58.3. Projekty wielomodułowe
+
+- Stacja pogodowa.
+- Data logger.
+- Sterownik silnika.
+- System alarmowy.
+- Kontroler oświetlenia.
+- Monitor zasilania.
+- Sterownik wentylatora.
+- Urządzenie z konfiguracją w Flash.
+
+### 58.4. Projekty RTOS
+
+- Kilka zadań okresowych.
+- Kolejka danych z UART.
+- ADC + DMA + przetwarzanie.
+- Logger wielozadaniowy.
+- Monitor systemu.
+- Sterownik z watchdogiem.
+- Aplikacja z komunikacją sieciową.
+
+### 58.5. Projekty zaawansowane
+
+- Bootloader.
+- Aktualizacja firmware.
+- Bezpieczny logger.
+- Gateway CAN-Ethernet.
+- Urządzenie IoT MQTT.
+- System pomiarowy z HIL.
+- Firmware z A/B update.
+- Urządzenie z secure boot – zależnie od platformy.
+
+## 59. Laboratoria i ćwiczenia przekrojowe
+
+- Odczytaj rejestr z datasheet i opisz każdy bit.
+- Oblicz ustawienia timera dla zadanej częstotliwości.
+- Wyznacz baud rate i błąd UART.
+- Zinterpretuj przebieg SPI.
+- Odczytaj transakcję I²C analizatorem logicznym.
+- Zmierz czas ISR.
+- Zmierz zużycie stosu.
+- Zbadaj plik mapy linkera.
+- Wymuś i zdiagnozuj HardFault.
+- Zasymuluj przepełnienie bufora.
+- Napisz parser odporny na niekompletne ramki.
+- Zmierz pobór prądu w sleep i active.
+- Przetestuj odzyskiwanie po błędzie komunikacji.
+- Zbuduj firmware dla dwóch konfiguracji sprzętowych.
+
+---
+
+# CZĘŚĆ XIV – Tematy specjalistyczne i dalszy rozwój
+
+## 60. DSP i przetwarzanie sygnałów
+
+- Próbkowanie.
+- Nyquist.
+- Aliasing.
+- Kwantyzacja.
+- Filtry FIR.
+- Filtry IIR.
+- FFT.
+- DFT.
+- Okna.
+- Fixed-point DSP.
+- CMSIS-DSP.
+- Filtracja danych z ADC.
+- Analiza sygnałów czujników.
+
+## 61. Sterowanie i automatyka
+
+- Sprzężenie zwrotne.
+- Układ otwarty i zamknięty.
+- PID.
+- Anti-windup.
+- PWM a sterowanie.
+- Enkoder.
+- Pomiar prędkości.
+- Sterowanie silnikiem DC.
+- BLDC – przegląd.
+- FOC – przegląd.
+- Stabilność układu.
+- Próbkowanie w sterowaniu.
+
+## 62. Systemy wielordzeniowe i zaawansowane MCU
+
+- Dual-core MCU.
+- Komunikacja między rdzeniami.
+- Shared memory.
+- Mailbox.
+- Hardware semaphore.
+- Cache coherency.
+- Memory barriers.
+- Rozdział zadań.
+- Synchronizacja.
+- Debugowanie wielordzeniowe.
+
+## 63. FPGA i logika programowalna – orientacyjnie
+
+- MCU a FPGA.
+- LUT.
+- Flip-flop.
+- HDL.
+- Verilog/VHDL.
+- Soft-core CPU.
+- Interfejs MCU-FPGA.
+- DMA i szybkie interfejsy.
+- Kiedy FPGA ma sens?
+
+## 64. Linux Embedded
+
+- Linux a bare-metal.
+- Boot ROM.
+- Bootloader.
+- U-Boot.
+- Kernel.
+- Device tree.
+- Root filesystem.
+- BusyBox.
+- Cross toolchain.
+- Kernel modules.
+- Device drivers.
+- GPIO/I²C/SPI w Linux.
+- Buildroot.
+- Yocto.
+- Aktualizacja systemu.
+- Diagnostyka urządzenia.
+
+## 65. Standardy, proces i specjalizacje branżowe
+
+- Automotive embedded.
+- Industrial automation.
+- Medical devices.
+- Aerospace.
+- Consumer electronics.
+- Functional safety.
+- Cybersecurity.
+- Secure lifecycle.
+- Traceability.
+- Requirements engineering.
+- Verification and validation.
+- Dokumentacja techniczna.
+- Zarządzanie konfiguracją.
+
+---
+
+# CZĘŚĆ XV – Słownik, ściągi i materiały referencyjne
+
+## 66. Słownik pojęć C
+
+- Typ.
+- Obiekt.
+- Wartość.
+- Adres.
+- Wskaźnik.
+- Dereferencja.
+- Zakres.
+- Czas życia.
+- Linkage.
+- Deklaracja.
+- Definicja.
+- UB.
+- ABI.
+- Alignment.
+- Padding.
+- Translation unit.
+
+## 67. Słownik embedded
+
+- MCU.
+- MPU.
+- SoC.
+- Firmware.
+- Bare-metal.
+- HAL.
+- BSP.
+- ISR.
+- NVIC.
+- DMA.
+- GPIO.
+- ADC.
+- DAC.
+- PWM.
+- UART.
+- SPI.
+- I²C.
+- CAN.
+- RTOS.
+- WCET.
+- Jitter.
+- Watchdog.
+- Bootloader.
+
+## 68. Ściągi praktyczne
+
+- Typy całkowite i zakresy.
+- Specyfikatory `printf`.
+- Operatory bitowe.
+- Priorytety operatorów.
+- Deklaracje wskaźników.
+- Makra i preprocesor.
+- GCC flags.
+- GDB commands.
+- Sekcje pamięci.
+- Rejestry i maski.
+- UART/SPI/I²C.
+- Timer/PWM.
+- ADC/DMA.
+- FreeRTOS API.
+- Kody błędów i statusy.
+
+## 69. Dokumentacja i źródła wiedzy
+
+- Standard języka C.
+- Dokumentacja GCC.
+- Dokumentacja Clang.
+- Dokumentacja GDB.
+- Dokumentacja ARM.
+- CMSIS.
+- Datasheet producenta.
+- Reference manual.
+- Errata.
+- Application notes.
+- Dokumentacja RTOS.
+- CERT C.
+- MISRA C.
+- Dokumentacja narzędzi debug.
+
+---
+
+# **1.1. Czym jest język C?**
+
+## **1. C — język, który pozwala rozmawiać z komputerem bliżej sprzętu**
+
+Język C jest językiem programowania ogólnego przeznaczenia, który pozwala tworzyć zarówno niewielkie programy użytkowe, jak i bardzo rozbudowane systemy operacyjne, sterowniki urządzeń, biblioteki systemowe czy oprogramowanie działające bezpośrednio na mikrokontrolerach.
+
+Jego wyjątkowość polega na tym, że łączy dwa światy:
+
+- **Świat programowania** — zmienne, funkcje, warunki, pętle, struktury danych i algorytmy.
+- **Świat sprzętu komputerowego** — pamięć, adresy, rejestry procesora, operacje bitowe, stos, magistrale i urządzenia peryferyjne.
+
+W wielu współczesnych językach programowania programista może tworzyć aplikacje, nie zastanawiając się szczególnie nad tym, gdzie dokładnie znajdują się dane w pamięci, jak są reprezentowane ani w jaki sposób procesor wykonuje poszczególne instrukcje.
+
+C daje znacznie większą możliwość kontrolowania tych zagadnień.
+
+Przykładowo, w C możesz samodzielnie zdecydować:
+
+- ile pamięci przeznaczyć na określone dane;
+- kiedy pamięć zaalokować i kiedy ją zwolnić;
+- w jaki sposób przekazywać dane pomiędzy funkcjami;
+- jak pracować z konkretnym adresem pamięci;
+- jak manipulować pojedynczymi bitami;
+- jak komunikować się z urządzeniami sprzętowymi.
+
+To nie oznacza, że każdy program w C musi być skomplikowany lub operować bezpośrednio na sprzęcie. Możesz napisać zwykły kalkulator, program tekstowy czy prostą aplikację konsolową.
+
+Różnica polega na tym, że C daje Ci możliwość zejścia znacznie niżej, kiedy rzeczywiście tego potrzebujesz.
+
+**Ważna myśl:** C nie ukrywa przed programistą tak wielu szczegółów działania komputera jak języki korzystające z rozbudowanych środowisk wykonawczych. Dzięki temu jest doskonałym narzędziem do nauki tego, co dzieje się pomiędzy napisanym kodem a fizycznym procesorem.
+
+## **2. Historia języka C — dlaczego w ogóle powstał?**
+
+Historia języka C jest mocno związana z rozwojem systemów operacyjnych i komputerów w latach 60. oraz 70. XX wieku.
+
+W tamtym okresie programowanie wyglądało inaczej niż dzisiaj. Komputery miały znacznie bardziej ograniczone zasoby, pamięć była droga, procesory oferowały ograniczone możliwości, a programiści często musieli pracować bardzo blisko architektury konkretnej maszyny.
+
+Jednym z najważniejszych języków wykorzystywanych w tamtym czasie był asembler (Assembly).
+
+Asembler pozwalał programiście wydawać procesorowi bardzo konkretne polecenia. Można było kontrolować jego pracę na niskim poziomie, ale miało to swoją cenę.
+
+Kod asemblerowy był:
+
+- mocno związany z konkretną architekturą procesora;
+- trudniejszy w utrzymaniu przy dużych projektach;
+- bardziej czasochłonny w tworzeniu;
+- mniej wygodny do przenoszenia pomiędzy różnymi komputerami.
+
+Potrzebny był język, który zachowałby możliwość kontrolowania sprzętu, ale jednocześnie pozwalał pisać programy w bardziej uporządkowany i czytelny sposób.
+
+### **2.1. Powstanie języka C**
+
+Język C został opracowany przez **Dennisa Ritchiego** w Bell Laboratories, w pierwszej połowie lat 70. XX wieku. Prace nad nim były związane z rozwojem systemu operacyjnego UNIX.
+
+C nie powstał jako kolejny język do pisania prostych aplikacji biurowych. Jego istotnym celem było tworzenie oprogramowania systemowego.
+
+Ważnym poprzednikiem C był język B, opracowany przez Kena Thompsona. C rozwinął tę koncepcję, dodając między innymi bogatszy system typów danych i konstrukcje pozwalające wygodniej opisywać złożone operacje.
+
+Jednym z najważniejszych wydarzeń w historii C było przepisanie dużej części systemu UNIX z asemblera na C.
+
+Dlaczego było to tak istotne?
+
+Wcześniej system operacyjny był mocno związany z konkretnym sprzętem. Przeniesienie go na inną architekturę wymagało dużej ilości pracy.
+
+Dzięki C znacznie większa część systemu mogła być opisana w języku niezależnym od konkretnego procesora. Wystarczyło przygotować odpowiednie elementy zależne od sprzętu i kompilator dla nowej platformy.
+
+To był jeden z fundamentów sukcesu języka C.
+
+### **2.2. Standaryzacja języka**
+
+Wraz z rosnącą popularnością C pojawił się problem: różne kompilatory zaczęły implementować język w nieco odmienny sposób.
+
+Program napisany dla jednego środowiska nie zawsze zachowywał się identycznie w innym.
+
+Dlatego potrzebny był wspólny standard.
+
+Najważniejsze etapy rozwoju:
+
+| Standard     | Rok  | Znaczenie                                                     |
+| ------------ | ---- | ------------------------------------------------------------- |
+| K&R C        | 1978 | Opis języka przedstawiony przez Kernighana i Ritchiego        |
+| ANSI C / C89 | 1989 | Pierwsza szeroko przyjęta standaryzacja                       |
+| C90          | 1990 | Międzynarodowy standard ISO                                   |
+| C99          | 1999 | Między innymi nowe typy całkowite, deklaracje w pętlach i VLA |
+| C11          | 2011 | Między innymi atomiki i obsługa wątków w standardzie          |
+| C17          | 2018 | Głównie poprawki i doprecyzowania C11                         |
+| C23          | 2024 | Kolejny duży etap rozwoju języka                              |
+
+Standard określa, jakie konstrukcje języka powinien obsługiwać zgodny kompilator oraz jakie zachowanie powinien zapewniać program.
+
+To ważne, ponieważ kiedy uczysz się C, nie uczysz się wyłącznie składni jednego kompilatora. Uczysz się języka posiadającego formalną specyfikację.
+
+## **3. C jako język kompilowany — co dzieje się z kodem?**
+
+C jest językiem kompilowanym.
+
+Co to oznacza w praktyce?
+
+Kiedy piszesz program, tworzysz plik źródłowy, na przykład:
+
+`main.c`
+
+Komputer nie wykonuje bezpośrednio tekstu, który widzisz w edytorze. Kod źródłowy musi zostać przetworzony do postaci zrozumiałej dla procesora.
+
+Tym zajmuje się narzędzie zwane kompilatorem.
+
+### **3.1. Przykład kodu źródłowego**
+
+Załóżmy, że tworzysz bardzo prosty program:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Hello, World!\n");
+    return 0;
+}
+```
+
+Dla człowieka kod jest stosunkowo łatwy do zrozumienia.
+
+Widzimy funkcję `main`, wywołanie `printf` i zwrócenie wartości `0`.
+
+Procesor nie rozumie jednak bezpośrednio takich konstrukcji jak:
+
+- `int`;
+- `return`;
+- `printf`;
+- `main`;
+- nawiasy klamrowe;
+- instrukcje warunkowe.
+
+Są to elementy języka programowania, które muszą zostać przetłumaczone na instrukcje odpowiednie dla danej architektury.
+
+### **3.2. Etapy kompilacji**
+
+Proces tworzenia programu w C można podzielić na kilka etapów.
+
+**Etap 1 — Preprocessing**
+
+Preprocesor analizuje dyrektywy rozpoczynające się znakiem `#`.
+
+Przykładowo:
+
+```c
+#include <stdio.h>
+#define MAX_VALUE 100
+```
+
+Dyrektywa `#include` powoduje włączenie zawartości odpowiedniego nagłówka na etapie preprocessingu, a `#define` definiuje makro.
+
+Preprocesor przygotowuje kod do dalszego przetwarzania.
+
+**Etap 2 — Kompilacja**
+
+Kompilator analizuje kod źródłowy, sprawdza jego poprawność i przekształca go do postaci pośredniej, a następnie zwykle do kodu asemblerowego.
+
+Na tym etapie mogą wystąpić błędy składniowe, błędy typów czy inne problemy wykrywane przez kompilator.
+
+**Etap 3 — Asemblacja**
+
+Assembler przekształca kod asemblerowy w kod maszynowy zapisany w pliku obiektowym.
+
+Przykładowe rozszerzenia plików obiektowych:
+
+- `.o` — popularne w systemach Linux i Unix;
+- `.obj` — popularne w środowisku Windows.
+
+**Etap 4 — Linkowanie**
+
+Linker łączy pliki obiektowe oraz potrzebne biblioteki.
+
+Dlaczego jest to konieczne?
+
+Wyobraź sobie, że Twój program wywołuje funkcję `printf`. Jej implementacja nie znajduje się w napisanym przez Ciebie pliku `main.c`.
+
+Linker pomaga połączyć Twój kod z odpowiednią implementacją funkcji pochodzącą z biblioteki.
+
+W rezultacie powstaje program wykonywalny.
+
+**Etap 5 — Uruchomienie**
+
+System operacyjny ładuje program do pamięci i rozpoczyna jego wykonywanie.
+
+W przypadku typowego programu desktopowego odbywa się to pod kontrolą systemu operacyjnego. W przypadku firmware uruchomienie wygląda inaczej — program może zostać zapisany w pamięci Flash mikrokontrolera i wykonywać się bez tradycyjnego systemu operacyjnego.
+
+### **3.3. Schemat całego procesu**
+
+**Kod źródłowy**
+
+main.c
+
+**Preprocessing**
+
+Rozwijanie dyrektyw i makr
+
+**Kompilacja**
+
+Analiza i generowanie kodu
+
+**Asemblacja**
+
+Pliki obiektowe .o / .obj
+
+**Linkowanie**
+
+Łączenie kodu i bibliotek
+
+Wynik
+
+**Program wykonywalny**
+
+Warto wiedzieć, że w rzeczywistych narzędziach część tych etapów może być połączona i wykonywana automatycznie. Przykładowo GCC potrafi przeprowadzić cały proces jednym poleceniem.
+
+```bash
+gcc main.c -o program
+```
+
+Nie musisz więc ręcznie uruchamiać każdego narzędzia.
+
+Ale zrozumienie tych etapów będzie później bardzo ważne. Kiedy zaczniesz pracować z wieloma plikami `.c`, plikami nagłówkowymi, bibliotekami i linkerem w projektach embedded, wiedza o tym, co dokładnie dzieje się podczas budowania programu, przestanie być teorią.
+
+## **4. C a C++ — podobieństwo nie oznacza tego samego języka**
+
+C i C++ są często wrzucane do jednego worka. Nie bez powodu: C++ wywodzi się historycznie z C, a oba języki mają wiele wspólnych elementów składniowych.
+
+Jeżeli znasz podstawy jednego z nich, niektóre konstrukcje drugiego będą wyglądały znajomo.
+
+Jednak C i C++ to dwa odrębne języki, posiadające różne modele programowania, funkcje językowe i standardowe biblioteki.
+
+### **4.1. C — prostszy model języka**
+
+C skupia się przede wszystkim na:
+
+- funkcjach;
+- typach podstawowych;
+- strukturach;
+- wskaźnikach;
+- tablicach;
+- operacjach na pamięci;
+- modułowym organizowaniu kodu.
+
+Nie ma w nim natywnego systemu klas i dziedziczenia znanego z C++.
+
+Nie oznacza to, że w C nie można projektować dużych i dobrze zorganizowanych systemów. Można. Wykorzystuje się do tego między innymi struktury, funkcje, wskaźniki i odpowiednio zaprojektowane interfejsy modułów.
+
+### **4.2. C++ — więcej mechanizmów abstrakcji**
+
+C++ oferuje znacznie szerszy zestaw możliwości.
+
+Przykładowo:
+
+- klasy i obiekty;
+- dziedziczenie;
+- polimorfizm;
+- przeciążanie funkcji;
+- szablony;
+- przeciążanie operatorów;
+- wyjątki;
+- mechanizmy zarządzania zasobami, takie jak RAII;
+- rozbudowaną bibliotekę standardową.
+
+Dzięki temu można budować bardzo zaawansowane abstrakcje i organizować duże systemy na wiele sposobów.
+
+### **4.3. Przykład różnicy**
+
+W C możesz zdefiniować strukturę:
+
+```c
+struct Player
+{
+    int health;
+    int score;
+};
+```
+
+Następnie możesz utworzyć zmienną i przypisać jej wartości:
+
+```c
+struct Player player;
+
+player.health = 100;
+player.score = 50;
+```
+
+W C++ możesz zrobić coś podobnego, ale dodatkowo możesz zdefiniować klasę zawierającą dane oraz funkcje operujące na tych danych:
+
+```cpp
+class Player
+{
+public:
+    int health;
+    int score;
+
+    void takeDamage(int damage)
+    {
+        health -= damage;
+    }
+};
+```
+
+W C++ można więc bezpośrednio powiązać dane i operacje w ramach klasy.
+
+W C podobny efekt można osiągnąć poprzez strukturę i osobne funkcje:
+
+```c
+struct Player
+{
+    int health;
+    int score;
+};
+
+void player_take_damage(struct Player *player, int damage)
+{
+    player->health -= damage;
+}
+```
+
+Zwróć uwagę na wskaźnik `struct Player *player`.
+
+Funkcja otrzymuje adres struktury i może zmieniać jej zawartość. To przykład sposobu organizowania kodu w C bez klas.
+
+### **4.4. Najważniejsze różnice**
+
+| Cecha                       | C                         | C++                |
+| --------------------------- | ------------------------- | ------------------ |
+| Główny model                | Proceduralny              | Wieloparadygmatowy |
+| Funkcje                     | Tak                       | Tak                |
+| Struktury                   | Tak                       | Tak                |
+| Klasy                       | Nie                       | Tak                |
+| Dziedziczenie               | Nie                       | Tak                |
+| Polimorfizm obiektowy       | Nie jako mechanizm języka | Tak                |
+| Szablony                    | Nie                       | Tak                |
+| Wskaźniki                   | Tak                       | Tak                |
+| Ręczne zarządzanie pamięcią | Tak                       | Tak                |
+| RAII                        | Nie jako mechanizm języka | Tak                |
+| Biblioteka standardowa      | Biblioteka C              | Biblioteka C++     |
+
+Ważna uwaga: C++ nie jest po prostu „C z dodatkowymi funkcjami”. Współczesny C++ ma własne zasady, których nie można automatycznie przenosić na C. Nie każdy poprawny program w C jest poprawnym programem w C++ i odwrotnie.
+
+### **4.5. Dlaczego uczymy się C zamiast od razu C++?**
+
+Ponieważ naszym celem jest również zrozumienie tego, co dzieje się pod warstwą abstrakcji.
+
+C pozwoli nam dokładnie przepracować:
+
+- reprezentację danych w pamięci;
+- wskaźniki i adresy;
+- alokację i zwalnianie pamięci;
+- operacje bitowe;
+- kompilację i linkowanie;
+- współpracę kodu z architekturą procesora.
+
+To fundamenty, które przydadzą się później również w C++.
+
+Nie chodzi o to, że C jest zawsze lepszy od C++. Chodzi o to, że na potrzeby tej ścieżki nauki C daje nam bardzo dobry punkt wyjścia do poznawania systemów komputerowych od środka.
+
+## **5. C a języki wysokiego poziomu**
+
+Żeby dobrze zrozumieć miejsce języka C, warto porównać go z językami, które częściej spotyka się przy tworzeniu aplikacji internetowych, mobilnych czy biznesowych.
+
+Przykładowo:
+
+- Python;
+- JavaScript;
+- Java;
+- C#;
+- PHP.
+
+Nie oznacza to, że wszystkie te języki działają identycznie. Różnią się sposobem wykonywania kodu, zarządzania pamięcią i organizacji środowiska uruchomieniowego.
+
+Łączy je jednak to, że często zapewniają programiście więcej gotowych mechanizmów i abstrakcji niż C.
+
+### **5.1. Co oznacza wysoki poziom abstrakcji?**
+
+Wyobraź sobie, że chcesz przechować pewną wartość liczbową.
+
+W Pythonie możesz napisać:
+
+```python
+value = 100
+```
+
+Nie musisz określać typu zmiennej w deklaracji. Python sam zarządza obiektem reprezentującym tę wartość.
+
+W C musisz jawnie określić typ:
+
+```c
+int value = 100;
+```
+
+Tutaj deklarujesz zmienną typu `int`.
+
+To istotna różnica.
+
+W C typ danych jest częścią deklaracji i wpływa na sposób, w jaki kompilator interpretuje operacje na tej zmiennej.
+
+Dodatkowo programista musi znacznie bardziej świadomie podchodzić do rozmiaru danych, ich reprezentacji i czasu życia.
+
+### **5.2. Zarządzanie pamięcią**
+
+W wielu językach wysokiego poziomu pamięć jest zarządzana automatycznie.
+
+Przykładowo Python wykorzystuje mechanizmy zarządzania obiektami i automatycznego odzyskiwania pamięci.
+
+W C masz znacznie większą kontrolę nad alokacją pamięci.
+
+Możesz wykorzystać między innymi:
+
+```c
+malloc()
+```
+
+do dynamicznego przydzielenia pamięci oraz:
+
+```c
+free()
+```
+
+do jej zwolnienia.
+
+Przykład:
+
+```c
+#include <stdlib.h>
+
+int main(void)
+{
+    int *number = malloc(sizeof(int));
+
+    if (number == NULL)
+    {
+        return 1;
+    }
+
+    *number = 100;
+
+    free(number);
+
+    return 0;
+}
+```
+
+Nie musisz jeszcze rozumieć wszystkich szczegółów tego kodu. Do wskaźników i dynamicznej alokacji pamięci dojdziemy w kolejnych rozdziałach.
+
+Na tym etapie ważne jest zrozumienie jednej rzeczy:
+
+**W C programista bierze znacznie większą odpowiedzialność za poprawne zarządzanie pamięcią.**
+
+Jeżeli przydzielisz pamięć i jej nie zwolnisz, możesz doprowadzić do wycieku pamięci.
+
+Jeżeli zwolnisz ją dwa razy, możesz doprowadzić do poważnego błędu.
+
+Jeżeli spróbujesz korzystać z pamięci po jej zwolnieniu, program może zachowywać się nieprzewidywalnie.
+
+To właśnie dlatego nauka C wymaga zrozumienia nie tylko składni, ale również działania pamięci komputera.
+
+### **5.3. Czy języki wysokiego poziomu są gorsze?**
+
+Absolutnie nie.
+
+Wysoki poziom abstrakcji jest ogromną zaletą, kiedy tworzysz aplikację internetową, system biznesowy, interfejs użytkownika czy usługę backendową.
+
+Nie zawsze potrzebujesz wiedzieć, pod jakim adresem pamięci znajduje się dany obiekt.
+
+Nie zawsze chcesz ręcznie zarządzać pamięcią.
+
+Nie zawsze chcesz zajmować się szczegółami działania procesora.
+
+Często ważniejsze jest szybkie dostarczenie funkcjonalności, czytelność kodu i bezpieczeństwo.
+
+C jest przydatny wtedy, kiedy potrzebujesz większej kontroli nad sposobem działania programu i jego współpracą ze sprzętem.
+
+## **6. Gdzie wykorzystuje się język C?**
+
+Tutaj dochodzimy do jednej z najważniejszych części całej lekcji.
+
+C nie jest językiem, który istnieje wyłącznie w podręcznikach, starych projektach czy przykładach akademickich.
+
+Jest wykorzystywany w wielu obszarach współczesnej informatyki.
+
+### **6.1. Systemy operacyjne**
+
+Jednym z najbardziej znanych zastosowań C jest tworzenie systemów operacyjnych.
+
+Przykładem jest jądro systemu Linux.
+
+Jądro odpowiada między innymi za:
+
+- zarządzanie procesami;
+- zarządzanie pamięcią;
+- komunikację ze sprzętem;
+- obsługę urządzeń;
+- system plików;
+- mechanizmy bezpieczeństwa;
+- udostępnianie interfejsów systemowych aplikacjom.
+
+To oprogramowanie musi bardzo precyzyjnie współpracować z procesorem i pozostałymi elementami komputera.
+
+C pozwala tworzyć takie mechanizmy z dużą kontrolą nad reprezentacją danych i sposobem wykonywania operacji.
+
+Warto jednak wiedzieć, że współczesne systemy operacyjne mogą wykorzystywać również inne języki. Linux zawiera także kod asemblerowy, a jego rozwój obejmuje między innymi Rust.
+
+### **6.2. Firmware i mikrokontrolery**
+
+To obszar szczególnie istotny dla naszej dalszej nauki.
+
+Firmware to oprogramowanie przeznaczone do działania w urządzeniach elektronicznych.
+
+Może znajdować się między innymi w:
+
+- sterownikach urządzeń;
+- routerach;
+- urządzeniach przemysłowych;
+- sprzęcie medycznym;
+- systemach samochodowych;
+- urządzeniach IoT;
+- mikrokontrolerach;
+- urządzeniach pomiarowych.
+
+Przykładowo mikrokontroler może sterować silnikiem, odczytywać temperaturę, obsługiwać przyciski i komunikować się z innymi układami.
+
+Program napisany w C może odpowiadać za wszystkie te zadania.
+
+Wyobraź sobie prosty system kontroli temperatury.
+
+Mikrokontroler:
+
+1. Odczytuje wartość z czujnika.
+2. Przetwarza otrzymane dane.
+3. Porównuje temperaturę z wartością zadaną.
+4. Podejmuje decyzję o uruchomieniu wentylatora.
+5. Steruje wyjściem PWM.
+6. Przesyła informacje diagnostyczne przez UART.
+
+To już nie jest zwykły program konsolowy. Kod musi współpracować z fizycznym urządzeniem.
+
+I właśnie tutaj C odgrywa bardzo ważną rolę.
+
+### **6.3. Sterowniki urządzeń**
+
+Sterownik urządzenia, czyli _device driver_, to oprogramowanie umożliwiające systemowi operacyjnemu komunikację z określonym sprzętem.
+
+Przykładowo sterownik może obsługiwać:
+
+- kartę sieciową;
+- kontroler USB;
+- urządzenie audio;
+- kontroler dysku;
+- urządzenie PCIe;
+- określony układ elektroniczny.
+
+Sterowniki często wymagają pracy na niskim poziomie, dostępu do rejestrów urządzenia, obsługi przerwań i synchronizacji.
+
+C jest tutaj bardzo często wykorzystywany.
+
+### **6.4. Biblioteki systemowe**
+
+Biblioteki są gotowymi zbiorami funkcji i mechanizmów, które można wykorzystać w innych programach.
+
+Przykłady obszarów, w których C odgrywa ważną rolę:
+
+- operacje na plikach;
+- obsługa pamięci;
+- komunikacja sieciowa;
+- przetwarzanie danych;
+- kryptografia;
+- kompresja;
+- obsługa formatów plików.
+
+Jednym z najbardziej znanych przykładów jest biblioteka standardowa C.
+
+To dzięki niej możesz korzystać między innymi z funkcji:
+
+```c
+printf()
+strlen()
+malloc()
+free()
+fopen()
+fclose()
+```
+
+Nie musisz samodzielnie implementować wszystkiego od zera.
+
+### **6.5. Narzędzia systemowe**
+
+C jest wykorzystywany również przy tworzeniu programów, które stanowią część infrastruktury informatycznej.
+
+Przykłady:
+
+- kompilatory;
+- interpretery;
+- narzędzia diagnostyczne;
+- narzędzia do analizy pamięci;
+- narzędzia sieciowe;
+- systemy monitorowania;
+- narzędzia do przetwarzania danych.
+
+Warto pamiętać, że wiele popularnych narzędzi systemowych ma długą historię związaną z językiem C.
+
+## **7. Zalety języka C**
+
+C przetrwał dziesięciolecia nie bez powodu.
+
+Mimo rozwoju wielu nowoczesnych języków nadal ma zastosowania, w których jego charakterystyka jest szczególnie cenna.
+
+### **7.1. Wydajność**
+
+C pozwala tworzyć programy, które mogą działać bardzo wydajnie.
+
+Kompilator przekształca kod źródłowy do instrukcji odpowiednich dla konkretnej architektury procesora.
+
+Nie ma konieczności uruchamiania całego programu w typowym interpreterze języka wysokiego poziomu.
+
+Oczywiście sam fakt użycia C nie gwarantuje wysokiej wydajności. Źle napisany program w C może działać wolno, a dobrze zoptymalizowany program w innym języku może być bardzo szybki.
+
+C daje jednak narzędzia pozwalające precyzyjnie kontrolować wiele aspektów działania programu.
+
+### **7.2. Kontrola nad pamięcią**
+
+Możesz decydować, jak i kiedy przydzielana jest pamięć.
+
+Masz możliwość pracy z adresami, wskaźnikami, strukturami danych oraz ręcznego zarządzania dynamiczną alokacją.
+
+W systemach embedded jest to szczególnie ważne, ponieważ urządzenia często mają ograniczoną ilość RAM.
+
+Jeżeli mikrokontroler dysponuje zaledwie kilkudziesięcioma kilobajtami pamięci, każda decyzja dotycząca jej wykorzystania może mieć znaczenie.
+
+### **7.3. Bliskość sprzętu**
+
+C pozwala wykonywać operacje, które mają bezpośredni związek z architekturą urządzenia.
+
+Przykładowo można:
+
+- manipulować pojedynczymi bitami;
+- pracować na rejestrach sprzętowych;
+- odczytywać i zapisywać wartości pod określonymi adresami;
+- implementować obsługę urządzeń;
+- tworzyć niskopoziomowe mechanizmy komunikacyjne.
+
+To jedna z najważniejszych cech C w kontekście embedded.
+
+### **7.4. Dostępność kompilatorów**
+
+C jest obsługiwany przez wiele kompilatorów i platform.
+
+Przykładowe narzędzia:
+
+- GCC;
+- Clang;
+- Microsoft Visual C (MSVC);
+- arm-none-eabi-gcc;
+- kompilatory dostarczane przez producentów mikrokontrolerów.
+
+Dzięki temu możesz pisać kod dla różnych architektur i środowisk.
+
+### **7.5. Rozbudowany ekosystem**
+
+C ma ogromną bazę istniejącego kodu, bibliotek, narzędzi i dokumentacji.
+
+Wiele systemów, urządzeń i projektów rozwijanych przez lata nadal wykorzystuje C.
+
+To oznacza, że ucząc się tego języka, zdobywasz wiedzę przydatną nie tylko do tworzenia nowych projektów, ale również do rozumienia i utrzymywania istniejącego oprogramowania.
+
+## **8. Ograniczenia języka C — kontrola oznacza odpowiedzialność**
+
+Nie można jednak przedstawiać C jako języka idealnego.
+
+Jego największe zalety wiążą się jednocześnie z pewnymi zagrożeniami.
+
+### **8.1. Brak automatycznego zarządzania pamięcią**
+
+C nie zapewnia automatycznego garbage collectora.
+
+Programista musi odpowiedzialnie zarządzać pamięcią dynamiczną.
+
+Błędy mogą prowadzić do:
+
+- wycieków pamięci;
+- używania zwolnionej pamięci;
+- podwójnego zwalniania pamięci;
+- uszkodzenia danych;
+- trudnych do odtworzenia awarii.
+
+W systemach embedded takie błędy mogą być szczególnie problematyczne, ponieważ urządzenie może pracować przez wiele dni, miesięcy, a nawet lat bez restartu.
+
+### **8.2. Wskaźniki mogą być niebezpieczne**
+
+Wskaźniki są jednym z najważniejszych mechanizmów języka C.
+
+Pozwalają pracować z adresami pamięci i przekazywać dane bez konieczności ich kopiowania.
+
+Jednocześnie błędne użycie wskaźników może prowadzić do poważnych problemów.
+
+Przykładowo:
+
+- odwołanie do nieprawidłowego adresu;
+- odczyt poza granicami tablicy;
+- dereferencja nieprawidłowego wskaźnika;
+- wykorzystanie wskaźnika do obiektu, którego czas życia już się zakończył.
+
+Nie oznacza to, że wskaźniki są złe. Oznacza to, że musimy dokładnie rozumieć, jak działają.
+
+### **8.3. Brak wielu wysokopoziomowych mechanizmów**
+
+C nie posiada natywnych klas, wyjątków, szablonów ani automatycznego zarządzania pamięcią w stylu języków oferujących garbage collection.
+
+Wiele mechanizmów, które w innych językach dostajesz jako gotowe rozwiązania, musisz tutaj zorganizować samodzielnie.
+
+Wymaga to większej dyscypliny projektowej.
+
+### **8.4. Łatwo popełnić błędy trudne do wykrycia**
+
+C daje dużą swobodę, ale nie chroni programisty przed wszystkimi niebezpiecznymi operacjami.
+
+Niektóre błędy nie muszą zostać wykryte podczas kompilacji.
+
+Program może się skompilować, uruchomić, a następnie zachowywać nieprawidłowo.
+
+Co więcej, część niepoprawnych operacji prowadzi do tak zwanego _undefined behavior_, czyli niezdefiniowanego zachowania.
+
+Oznacza to, że standard C nie określa, jaki rezultat musi wystąpić. Program nie może polegać na tym, że na danej maszynie błąd zawsze da ten sam wynik.
+
+Dlatego w dalszej nauce będziemy zwracać szczególną uwagę na poprawność operacji na pamięci, typach i wskaźnikach.
+
+## **9. Co oznacza przenośność kodu C?**
+
+To jedno z najważniejszych pojęć w całej lekcji.
+
+Przenośność, czyli _portability_, oznacza możliwość wykorzystania tego samego kodu źródłowego w różnych środowiskach, platformach lub architekturach bez konieczności przepisywania całego programu.
+
+Wyobraź sobie, że napisałeś program w C na komputerze z procesorem x86-64 i systemem Linux.
+
+Następnie chcesz uruchomić podobny program na komputerze z systemem Windows albo na urządzeniu z procesorem ARM.
+
+Jeżeli kod został napisany zgodnie ze standardem C i nie wykorzystuje elementów zależnych od konkretnej platformy, często można go ponownie skompilować dla nowego środowiska.
+
+To właśnie jest jedna z największych zalet C.
+
+### **9.1. Kod źródłowy a kod maszynowy**
+
+Musisz jednak rozróżnić dwie rzeczy:
+
+**Kod źródłowy** — tekst programu napisany przez programistę.
+
+**Kod maszynowy** — instrukcje przeznaczone dla konkretnej architektury procesora.
+
+Kod źródłowy może być przenośny, ale gotowy plik wykonywalny zazwyczaj nie jest uniwersalny.
+
+Przykładowo program skompilowany dla procesora x86-64 nie staje się automatycznie programem dla ARM.
+
+Dlaczego?
+
+Ponieważ różne architektury mają inne zestawy instrukcji, konwencje wywołań i często inne formaty plików wykonywalnych.
+
+Dlatego dla nowej platformy potrzebujesz odpowiedniego kompilatora i procesu budowania.
+
+### **9.2. Przenośność nie oznacza identycznego zachowania na każdym sprzęcie**
+
+To bardzo ważne.
+
+Standard C nie gwarantuje, że każdy typ danych będzie miał identyczny rozmiar na każdej platformie.
+
+Przykładowo typ `int` może mieć różny rozmiar w zależności od implementacji.
+
+Dlatego nie powinieneś zakładać, że:
+
+```c
+sizeof(int) == 4
+```
+
+zawsze będzie prawdą.
+
+W wielu popularnych środowiskach `int` ma 4 bajty, ale język nie wymaga tego bezwzględnie.
+
+Jeżeli potrzebujesz dokładnie określonego rozmiaru, możesz wykorzystać typy z nagłówka:
+
+```c
+#include <stdint.h>
+```
+
+Na przykład:
+
+```c
+uint8_t
+uint16_t
+uint32_t
+uint64_t
+```
+
+Typy te są szczególnie przydatne w programowaniu systemowym i embedded, gdzie precyzyjna szerokość danych często ma bezpośrednie znaczenie.
+
+Oczywiście typy o dokładnej szerokości są dostępne wtedy, gdy implementacja platformy je zapewnia.
+
+### **9.3. Co może ograniczyć przenośność?**
+
+Kod może być zgodny ze składnią C, ale nadal zależny od konkretnej platformy.
+
+Przykłady:
+
+- korzystanie z funkcji dostępnych wyłącznie w jednym systemie operacyjnym;
+- bezpośredni dostęp do rejestrów określonego mikrokontrolera;
+- założenie, że określony typ ma konkretny rozmiar;
+- wykorzystanie specyficznych rozszerzeń kompilatora;
+- zależność od konkretnego formatu pliku;
+- założenie dotyczące kolejności bajtów w pamięci, czyli endianowości.
+
+Przykładowo kod korzystający z rejestrów mikrokontrolera STM32 nie będzie automatycznie działał na mikrokontrolerze AVR.
+
+Oba urządzenia mogą obsługiwać język C, ale mają zupełnie inną architekturę sprzętową.
+
+### **9.4. Przykład przenośnego kodu**
+
+Rozważmy prostą funkcję:
+
+```c
+int add(int a, int b)
+{
+    return a + b;
+}
+```
+
+Nie korzysta ona z systemu operacyjnego, konkretnego procesora ani specjalnego sprzętu.
+
+Możesz wykorzystać ją w wielu projektach i skompilować dla różnych platform.
+
+To przykład kodu, który jest bardzo łatwy do przeniesienia.
+
+Teraz wyobraź sobie kod, który zapisuje wartość do konkretnego rejestru mikrokontrolera.
+
+Taki kod będzie zależny od architektury urządzenia i jego dokumentacji technicznej.
+
+**Wniosek:** przenośność C nie oznacza, że każdy program napisany w tym języku będzie działał wszędzie. Oznacza, że język i jego standard dają możliwość tworzenia kodu, który można stosunkowo łatwo przenosić między różnymi platformami.
+
+## **10. Dlaczego C jest tak ważny w Embedded Systems?**
+
+Na koniec połączmy wszystkie informacje z głównym kierunkiem naszej nauki.
+
+W przyszłości będziemy pracować z mikrokontrolerami, pamięcią, magistralami komunikacyjnymi, rejestrami, przerwaniami i systemami czasu rzeczywistego.
+
+Dlaczego C pasuje do tego świata?
+
+Ponieważ pozwala opisywać operacje wykonywane przez sprzęt bez konieczności korzystania z bardzo rozbudowanego środowiska uruchomieniowego.
+
+W przypadku wielu mikrokontrolerów program może być skompilowany do postaci firmware, zapisany w pamięci Flash i wykonywany bezpośrednio przez procesor.
+
+Nie potrzebujesz do tego tradycyjnego systemu operacyjnego ani interpretera.
+
+### **Przykład: sterowanie diodą LED**
+
+Wyobraź sobie mikrokontroler, do którego podłączona jest dioda LED.
+
+Chcesz napisać program, który ją włącza.
+
+Z perspektywy użytkownika zadanie jest banalne: dioda ma świecić.
+
+Ale z perspektywy mikrokontrolera trzeba:
+
+1. Znać port GPIO, do którego podłączono diodę.
+2. Skonfigurować odpowiedni pin jako wyjście.
+3. Ustawić odpowiedni rejestr sprzętowy.
+4. Zmienić stan wyjścia cyfrowego.
+5. Doprowadzić do pojawienia się odpowiedniego poziomu napięcia na pinie.
+
+Właśnie w tym miejscu zaczyna się prawdziwe programowanie embedded.
+
+Nie wystarczy już napisać funkcji, która wyświetla tekst na ekranie. Musisz zrozumieć, jak program komunikuje się z konkretnym elementem elektroniki.
+
+I to jest kierunek, w którym będziemy stopniowo zmierzać.
+
+# **11. Podsumowanie lekcji**
+
+Język C to język programowania ogólnego przeznaczenia, który powstał z myślą o tworzeniu wydajnego i stosunkowo przenośnego oprogramowania systemowego.
+
+Jego najważniejsze cechy to:
+
+- kompilowany model wykonywania;
+- możliwość bezpośredniej pracy z pamięcią;
+- wskaźniki i operacje niskopoziomowe;
+- niewielka liczba obowiązkowych abstrakcji;
+- duża kontrola nad sposobem działania programu;
+- szeroka dostępność kompilatorów;
+- możliwość wykorzystania w wielu architekturach sprzętowych.
+
+C jest wykorzystywany w systemach operacyjnych, sterownikach, firmware, bibliotekach, narzędziach systemowych i urządzeniach embedded.
+
+Nie jest językiem idealnym. Wymaga od programisty odpowiedzialności za pamięć, poprawność operacji i organizację kodu.
+
+Właśnie dlatego jego nauka jest tak wartościowa.
+
+Jeżeli dobrze opanujesz C, zaczniesz rozumieć nie tylko to, jak pisać programy, ale również to, jak komputer wykonuje instrukcje, przechowuje dane i komunikuje się ze sprzętem.
+
+To wiedza, która będzie nam potrzebna w kolejnych etapach.
+
+# **12. Sprawdź, czy rozumiesz materiał**
+
+Nie chcę, żebyś tylko przeczytał ten rozdział i przeszedł dalej. Ważne jest, żebyś potrafił własnymi słowami wyjaśnić najważniejsze zagadnienia.
+
+**Mini-test — 6 pytań**
+
+0/6 odpowiedzi
+
+**1. Kto opracował język C i z jakim systemem operacyjnym jego rozwój był mocno związany?**
+
+Dennis Ritchie — UNIX
+
+Linus Torvalds — Linux
+
+James Gosling — Java
+
+**2. Co oznacza, że C jest językiem kompilowanym?**
+
+Kod jest wykonywany bezpośrednio jako tekst
+
+Kod źródłowy jest przekształcany przez narzędzia do postaci wykonywalnej
+
+Każda instrukcja wymaga połączenia z internetem
+
+**3. Jaka jest podstawowa różnica między C a C++?**
+
+To dokładnie ten sam język
+
+C++ nie obsługuje wskaźników
+
+C++ oferuje dodatkowe mechanizmy, takie jak klasy, dziedziczenie i szablony
+
+**4. Dlaczego C jest popularny w embedded?**
+
+Pozwala kontrolować pamięć i współpracować ze sprzętem
+
+Zawsze automatycznie zarządza pamięcią
+
+Nie wymaga kompilatora
+
+**5. Czy plik wykonywalny skompilowany dla x86-64 będzie automatycznie działał na ARM?**
+
+Tak, każdy plik C działa wszędzie
+
+Nie, zwykle trzeba go ponownie skompilować dla docelowej architektury
+
+Tak, jeśli ma rozszerzenie .exe
+
+**6. Co oznacza przenośność kodu C?**
+
+Możliwość łatwego wykorzystania kodu na różnych platformach
+
+Możliwość uruchamiania programu bez pamięci
+
+Automatyczne tłumaczenie programu na dowolny język
+
+## **13. Zadanie do samodzielnego przemyślenia**
+
+Wyobraź sobie, że masz stworzyć program działający na mikrokontrolerze, który odczytuje temperaturę, steruje wentylatorem i przesyła dane do komputera.
+
+Odpowiedz własnymi słowami:
+
+1. Dlaczego C może być dobrym wyborem do stworzenia takiego programu?
+2. Dlaczego zwykły program napisany dla Windows nie będzie automatycznie działał na mikrokontrolerze?
+3. Dlaczego w takim urządzeniu ważne jest świadome zarządzanie pamięcią?
+4. Co musiałbyś poznać oprócz samego języka C, aby napisać taki firmware?
+
+Nie musisz jeszcze znać wszystkich odpowiedzi technicznych. Chodzi o to, żebyś zaczął myśleć o programowaniu jako o czymś więcej niż pisaniu instrukcji w edytorze.
+
+# 1.2. Narzędzia — środowisko pracy programisty C
+
+### **Co zawiera lekcja?**
+
+- GCC — działanie, opcje kompilacji i ostrzeżenia.
+- Clang i LLVM — różnice oraz narzędzia ekosystemu.
+- Kompilatory producentów mikrokontrolerów: STM32, Microchip, NXP, Texas Instruments.
+- Toolchain, host, target i cross-compilation.
+- Edytory, IDE, VS Code i language server.
+- Terminal — podstawowe polecenia Windows i Linux.
+- Instalacja GCC na Windows (MSYS2), Linux i macOS.
+- Zmienne środowiskowe oraz `PATH`.
+- Pierwsza kompilacja programu z terminala.
+- Debug build i Release build.
+- Wprowadzenie do systemów budowania, ELF, HEX, BIN i linker script.
+- Ćwiczenia praktyczne, słownik pojęć i mini-test z odpowiedziami.
+
+# 1.2. Narzędzia — środowisko pracy programisty C
+
+> **Cel lekcji:** po przeczytaniu tego rozdziału powinieneś rozumieć, z jakich narzędzi korzysta programista C, czym różnią się GCC, Clang i kompilatory producentów mikrokontrolerów, jak przygotować środowisko pracy oraz jak zbudować program w konfiguracji Debug i Release.
+
+---
+
+## Spis treści
+
+1. [Dlaczego narzędzia są ważne?](#1-dlaczego-narzędzia-są-ważne)
+2. [Czym jest toolchain?](#2-czym-jest-toolchain)
+3. [GCC — GNU Compiler Collection](#3-gcc--gnu-compiler-collection)
+4. [Clang i LLVM](#4-clang-i-llvm)
+5. [GCC a Clang — porównanie](#5-gcc-a-clang--porównanie)
+6. [Kompilatory producentów mikrokontrolerów](#6-kompilatory-producentów-mikrokontrolerów)
+7. [Edytor tekstu a IDE](#7-edytor-tekstu-a-ide)
+8. [Terminal — podstawowe pojęcia i polecenia](#8-terminal--podstawowe-pojęcia-i-polecenia)
+9. [Instalacja toolchaina](#9-instalacja-toolchaina)
+10. [Zmienne środowiskowe i PATH](#10-zmienne-środowiskowe-i-path)
+11. [Pierwszy program C z terminala](#11-pierwszy-program-c-z-terminala)
+12. [Debug build i Release build](#12-debug-build-i-release-build)
+13. [Typowy przepływ pracy](#13-typowy-przepływ-pracy)
+14. [Najczęstsze problemy początkujących](#14-najczęstsze-problemy-początkujących)
+15. [Co warto zapamiętać?](#15-co-warto-zapamiętać)
+16. [Słownik pojęć](#16-słownik-pojęć)
+17. [Ćwiczenia praktyczne](#17-ćwiczenia-praktyczne)
+18. [Mini-test](#18-mini-test)
+
+---
+
+## 1. Dlaczego narzędzia są ważne?
+
+W poprzednim rozdziale poznaliśmy język C: jego przeznaczenie, historię, właściwości i zastosowania. Teraz przechodzimy od samego języka do środowiska, w którym będziemy pisać, kompilować, uruchamiać i diagnozować programy.
+
+Sam język C nie jest aplikacją, którą można po prostu uruchomić. Plik zawierający kod źródłowy, na przykład `main.c`, jest tekstem zapisanym zgodnie ze składnią C. Procesor nie wykonuje bezpośrednio takiego tekstu. Potrzebujemy narzędzi, które przekształcą kod źródłowy w program możliwy do uruchomienia na konkretnej platformie.
+
+Do pracy będziemy potrzebować między innymi:
+
+- **edytora** — miejsca, w którym piszemy kod;
+- **kompilatora** — programu tłumaczącego kod C na kod odpowiedni dla docelowej platformy;
+- **linkera** — narzędzia łączącego pliki obiektowe i biblioteki;
+- **debuggera** — narzędzia pozwalającego wykonywać program krok po kroku i badać jego stan;
+- **terminala** — sposobu uruchamiania narzędzi za pomocą poleceń;
+- **systemu budowania** — narzędzia automatyzującego kompilację większych projektów.
+
+Na początku nie musisz znać wszystkich tych narzędzi na pamięć. Ważne jest, żeby rozumieć, do czego służą i jak współpracują.
+
+### 1.1. Kod źródłowy to nie gotowy program
+
+Wyobraź sobie plik:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Witaj w C!\n");
+    return 0;
+}
+```
+
+To kod źródłowy. Zapisujemy go zwykle w pliku z rozszerzeniem `.c`, na przykład `main.c`.
+
+Kompilator i pozostałe elementy toolchaina przetwarzają ten plik. Wynikiem może być plik wykonywalny, taki jak `program.exe` w Windows albo `program` w systemach Linux.
+
+Schemat wygląda w uproszczeniu tak:
+
+```text
+main.c
+  |
+  v
+preprocesor
+  |
+  v
+kompilator
+  |
+  v
+assembler
+  |
+  v
+plik obiektowy
+  |
+  v
+linker + biblioteki
+  |
+  v
+program wykonywalny
+```
+
+W praktyce kompilator często uruchamia poszczególne etapy za nas. Nie musimy ręcznie wywoływać preprocesora, assemblera i linkera przy każdym małym programie.
+
+Szczegółowy przebieg kompilacji omówimy dokładniej w dalszych lekcjach. Na tym etapie wystarczy rozumieć, że **kompilator jest częścią większego procesu budowania programu**.
+
+### 1.2. Dlaczego nie wystarczy sam edytor?
+
+Edytor może kolorować składnię, podpowiadać nazwy funkcji i pomagać w porządkowaniu kodu. Nie oznacza to jednak, że potrafi samodzielnie zamienić kod C na program wykonywalny.
+
+Przykładowo możesz napisać poprawny plik `main.c` w zwykłym Notatniku. Jeżeli nie masz zainstalowanego kompilatora, nie zbudujesz z niego programu.
+
+Z drugiej strony możesz mieć zainstalowany GCC, ale nie mieć wygodnego edytora. Wtedy nadal da się pisać kod, choć praca będzie mniej komfortowa.
+
+**Edytor i kompilator rozwiązują różne problemy.** IDE może integrować wiele narzędzi w jednym środowisku, ale pod spodem nadal korzysta z kompilatora, linkera i debuggera.
+
+---
+
+## 2. Czym jest toolchain?
+
+Słowo _toolchain_ oznacza zestaw współpracujących narzędzi wykorzystywanych do tworzenia programu.
+
+W przypadku C typowy toolchain może zawierać:
+
+| Element              | Do czego służy?                                                                |
+| -------------------- | ------------------------------------------------------------------------------ |
+| Preprocesor          | Obsługuje dyrektywy takie jak `#include` i `#define`.                          |
+| Kompilator           | Analizuje kod C i tłumaczy go na kod pośredni lub asembler.                    |
+| Assembler            | Zamienia kod asemblera na kod obiektowy.                                       |
+| Linker               | Łączy pliki obiektowe i biblioteki w wynikowy program.                         |
+| Biblioteki           | Udostępniają gotowe funkcje i elementy środowiska uruchomieniowego.            |
+| Debugger             | Pozwala kontrolować wykonanie programu i badać jego stan.                      |
+| Narzędzia pomocnicze | Mogą obejmować analizatory, narzędzia do archiwizacji bibliotek i diagnostyki. |
+
+Nie każdy pakiet nazywa te elementy identycznie i nie każdy instaluje je w ten sam sposób.
+
+### 2.1. Kompilator a toolchain
+
+To ważne rozróżnienie:
+
+- **Kompilator** jest konkretnym narzędziem tłumaczącym kod.
+- **Toolchain** jest zestawem narzędzi potrzebnych do zbudowania programu dla określonej platformy.
+
+GCC może być częścią toolchaina dla komputera x86-64, ale może też występować w wersji przeznaczonej do kompilowania programów dla procesorów ARM.
+
+W embedded ta różnica jest szczególnie istotna. Możesz pisać program na komputerze z Windows, ale kompilować go dla mikrokontrolera, który ma zupełnie inną architekturę procesora.
+
+### 2.2. Host i target
+
+W dokumentacji narzędzi często spotkasz dwa pojęcia:
+
+- **Host** — komputer, na którym uruchamiasz kompilator.
+- **Target** — platforma, dla której powstaje program.
+
+Przykład:
+
+```text
+Host:
+  komputer z Windows 11, procesor x86-64
+
+Target:
+  mikrokontroler ARM Cortex-M4
+```
+
+Kompilator uruchamia się na komputerze, ale generuje kod przeznaczony dla mikrokontrolera.
+
+Taki kompilator nazywamy często **cross-compilerem**, czyli kompilatorem skrośnym.
+
+### 2.3. Natywny kompilator i cross-compiler
+
+Kompilator natywny zwykle tworzy program dla platformy, na której sam działa.
+
+Przykład:
+
+```text
+Windows x86-64
+    |
+    v
+kompilator GCC dla Windows
+    |
+    v
+program dla Windows x86-64
+```
+
+Cross-compiler działa na jednej platformie, a generuje kod dla innej:
+
+```text
+Windows x86-64
+    |
+    v
+arm-none-eabi-gcc
+    |
+    v
+program dla mikrokontrolera ARM Cortex-M
+```
+
+Nazwa `arm-none-eabi-gcc` jest przykładem często spotykanego kompilatora z rodziny GNU Arm Embedded Toolchain. Konkretna konfiguracja zależy od architektury i środowiska uruchomieniowego.
+
+### 2.4. Dlaczego w embedded potrzebujemy specjalnego toolchaina?
+
+Zwykły program komputerowy korzysta z usług systemu operacyjnego. Może na przykład poprosić system o otwarcie pliku, utworzenie procesu lub dostęp do urządzenia.
+
+Mikrokontroler często uruchamia firmware bez klasycznego systemu operacyjnego. Program może zaczynać działanie po resecie układu, konfigurować zegary, pamięć i peryferia, a następnie sterować urządzeniem.
+
+Toolchain dla mikrokontrolera musi więc uwzględniać między innymi:
+
+- architekturę procesora;
+- zestaw instrukcji;
+- model pamięci;
+- format pliku wynikowego;
+- sposób uruchomienia programu;
+- pliki startowe i skrypt linkera;
+- biblioteki odpowiednie dla danej platformy.
+
+To jeden z powodów, dla których kompilowanie firmware'u jest bardziej zależne od konkretnego sprzętu niż budowanie prostego programu konsolowego.
+
+---
+
+## 3. GCC — GNU Compiler Collection
+
+<https://gcc.gnu.org/>
+
+> **GCC** oznacza _GNU Compiler Collection_. Jest to rozbudowany zestaw kompilatorów rozwijany w ramach projektu **GNU** (_GNU's Not Unix_) – inicjatywy tworzącej wolne oprogramowanie, w tym narzędzia programistyczne i komponenty systemu operacyjnego.
+
+GCC obsługuje wiele języków, między innymi:
+
+- C;
+- C++;
+- Objective-C;
+- Fortran;
+- Ada;
+- Go;
+- D.
+
+W naszej nauce najważniejszy będzie kompilator języka C, uruchamiany zwykle poleceniem `gcc`.
+
+### 3.1. Dlaczego GCC jest tak popularny?
+
+GCC jest jednym z najważniejszych kompilatorów w świecie systemów operacyjnych, narzędzi programistycznych i embedded.
+
+Jego istotne cechy:
+
+1. Jest dostępny na wiele platform.
+2. Obsługuje liczne architektury procesorów.
+3. Ma rozbudowane możliwości optymalizacji.
+4. Jest używany w wielu projektach open source.
+5. Może być wykorzystywany do tworzenia oprogramowania dla mikrokontrolerów.
+6. Udostępnia wiele opcji diagnostycznych i kontrolujących proces kompilacji.
+
+GCC nie jest ograniczony do tworzenia programów na komputer, na którym go uruchomiono. Odpowiednio skonfigurowane wersje pozwalają budować programy dla innych architektur.
+
+### 3.2. Polecenie gcc
+
+Najprostsze użycie:
+
+```bash
+gcc main.c -o program
+```
+
+Znaczenie:
+
+- `gcc` — uruchom kompilator;
+- `main.c` — plik źródłowy;
+- `-o program` — nazwij wynikowy plik `program`.
+
+W systemie Windows wynik może mieć nazwę `program.exe`. W systemach Linux zwykle będzie to plik `program`.
+
+Uruchomienie w Linux:
+
+```bash
+./program
+```
+
+Uruchomienie w PowerShell:
+
+```powershell
+.\program.exe
+```
+
+### 3.3. Przydatne opcje GCC
+
+Nie musisz od razu zapamiętywać wszystkich opcji. Warto jednak rozumieć najczęściej używane.
+
+| Opcja        | Znaczenie                                                                    |
+| ------------ | ---------------------------------------------------------------------------- |
+| `-o nazwa`   | Określa nazwę pliku wynikowego.                                              |
+| `-Wall`      | Włącza wiele przydatnych ostrzeżeń.                                          |
+| `-Wextra`    | Włącza dodatkowe ostrzeżenia.                                                |
+| `-Wpedantic` | Zgłasza wybrane problemy związane ze zgodnością ze standardem.               |
+| `-std=c17`   | Wybiera standard języka C17.                                                 |
+| `-g`         | Dodaje informacje debugowania do wyniku.                                     |
+| `-O0`        | Wyłącza optymalizację kodu.                                                  |
+| `-O1`        | Włącza podstawowy poziom optymalizacji.                                      |
+| `-O2`        | Włącza szerszy zestaw optymalizacji.                                         |
+| `-O3`        | Włącza agresywniejszy zestaw optymalizacji.                                  |
+| `-c`         | Kompiluje plik do pliku obiektowego bez linkowania programu.                 |
+| `-Iścieżka`  | Dodaje katalog do wyszukiwania plików nagłówkowych.                          |
+| `-Lścieżka`  | Dodaje katalog do wyszukiwania bibliotek.                                    |
+| `-l nazwa`   | Wskazuje bibliotekę do połączenia; w praktyce zapisuje się zwykle np. `-lm`. |
+
+Przykładowa kompilacja z ostrzeżeniami i standardem C17:
+
+```bash
+gcc -std=c17 -Wall -Wextra -Wpedantic main.c -o program
+```
+
+Dlaczego włączamy ostrzeżenia?
+
+Kompilator może zaakceptować kod, który jest formalnie poprawny składniowo, ale prawdopodobnie zawiera błąd logiczny lub niebezpieczną konstrukcję.
+
+Przykład:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int temperature = 25;
+
+    if (temperature = 30)
+    {
+        printf("Temperatura wynosi 30.\n");
+    }
+
+    return 0;
+}
+```
+
+W warunku użyto przypisania `=`, a nie porównania `==`. Kompilator może zgłosić ostrzeżenie, że wynik przypisania został użyty jako warunek.
+
+Ostrzeżenia nie zastępują myślenia programisty, ale pomagają wcześniej wykrywać problemy.
+
+### 3.4. GCC nie oznacza jednego konkretnego środowiska
+
+GCC może być dostarczany w różnych pakietach i konfiguracjach.
+
+Przykładowo:
+
+- na Linuxie może pochodzić z menedżera pakietów dystrybucji;
+- na Windows może być częścią środowiska MSYS2/MinGW-w64;
+- dla mikrokontrolerów może być częścią toolchaina ARM lub pakietu producenta.
+
+Samo polecenie `gcc` nie mówi jeszcze, dla jakiej platformy powstanie program. Znaczenie ma konkretna kompilacja GCC i jej konfiguracja.
+
+### 3.5. Sprawdzanie wersji i konfiguracji
+
+W terminalu:
+
+```bash
+gcc --version
+```
+
+Aby sprawdzić, dla jakiej platformy skonfigurowano kompilator:
+
+```bash
+gcc -dumpmachine
+```
+
+Wynik zależy od instalacji. Może zawierać oznaczenie architektury, systemu i środowiska ABI.
+
+Warto również sprawdzić, skąd system uruchamia kompilator.
+
+Linux:
+
+```bash
+which gcc
+```
+
+Windows PowerShell:
+
+```powershell
+Get-Command gcc
+```
+
+Jeżeli polecenie nie zostanie znalezione, prawdopodobnie kompilator nie jest zainstalowany albo jego katalog nie znajduje się w `PATH`.
+
+---
+
+## 4. Clang i LLVM
+
+<https://clang.llvm.org/>  
+<https://llvm.org/>
+
+**Clang** jest kompilatorem obsługującym między innymi języki C, C++ i Objective-C. Jest częścią ekosystemu **LLVM**.
+
+Warto od razu rozdzielić te nazwy:
+
+- **Clang** — kompilator, z którego korzystamy między innymi poleceniem `clang`;
+- **LLVM** — szersza infrastruktura kompilatorowa i zestaw narzędzi, na których opiera się Clang oraz inne projekty.
+
+LLVM dostarcza między innymi reprezentację pośrednią kodu, narzędzia optymalizacyjne i komponenty do generowania kodu dla różnych architektur.
+
+### 4.1. Czym Clang różni się od GCC?
+
+Clang i GCC potrafią kompilować język C, ale nie są tym samym programem.
+
+Clang jest często ceniony za:
+
+- czytelne komunikaty o błędach;
+- dobrą integrację z narzędziami LLVM;
+- obsługę wielu platform;
+- narzędzia do analizy kodu;
+- wygodną integrację z edytorami i IDE.
+
+GCC ma bardzo szerokie zastosowanie, dojrzały ekosystem i silną pozycję w wielu środowiskach systemowych oraz embedded.
+
+Nie należy zakładać, że jeden kompilator zawsze generuje szybszy kod. Wynik zależy od programu, architektury, opcji, wersji kompilatora i bibliotek.
+
+### 4.2. Podstawowe użycie Clang
+
+Przykład:
+
+```bash
+clang main.c -o program
+```
+
+Z ostrzeżeniami i wybranym standardem:
+
+```bash
+clang -std=c17 -Wall -Wextra -Wpedantic main.c -o program
+```
+
+Sprawdzenie wersji:
+
+```bash
+clang --version
+```
+
+Warto zauważyć, że podstawowe polecenia Clang są bardzo podobne do poleceń GCC. Dzięki temu łatwiej przełączać się między tymi kompilatorami.
+
+### 4.3. LLVM to nie tylko kompilator
+
+Ekosystem LLVM obejmuje więcej narzędzi niż sam Clang. Możesz spotkać między innymi:
+
+- `clang` — kompilator C/C++;
+- `clang++` — kompilator C++;
+- `lld` — linker;
+- `llvm-ar` — narzędzie do obsługi archiwów bibliotek;
+- `llvm-objdump` — narzędzie do analizy plików obiektowych i kodu maszynowego;
+- `llvm-readobj` — narzędzie do odczytu informacji o plikach obiektowych;
+- `clang-format` — narzędzie do automatycznego formatowania kodu;
+- `clang-tidy` — narzędzie do statycznej analizy kodu.
+
+Nie wszystkie będą potrzebne na początku. Warto jednak wiedzieć, że współczesny ekosystem kompilatorów to znacznie więcej niż jedno polecenie.
+
+### 4.4. Analiza kodu a kompilowanie
+
+Kompilator sprawdza kod podczas budowania programu, ale istnieją również narzędzia, które analizują go pod kątem potencjalnych błędów i problemów jakościowych.
+
+Przykładowo:
+
+- `clang-tidy` może wskazywać podejrzane konstrukcje i sugerować poprawki;
+- analizatory statyczne mogą wykrywać wybrane błędy bez uruchamiania programu;
+- `clang-format` może ujednolicić formatowanie kodu.
+
+Analiza statyczna nie gwarantuje braku błędów. Jest dodatkową warstwą kontroli.
+
+---
+
+## 5. GCC a Clang — porównanie
+
+| Cecha               | GCC                          | Clang                                       |
+| ------------------- | ---------------------------- | ------------------------------------------- |
+| Główna rola         | Kompilator z rodziny GNU     | Kompilator z ekosystemu LLVM                |
+| Język C             | Tak                          | Tak                                         |
+| Wiele architektur   | Tak                          | Tak                                         |
+| Ostrzeżenia         | Rozbudowane                  | Rozbudowane, często bardzo czytelne         |
+| Optymalizacja       | Tak                          | Tak                                         |
+| Narzędzia dodatkowe | Ekosystem GNU                | Ekosystem LLVM                              |
+| Embedded            | Bardzo szerokie zastosowanie | Zależnie od targetu i dostępnego toolchaina |
+| Typowe polecenie    | `gcc`                        | `clang`                                     |
+
+### 5.1. Czy musisz wybrać jeden kompilator?
+
+Na początku wybierz jeden podstawowy kompilator, żeby nie komplikować sobie nauki. GCC jest dobrym wyborem do rozpoczęcia nauki C i późniejszego przejścia do embedded.
+
+Clang warto poznać jako alternatywę. Możliwość zbudowania tego samego programu dwoma kompilatorami jest przydatna, ponieważ pozwala sprawdzić, czy kod nie zależy przypadkiem od zachowania specyficznego dla jednego narzędzia.
+
+### 5.2. Ten sam kod, dwa kompilatory
+
+Przykładowo:
+
+```bash
+gcc -std=c17 -Wall -Wextra -Wpedantic main.c -o program-gcc
+clang -std=c17 -Wall -Wextra -Wpedantic main.c -o program-clang
+```
+
+Jeżeli oba kompilatory przyjmą program, jest to dodatkowa informacja o jego przenośności, ale nie dowód pełnej zgodności ze standardem ani braku błędów.
+
+---
+
+## 6. Kompilatory producentów mikrokontrolerów
+
+W zwykłych programach konsolowych często wystarczy ogólny kompilator dla komputera. W embedded musimy uwzględnić konkretny mikrokontroler lub rodzinę procesorów.
+
+Producenci układów dostarczają własne środowiska, pakiety narzędziowe albo konfiguracje oparte na popularnych kompilatorach.
+
+### 6.1. Dlaczego producent dostarcza własne narzędzia?
+
+Mikrokontrolery różnych producentów mogą mieć inne:
+
+- rdzenie procesorów;
+- rejestry;
+- mapy pamięci;
+- peryferia;
+- procedury startowe;
+- biblioteki sprzętowe;
+- konfiguracje zegarów;
+- sposoby programowania pamięci Flash.
+
+Sam kompilator nie wystarczy, żeby wygodnie rozpocząć pracę z konkretną płytką. Potrzebne są także pliki i narzędzia opisujące sprzęt.
+
+### 6.2. Przykładowe ekosystemy
+
+#### STMicroelectronics — STM32
+
+<https://www.st.com/>
+
+Dla mikrokontrolerów STM32 często spotkasz:
+
+- STM32CubeIDE;
+- STM32CubeMX;
+- biblioteki HAL i LL;
+- narzędzia do programowania i debugowania;
+- toolchain oparty na GCC lub innym obsługiwanym kompilatorze.
+
+STM32CubeIDE integruje edytor, budowanie projektu i debugowanie. STM32CubeMX pomaga konfigurować mikrokontroler oraz generować kod inicjalizacyjny.
+
+#### Microchip — AVR i PIC
+
+<https://www.microchip.com/>
+
+W ekosystemie Microchip możesz spotkać:
+
+- MPLAB X IDE;
+- kompilatory XC;
+- narzędzia do programowania i debugowania;
+- biblioteki oraz konfiguracje dla określonych rodzin układów.
+
+Nie każdy kompilator XC obsługuje każdą rodzinę układów. Przed rozpoczęciem projektu trzeba sprawdzić obsługę konkretnego mikrokontrolera.
+
+#### NXP
+
+<https://www.nxp.com/>
+
+W zależności od rodziny układów można spotkać między innymi:
+
+- MCUXpresso IDE;
+- MCUXpresso SDK;
+- narzędzia oparte na GCC;
+- konfiguratory i debugery dla obsługiwanych mikrokontrolerów.
+
+#### Texas Instruments
+
+<https://www.ti.com/>
+
+W ekosystemie TI można spotkać:
+
+- Code Composer Studio;
+- kompilatory TI;
+- zestawy SDK;
+- narzędzia do debugowania i konfiguracji układów.
+
+### 6.3. Czy kompilator producenta to zawsze autorski kompilator?
+
+Nie. Producent może:
+
+1. rozwijać własny kompilator;
+2. dostarczać kompilator oparty na GCC;
+3. wykorzystywać LLVM/Clang;
+4. dostarczać własne biblioteki, pliki startowe i konfigurację linkera wokół istniejącego kompilatora.
+
+Dlatego nazwa IDE nie zawsze mówi, jaki kompilator faktycznie buduje kod.
+
+W projekcie trzeba umieć sprawdzić:
+
+- jakiego kompilatora używa konfiguracja;
+- dla jakiej architektury buduje;
+- jaki standard C jest ustawiony;
+- jakie biblioteki są dołączane;
+- jakie opcje kompilacji i linkowania są przekazywane.
+
+### 6.4. Ważne pojęcie: plik linker script
+
+W projektach embedded możesz spotkać plik skryptu linkera, na przykład z rozszerzeniem `.ld`.
+
+Opisuje on między innymi rozmieszczenie sekcji programu w pamięci docelowego układu.
+
+Mikrokontroler może mieć:
+
+- Flash — pamięć nieulotną, w której przechowywany jest firmware;
+- SRAM — pamięć operacyjną używaną podczas działania programu;
+- obszary zarezerwowane dla wektora przerwań lub innych elementów.
+
+Linker musi wiedzieć, gdzie umieścić kod i dane. Skrypt linkera dostarcza mu informacji o układzie pamięci.
+
+Nie musisz jeszcze pisać takich skryptów. Zapamiętaj, że w embedded wynik kompilacji musi zostać prawidłowo rozmieszczony w pamięci konkretnego urządzenia.
+
+### 6.5. Plik ELF, HEX i BIN
+
+W pracy z mikrokontrolerami możesz spotkać kilka formatów:
+
+- **ELF** — format pliku wykonywalnego i obiektowego, który może zawierać symbole oraz informacje debugowania;
+- **HEX** — tekstowy format zapisu danych przeznaczonych do programowania pamięci;
+- **BIN** — surowy zapis bajtów, bez takiej struktury metadanych jak w ELF.
+
+Projekt może generować kilka z tych plików. ELF jest często używany przez debugger, a HEX lub BIN przez narzędzia programujące.
+
+To nie są trzy różne języki ani trzy różne programy. To różne formaty reprezentacji wyniku budowania.
+
+---
+
+## 7. Edytor tekstu a IDE
+
+Do pisania C możesz używać prostego edytora tekstu, edytora programistycznego albo pełnego IDE.
+
+### 7.1. Edytor tekstu
+
+Edytor tekstu służy przede wszystkim do tworzenia i edytowania plików.
+
+Zwykły edytor może nie oferować żadnych funkcji programistycznych. Edytor programistyczny zapewnia zwykle:
+
+- kolorowanie składni;
+- automatyczne wcięcia;
+- wyszukiwanie i zamianę;
+- pracę na wielu plikach;
+- podpowiedzi;
+- integrację z terminalem;
+- obsługę systemu kontroli wersji.
+
+Przykłady:
+
+- Visual Studio Code;
+- Vim;
+- Neovim;
+- Sublime Text.
+
+### 7.2. IDE — Integrated Development Environment
+
+IDE to zintegrowane środowisko programistyczne. Łączy wiele funkcji w jednej aplikacji.
+
+Może zawierać:
+
+- edytor kodu;
+- konfigurację projektu;
+- integrację z kompilatorem;
+- system budowania;
+- debugger;
+- podgląd zmiennych;
+- zarządzanie konfiguracjami Debug/Release;
+- narzędzia producenta sprzętu.
+
+Przykłady:
+
+- Visual Studio;
+- STM32CubeIDE;
+- MPLAB X IDE;
+- MCUXpresso IDE;
+- Code Composer Studio.
+
+### 7.3. Visual Studio Code — co to właściwie jest?
+
+<https://code.visualstudio.com/>
+
+Visual Studio Code jest edytorem kodu z rozbudowanym systemem rozszerzeń. Samo zainstalowanie VS Code nie oznacza, że masz zainstalowany kompilator C.
+
+Do wygodnej pracy z C możesz potrzebować:
+
+- kompilatora, np. GCC lub Clang;
+- rozszerzenia C/C++;
+- narzędzi do debugowania;
+- konfiguracji budowania projektu;
+- opcjonalnie CMake i narzędzia `ninja` lub `make`.
+
+Rozszerzenie edytora może zapewniać podpowiedzi, nawigację po kodzie i integrację z debuggerem. Nie zastępuje jednak samego toolchaina.
+
+### 7.4. Czym jest IntelliSense i language server?
+
+Edytor może analizować kod na bieżąco, zanim uruchomisz kompilację.
+
+Takie funkcje pomagają między innymi:
+
+- podpowiadać nazwy funkcji i zmiennych;
+- przechodzić do definicji;
+- wskazywać błędy składniowe;
+- wyświetlać informacje o typach;
+- znajdować użycia symbolu.
+
+W ekosystemie C/C++ często spotkasz `clangd` lub mechanizmy udostępniane przez rozszerzenia Microsoft C/C++.
+
+Aby analiza była poprawna, narzędzie musi znać konfigurację projektu: ścieżki do nagłówków, makra, standard języka i opcje kompilacji. Bez tego może pokazywać fałszywe błędy.
+
+### 7.5. Co wybrać na początek?
+
+Nie potrzebujesz pięciu IDE i trzech kompilatorów.
+
+Rozsądny zestaw do nauki:
+
+1. Jeden edytor, np. Visual Studio Code.
+2. Jeden kompilator, np. GCC.
+3. Terminal.
+4. Debugger, gdy dojdziesz do debugowania.
+5. System budowania dopiero wtedy, gdy projekt zacznie mieć więcej plików.
+
+W embedded wybór IDE może później zależeć od rodziny mikrokontrolera. Nie warto instalować wszystkich środowisk producentów na zapas.
+
+---
+
+## 8. Terminal — podstawowe pojęcia i polecenia
+
+Terminal pozwala komunikować się z systemem i uruchamiać narzędzia za pomocą tekstowych poleceń.
+
+W pracy z C będziemy używać terminala do:
+
+- przechodzenia między katalogami;
+- tworzenia i przeglądania plików;
+- uruchamiania kompilatora;
+- uruchamiania programów;
+- sprawdzania wersji narzędzi;
+- analizowania komunikatów błędów.
+
+Nie musisz być administratorem systemu, żeby korzystać z terminala. Wystarczy opanować kilka podstawowych poleceń.
+
+### 8.1. Katalog bieżący
+
+Terminal wykonuje polecenia w określonym katalogu roboczym.
+
+Sprawdzenie bieżącego katalogu:
+
+Linux / macOS / Git Bash:
+
+```bash
+pwd
+```
+
+PowerShell:
+
+```powershell
+Get-Location
+```
+
+Przykładowy wynik:
+
+```text
+C:\Users\User\Projects\c-learning
+```
+
+### 8.2. Wyświetlanie zawartości katalogu
+
+Linux / macOS / Git Bash:
+
+```bash
+ls
+```
+
+PowerShell:
+
+```powershell
+Get-ChildItem
+```
+
+W PowerShell działa również alias:
+
+```powershell
+ls
+```
+
+### 8.3. Zmiana katalogu
+
+Polecenie `cd` służy do przechodzenia między katalogami.
+
+```bash
+cd projekty
+```
+
+Przejście do katalogu nadrzędnego:
+
+```bash
+cd ..
+```
+
+Przejście do katalogu domowego w wielu powłokach:
+
+```bash
+cd ~
+```
+
+Ścieżki mogą być względne albo bezwzględne.
+
+- Ścieżka względna jest interpretowana względem aktualnego katalogu.
+- Ścieżka bezwzględna wskazuje pełną lokalizację.
+
+### 8.4. Tworzenie katalogów
+
+Linux / macOS / Git Bash:
+
+```bash
+mkdir c-learning
+```
+
+PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Name c-learning
+```
+
+W PowerShell działa również:
+
+```powershell
+mkdir c-learning
+```
+
+### 8.5. Tworzenie pliku
+
+PowerShell:
+
+```powershell
+New-Item main.c -ItemType File
+```
+
+Linux:
+
+```bash
+touch main.c
+```
+
+Możesz również utworzyć plik bezpośrednio w edytorze.
+
+### 8.6. Czyszczenie terminala
+
+Linux / macOS / Git Bash:
+
+```bash
+clear
+```
+
+PowerShell:
+
+```powershell
+Clear-Host
+```
+
+Polecenie `cls` jest również dostępne w PowerShell.
+
+### 8.7. Sprawdzanie dostępności narzędzia
+
+Linux:
+
+```bash
+command -v gcc
+```
+
+Windows PowerShell:
+
+```powershell
+Get-Command gcc
+```
+
+Jeśli narzędzie nie zostanie znalezione, sprawdź instalację oraz zmienną `PATH`.
+
+### 8.8. Uruchamianie programu
+
+Linux:
+
+```bash
+./program
+```
+
+PowerShell:
+
+```powershell
+.\program.exe
+```
+
+W systemach uniksowych zapis `./` oznacza uruchomienie pliku znajdującego się w bieżącym katalogu. Bieżący katalog nie musi być automatycznie przeszukiwany przy wpisywaniu nazwy programu.
+
+### 8.9. Uwaga na różnice między powłokami
+
+W dokumentacji możesz spotkać polecenia dla:
+
+- Bash;
+- Zsh;
+- PowerShell;
+- CMD;
+- Git Bash.
+
+Nie wszystkie polecenia i sposoby zapisu zmiennych są identyczne.
+
+Przykładowo:
+
+Bash:
+
+```bash
+echo "$PATH"
+```
+
+PowerShell:
+
+```powershell
+$env:PATH
+```
+
+W tej lekcji podajemy przykłady dla obu środowisk tam, gdzie różnice mają znaczenie.
+
+---
+
+## 9. Instalacja toolchaina
+
+Sposób instalacji zależy od systemu operacyjnego i platformy, dla której chcesz budować program.
+
+Nie istnieje jedna uniwersalna instalacja GCC, która automatycznie rozwiąże wszystkie potrzeby na Windows, Linux i każdym mikrokontrolerze.
+
+### 9.1. Windows — MSYS2 i MinGW-w64
+
+<https://www.msys2.org/>
+
+Jedną z popularnych metod instalacji GCC na Windows jest MSYS2.
+
+MSYS2 dostarcza środowisko terminalowe oraz menedżer pakietów `pacman`. W jego ramach dostępne są między innymi kompilatory MinGW-w64.
+
+Ważne: MSYS2 udostępnia kilka środowisk. Dla typowego natywnego programu 64-bitowego Windows często wybiera się środowisko **UCRT64**.
+
+Ogólny przebieg:
+
+1. Pobierz MSYS2 z oficjalnej strony.
+2. Zainstaluj je zgodnie z instrukcją.
+3. Uruchom terminal MSYS2 UCRT64.
+4. Zaktualizuj pakiety zgodnie z instrukcją MSYS2.
+5. Zainstaluj kompilator GCC.
+6. Sprawdź, czy kompilator działa.
+
+Przykładowe polecenie instalacji pakietu w terminalu UCRT64:
+
+```bash
+pacman -S mingw-w64-ucrt-x86_64-gcc
+```
+
+Możesz również zainstalować narzędzia pomocnicze, na przykład `make` lub debugger GDB, jeśli będą potrzebne.
+
+Po instalacji sprawdź:
+
+```bash
+gcc --version
+```
+
+Następnie:
+
+```bash
+gcc -dumpmachine
+```
+
+Wynik powinien wskazywać target zgodny z instalacją Windows x86-64.
+
+**Ważne:** uruchamiaj kompilator w odpowiednim terminalu MSYS2 albo skonfiguruj `PATH` tak, aby wskazywał katalog właściwego środowiska. Nie mieszaj bez potrzeby plików wykonywalnych z różnych środowisk MSYS2.
+
+### 9.2. Linux — GCC z menedżera pakietów
+
+Na wielu dystrybucjach Linuxa GCC można zainstalować z repozytoriów systemowych.
+
+Przykład dla Ubuntu/Debiana:
+
+```bash
+sudo apt update
+sudo apt install build-essential
+```
+
+Pakiet `build-essential` instaluje podstawowy zestaw narzędzi do budowania oprogramowania, w tym GCC i narzędzia GNU.
+
+Sprawdzenie:
+
+```bash
+gcc --version
+```
+
+W innych dystrybucjach używa się innych menedżerów pakietów, na przykład `dnf`, `pacman` lub `zypper`.
+
+Nie kopiuj polecenia instalacji z Ubuntu do każdej dystrybucji Linuxa. Najpierw sprawdź, z jakiego systemu korzystasz.
+
+### 9.3. macOS — narzędzia Apple
+
+Na macOS możesz zainstalować narzędzia programistyczne Apple:
+
+```bash
+xcode-select --install
+```
+
+Dostarczają one między innymi kompilator Clang i podstawowe narzędzia programistyczne.
+
+Uwaga: polecenie `gcc` na macOS może wskazywać na kompilator Apple Clang, a nie na GNU GCC. Dlatego warto sprawdzić:
+
+```bash
+gcc --version
+clang --version
+```
+
+Nazwa polecenia nie zawsze oznacza, że uruchamiasz dokładnie ten projekt kompilatora, którego się spodziewasz.
+
+### 9.4. Instalacja toolchaina dla mikrokontrolera
+
+W embedded instalacja zależy od konkretnej rodziny układów.
+
+Przykładowo, dla ARM Cortex-M możesz korzystać z toolchaina zawierającego kompilator:
+
+```text
+arm-none-eabi-gcc
+```
+
+Do pracy mogą być potrzebne również:
+
+- assembler;
+- linker;
+- biblioteki;
+- debugger GDB;
+- narzędzia do analizy plików;
+- narzędzia do programowania mikrokontrolera;
+- pliki startowe i konfiguracja linkera.
+
+Często najprościej zacząć od oficjalnego IDE producenta, ponieważ instaluje lub konfiguruje ono wiele elementów za użytkownika.
+
+### 9.5. Jak sprawdzić, czy instalacja jest poprawna?
+
+Nie kończ instalacji na komunikacie „instalacja zakończona”.
+
+Sprawdź kilka rzeczy:
+
+```bash
+gcc --version
+```
+
+```bash
+gcc -dumpmachine
+```
+
+```bash
+gdb --version
+```
+
+Ostatnie polecenie ma sens, jeśli GDB został zainstalowany.
+
+Następnie zbuduj i uruchom mały program. Dopiero wtedy wiesz, że nie tylko zainstalowałeś pakiet, ale faktycznie możesz z niego korzystać.
+
+---
+
+## 10. Zmienne środowiskowe i PATH
+
+Jednym z najczęstszych problemów początkujących jest komunikat, że system nie rozpoznaje polecenia `gcc`.
+
+Możesz mieć zainstalowany kompilator, a mimo to terminal nie potrafi go uruchomić.
+
+Jedną z przyczyn jest nieprawidłowa konfiguracja zmiennej środowiskowej `PATH`.
+
+### 10.1. Czym jest zmienna środowiskowa?
+
+Zmienna środowiskowa to wartość udostępniana programom uruchamianym przez system lub powłokę.
+
+Może przechowywać na przykład:
+
+- ścieżki do katalogów z narzędziami;
+- informacje o konfiguracji;
+- ustawienia środowiska;
+- lokalizacje bibliotek lub danych.
+
+Przykłady nazw:
+
+- `PATH`;
+- `HOME`;
+- `TEMP`;
+- `USERPROFILE`.
+
+Nie wszystkie zmienne występują w identycznej postaci w każdym systemie.
+
+### 10.2. Czym jest PATH?
+
+`PATH` jest zmienną zawierającą listę katalogów, w których system lub powłoka szuka programów uruchamianych po nazwie.
+
+Załóżmy, że kompilator znajduje się tutaj:
+
+```text
+C:\msys64\ucrt64\bin\gcc.exe
+```
+
+Jeśli katalog:
+
+```text
+C:\msys64\ucrt64\bin
+```
+
+znajduje się w `PATH`, możesz zwykle wpisać:
+
+```powershell
+gcc --version
+```
+
+zamiast podawać pełną ścieżkę:
+
+```powershell
+C:\msys64\ucrt64\bin\gcc.exe --version
+```
+
+`PATH` zawiera katalogi, a nie listę konkretnych plików wykonywalnych.
+
+### 10.3. Sprawdzanie PATH w Windows PowerShell
+
+```powershell
+$env:PATH
+```
+
+Aby zobaczyć, skąd pochodzi znaleziony program:
+
+```powershell
+Get-Command gcc
+```
+
+Możesz również użyć:
+
+```powershell
+where.exe gcc
+```
+
+### 10.4. Sprawdzanie PATH w Linuxie
+
+```bash
+echo "$PATH"
+```
+
+Lokalizacja programu:
+
+```bash
+which gcc
+```
+
+Dokładniejsza alternatywa:
+
+```bash
+command -v gcc
+```
+
+### 10.5. Dodawanie katalogu do PATH w Windows
+
+W Windows możesz edytować zmienne środowiskowe z poziomu ustawień systemu:
+
+1. Otwórz wyszukiwanie Windows.
+2. Wpisz `zmienne środowiskowe`.
+3. Otwórz opcję edycji zmiennych środowiskowych systemu.
+4. Wybierz zmienną `Path` dla użytkownika lub systemu.
+5. Dodaj katalog zawierający plik wykonywalny kompilatora.
+6. Zapisz zmiany.
+7. Otwórz nowy terminal.
+
+Nie dodawaj do `PATH` przypadkowego katalogu. Musi to być katalog zawierający właściwy program, na przykład `gcc.exe`.
+
+**Dlaczego nowy terminal?** Uruchomiony już proces terminala może mieć starą kopię zmiennych środowiskowych. Nowe okno pobierze zaktualizowane wartości.
+
+### 10.6. Tymczasowa zmiana PATH
+
+W PowerShell możesz tymczasowo dodać katalog do `PATH` w bieżącej sesji:
+
+```powershell
+$env:PATH = "C:\msys64\ucrt64\bin;$env:PATH"
+```
+
+W Bash:
+
+```bash
+export PATH="/ścieżka/do/bin:$PATH"
+```
+
+To przykłady zmian działających w bieżącej sesji powłoki. Nie są tym samym co trwała konfiguracja systemowa.
+
+### 10.7. Dlaczego kolejność katalogów ma znaczenie?
+
+Jeśli w kilku katalogach znajdują się programy o tej samej nazwie, system może uruchomić ten, który znajdzie jako pierwszy.
+
+Możesz mieć zainstalowane dwie wersje GCC. Wtedy samo polecenie:
+
+```bash
+gcc --version
+```
+
+może nie uruchamiać tej wersji, której się spodziewasz.
+
+Dlatego przy diagnozowaniu problemów sprawdzaj nie tylko wersję, ale również ścieżkę do uruchamianego programu.
+
+---
+
+## 11. Pierwszy program C z terminala
+
+Teraz połączymy teorię z praktyką.
+
+Celem nie jest jeszcze nauka składni C. Chcemy sprawdzić, czy potrafisz:
+
+1. utworzyć katalog projektu;
+2. utworzyć plik źródłowy;
+3. uruchomić kompilator;
+4. odczytać komunikat kompilacji;
+5. uruchomić wynikowy program.
+
+### 11.1. Przygotowanie katalogu
+
+W terminalu:
+
+```bash
+mkdir c-learning
+cd c-learning
+```
+
+Utwórz plik `main.c` w edytorze i wpisz:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Moje pierwsze srodowisko C dziala!\n");
+    return 0;
+}
+```
+
+Zapisz plik.
+
+### 11.2. Kompilacja przez GCC
+
+```bash
+gcc -std=c17 -Wall -Wextra -Wpedantic main.c -o program
+```
+
+Jeżeli kompilacja zakończy się poprawnie, powinien powstać plik wykonywalny.
+
+Uruchom go:
+
+Linux / macOS:
+
+```bash
+./program
+```
+
+Windows PowerShell:
+
+```powershell
+.\program.exe
+```
+
+Oczekiwany tekst:
+
+```text
+Moje pierwsze srodowisko C dziala!
+```
+
+### 11.3. Kompilacja przez Clang
+
+Jeśli masz zainstalowany Clang, możesz zbudować ten sam program:
+
+```bash
+clang -std=c17 -Wall -Wextra -Wpedantic main.c -o program-clang
+```
+
+Uruchomienie:
+
+Linux / macOS:
+
+```bash
+./program-clang
+```
+
+Windows PowerShell:
+
+```powershell
+.\program-clang.exe
+```
+
+### 11.4. Co, jeśli kompilator zgłosi błąd?
+
+Przykładowe komunikaty:
+
+```text
+gcc: command not found
+```
+
+albo w PowerShell:
+
+```text
+gcc : The term 'gcc' is not recognized...
+```
+
+Najczęściej oznacza to, że:
+
+- GCC nie jest zainstalowany;
+- katalog z GCC nie znajduje się w `PATH`;
+- terminal nie został ponownie uruchomiony po zmianie `PATH`;
+- używasz niewłaściwego terminala danego środowiska.
+
+Inny typ problemu:
+
+```text
+main.c: error: expected ';' before ...
+```
+
+To oznacza, że kompilator znalazł problem w kodzie źródłowym. W takim przypadku trzeba przeczytać komunikat i sprawdzić wskazany fragment programu.
+
+Warto odróżniać **problem środowiska** od **błędu w kodzie**.
+
+---
+
+## 12. Debug build i Release build
+
+W trakcie tworzenia programu często korzystamy z dwóch podstawowych konfiguracji:
+
+- **Debug** — konfiguracja ułatwiająca diagnozowanie i rozwijanie programu;
+- **Release** — konfiguracja przeznaczona do budowania wersji produkcyjnej lub testowania zachowania programu po optymalizacji.
+
+Nie są to dwa różne języki ani dwa różne kompilatory. To różne zestawy opcji kompilacji i linkowania.
+
+### 12.1. Debug build
+
+Konfiguracja Debug zwykle:
+
+- zawiera informacje debugowania;
+- ogranicza lub wyłącza optymalizację;
+- ułatwia śledzenie wykonania programu;
+- pozwala debuggerowi powiązać kod maszynowy z kodem źródłowym;
+- może zawierać dodatkowe kontrole i diagnostykę.
+
+Przykład GCC:
+
+```bash
+gcc -std=c17 -Wall -Wextra -Wpedantic -g -O0 main.c -o program-debug
+```
+
+Najważniejsze opcje:
+
+- `-g` — dodaje informacje debugowania;
+- `-O0` — wyłącza optymalizację.
+
+Dlaczego wyłączamy optymalizację?
+
+Optymalizator może zmieniać kolejność, łączyć lub usuwać operacje, jeśli zachowuje wymagane zachowanie programu. W efekcie wykonywany kod maszynowy nie musi odpowiadać linijka po linijce temu, co widzisz w źródłach.
+
+Przy `-O0` śledzenie programu jest zwykle prostsze.
+
+Nie oznacza to, że Debug gwarantuje idealne odwzorowanie każdej linijki. Nawet bez optymalizacji debugger może czasem pokazywać ograniczenia wynikające z kompilacji.
+
+### 12.2. Release build
+
+Konfiguracja Release zwykle:
+
+- włącza optymalizację;
+- ogranicza część informacji debugowania;
+- może zmniejszać rozmiar programu;
+- ma na celu uzyskanie wydajnego wyniku.
+
+Przykład:
+
+```bash
+gcc -std=c17 -Wall -Wextra -Wpedantic -O2 main.c -o program-release
+```
+
+`-O2` włącza zestaw optymalizacji, który często jest rozsądnym punktem wyjścia dla wersji produkcyjnych.
+
+Nie oznacza to, że Release zawsze będzie szybszy w każdej sytuacji. Warto mierzyć rzeczywiste zachowanie programu.
+
+### 12.3. Czy Release musi być bez debug symbols?
+
+Nie. Informacje debugowania i optymalizacja to osobne kwestie.
+
+Możesz zbudować program z optymalizacją i informacjami debugowania:
+
+```bash
+gcc -std=c17 -Wall -Wextra -Wpedantic -g -O2 main.c -o program-release-debug
+```
+
+Takie połączenie bywa przydatne podczas diagnozowania problemów występujących tylko w zoptymalizowanej wersji.
+
+Debug symbols nie oznaczają automatycznie, że program nie jest zoptymalizowany.
+
+### 12.4. Czy `-O3` zawsze jest lepsze niż `-O2`?
+
+Nie.
+
+Wyższy numer nie oznacza automatycznie lepszego programu.
+
+Optymalizacja może:
+
+- zmniejszyć czas wykonania;
+- zwiększyć rozmiar kodu;
+- zmienić zużycie pamięci;
+- utrudnić debugowanie;
+- nie przynieść poprawy dla danego programu.
+
+W embedded szczególnie ważne mogą być ograniczenia pamięci Flash, RAM, poboru energii i czasu wykonania.
+
+W praktyce trzeba mierzyć wynik na docelowej platformie.
+
+### 12.5. Debug i Release w projektach embedded
+
+W firmware konfiguracje mogą różnić się nie tylko poziomem optymalizacji.
+
+Mogą mieć inne:
+
+- makra preprocesora;
+- ustawienia bibliotek;
+- poziomy logowania;
+- konfiguracje diagnostyczne;
+- opcje linkera;
+- ustawienia zabezpieczeń.
+
+Przykładowo w wersji Debug możesz włączyć dodatkowe logowanie, a w Release ograniczyć je ze względu na rozmiar i wydajność.
+
+Nie należy jednak polegać wyłącznie na tym, że Debug działa. Firmware powinien być również testowany w konfiguracji zbliżonej do tej, która trafi na urządzenie.
+
+### 12.6. Porównanie
+
+| Właściwość             | Debug                                                  | Release                                        |
+| ---------------------- | ------------------------------------------------------ | ---------------------------------------------- |
+| Główny cel             | Diagnozowanie i rozwój                                 | Wydanie i optymalizacja                        |
+| Optymalizacja          | Zwykle niska lub wyłączona                             | Zwykle włączona                                |
+| Informacje debugowania | Zwykle dostępne                                        | Mogą być dostępne lub ograniczone              |
+| Śledzenie kodu         | Zwykle łatwiejsze                                      | Może być trudniejsze                           |
+| Wydajność              | Nie jest głównym priorytetem                           | Zwykle ważny priorytet                         |
+| Zachowanie programu    | Może różnić się od Release pod względem czasu i układu | Może ujawnić problemy zależne od optymalizacji |
+
+### 12.7. Ważne: błąd widoczny tylko w Release
+
+Jeśli program działa w Debug, ale zawodzi w Release, nie zakładaj od razu, że kompilator jest wadliwy.
+
+Możliwe przyczyny obejmują:
+
+- niezainicjalizowaną zmienną;
+- błędne założenia dotyczące kolejności operacji;
+- wyścigi między wątkami;
+- niepoprawne użycie pamięci;
+- undefined behavior;
+- zależność od przypadkowego układu pamięci.
+
+Optymalizator może ujawnić błąd, który wcześniej pozostawał ukryty. Do tego zagadnienia wrócimy podczas nauki pamięci, wskaźników i undefined behavior.
+
+---
+
+## 13. Typowy przepływ pracy
+
+Zobaczmy, jak wygląda zwykła praca z małym projektem C.
+
+```text
+1. Otwierasz projekt w edytorze
+            |
+            v
+2. Piszesz lub modyfikujesz pliki .c i .h
+            |
+            v
+3. Uruchamiasz kompilację
+            |
+            v
+4. Czytasz błędy i ostrzeżenia
+            |
+            v
+5. Poprawiasz kod
+            |
+            v
+6. Uruchamiasz program lub debugger
+            |
+            v
+7. Testujesz zachowanie
+            |
+            v
+8. Budujesz wersję Release
+```
+
+W większych projektach nie będziemy ręcznie wpisywać długiego polecenia kompilatora za każdym razem. Do tego służą systemy budowania.
+
+### 13.1. Czym jest system budowania?
+
+System budowania automatyzuje proces kompilowania i łączenia plików.
+
+Możesz spotkać:
+
+- Make;
+- CMake;
+- Ninja;
+- Meson.
+
+CMake nie jest kompilatorem. Opisuje i generuje konfigurację budowania, która następnie korzysta z kompilatora oraz narzędzi wykonawczych, np. Make lub Ninja.
+
+Przykładowy podział:
+
+```text
+CMake
+  |
+  v
+generuje konfigurację budowania
+  |
+  v
+Ninja lub Make
+  |
+  v
+uruchamia kompilator i linker
+  |
+  v
+powstaje program
+```
+
+Do pierwszych ćwiczeń wystarczy nam bezpośrednie uruchamianie GCC. Systemy budowania poznamy, gdy projekty będą składały się z większej liczby plików.
+
+### 13.2. Dlaczego projekty mają wiele plików?
+
+W małym ćwiczeniu możemy mieć tylko `main.c`. W prawdziwym projekcie kod jest zwykle dzielony na moduły.
+
+Przykładowa struktura:
+
+```text
+project/
+├── src/
+│   ├── main.c
+│   └── calculator.c
+├── include/
+│   └── calculator.h
+└── build/
+```
+
+Kompilator może osobno tworzyć pliki obiektowe:
+
+```bash
+gcc -std=c17 -Wall -Wextra -Wpedantic -c src/main.c -o main.o
+gcc -std=c17 -Wall -Wextra -Wpedantic -c src/calculator.c -o calculator.o
+```
+
+Następnie linker łączy je w program:
+
+```bash
+gcc main.o calculator.o -o program
+```
+
+To tylko prosty przykład. W większych projektach takie polecenia zwykle generuje system budowania.
+
+### 13.3. Pliki źródłowe i nagłówkowe
+
+W C często spotkasz:
+
+- `.c` — pliki implementacji;
+- `.h` — pliki nagłówkowe zawierające deklaracje, definicje makr i inne informacje udostępniane modułom.
+
+Nie są to jedyne możliwe rozszerzenia, ale są standardową konwencją.
+
+W kolejnych rozdziałach nauczymy się dokładnie, jak dzielić program na pliki i jak działa preprocesor.
+
+---
+
+## 14. Najczęstsze problemy początkujących
+
+### Problem 1: `gcc` nie jest rozpoznawany
+
+Przyczyna:
+
+- kompilator nie został zainstalowany;
+- `PATH` nie wskazuje właściwego katalogu;
+- terminal nie został uruchomiony ponownie;
+- używasz niewłaściwego terminala.
+
+Co zrobić:
+
+1. Sprawdź, czy kompilator jest zainstalowany.
+2. Sprawdź `PATH`.
+3. Sprawdź lokalizację programu przez `Get-Command gcc` lub `command -v gcc`.
+4. Otwórz nowy terminal.
+
+### Problem 2: edytor pokazuje błędy, ale kompilacja działa
+
+Możliwa przyczyna: edytor nie zna właściwej konfiguracji projektu.
+
+Sprawdź:
+
+- ścieżkę do kompilatora;
+- ścieżki do nagłówków;
+- standard C;
+- makra preprocesora;
+- konfigurację language servera.
+
+Nie każdy czerwony podkreślony fragment oznacza rzeczywisty błąd kompilacji.
+
+### Problem 3: kompilacja działa, ale program się nie uruchamia
+
+Możliwe przyczyny:
+
+- próbujesz uruchomić plik pod niewłaściwą nazwą;
+- używasz niewłaściwego polecenia dla systemu;
+- plik wynikowy nie został utworzony;
+- program wymaga bibliotek lub środowiska, którego brakuje.
+
+Najpierw sprawdź, czy plik wynikowy istnieje.
+
+### Problem 4: kompilator zgłasza brak pliku nagłówkowego
+
+Przykładowo:
+
+```text
+fatal error: example.h: No such file or directory
+```
+
+Możliwe przyczyny:
+
+- plik rzeczywiście nie istnieje;
+- ścieżka do katalogu nagłówkowego jest błędna;
+- użyto niewłaściwego `#include`;
+- konfiguracja budowania nie przekazuje wymaganej ścieżki `-I`.
+
+### Problem 5: używasz niewłaściwego kompilatora
+
+Możesz mieć zainstalowanych kilka kompilatorów, a terminal uruchamia inny niż oczekiwany.
+
+Sprawdź:
+
+```bash
+gcc --version
+gcc -dumpmachine
+```
+
+oraz lokalizację programu.
+
+### Problem 6: Debug działa, Release nie
+
+Może to wskazywać na błąd w kodzie, który ujawnia się po optymalizacji. Nie rozwiązuj problemu przez trwałe wyłączenie optymalizacji. Trzeba znaleźć przyczynę.
+
+### Problem 7: kompilujesz dla złej platformy
+
+Zwykły `gcc` może generować program dla komputera, a nie dla mikrokontrolera.
+
+W embedded sprawdzaj nazwę cross-kompilatora i jego target. Nie zakładaj, że każdy GCC potrafi budować firmware dla dowolnego procesora.
+
+---
+
+## 15. Co warto zapamiętać?
+
+Po tym rozdziale powinieneś rozumieć następujące kwestie:
+
+1. Plik `.c` zawiera kod źródłowy, a nie gotowy program wykonywalny.
+2. Kompilator tłumaczy kod, ale cały proces budowania obejmuje również inne narzędzia.
+3. Toolchain to zestaw współpracujących narzędzi.
+4. GCC jest kompilatorem z rodziny GNU.
+5. Clang jest kompilatorem należącym do ekosystemu LLVM.
+6. GCC i Clang obsługują język C, ale mają różne implementacje i ekosystemy.
+7. Kompilator natywny i cross-compiler mogą generować kod dla różnych platform.
+8. W embedded wybór toolchaina zależy od architektury i konkretnego mikrokontrolera.
+9. Edytor kodu nie jest tym samym co kompilator.
+10. IDE integruje wiele narzędzi w jednym środowisku.
+11. Terminal pozwala uruchamiać kompilator i inne narzędzia.
+12. `PATH` określa katalogi przeszukiwane podczas szukania programów.
+13. Debug zwykle ułatwia diagnozowanie programu.
+14. Release zwykle włącza optymalizację.
+15. Optymalizacja nie gwarantuje automatycznie lepszej wydajności.
+16. W embedded trzeba zwracać uwagę na target, pamięć i konfigurację linkera.
+
+---
+
+## 16. Słownik pojęć
+
+| Pojęcie          | Znaczenie                                                                                          |
+| ---------------- | -------------------------------------------------------------------------------------------------- |
+| Kod źródłowy     | Tekst programu zapisany w języku programowania.                                                    |
+| Kompilator       | Narzędzie tłumaczące kod źródłowy na inną reprezentację, zwykle kod maszynowy przez kolejne etapy. |
+| Toolchain        | Zestaw narzędzi służących do budowania programu.                                                   |
+| GCC              | GNU Compiler Collection — zestaw kompilatorów GNU.                                                 |
+| Clang            | Kompilator C/C++ i innych języków z ekosystemu LLVM.                                               |
+| LLVM             | Infrastruktura kompilatorowa i ekosystem narzędzi.                                                 |
+| Assembler        | Narzędzie tłumaczące kod asemblera na kod obiektowy.                                               |
+| Linker           | Narzędzie łączące pliki obiektowe i biblioteki.                                                    |
+| Debugger         | Narzędzie do kontrolowania wykonania programu i badania jego stanu.                                |
+| IDE              | Zintegrowane środowisko programistyczne.                                                           |
+| Terminal         | Interfejs tekstowy służący do uruchamiania poleceń.                                                |
+| Shell / powłoka  | Program interpretujący polecenia wpisywane w terminalu.                                            |
+| PATH             | Zmienna środowiskowa zawierająca katalogi wyszukiwania programów.                                  |
+| Host             | Platforma, na której uruchamiane jest narzędzie.                                                   |
+| Target           | Platforma, dla której powstaje program.                                                            |
+| Cross-compiler   | Kompilator generujący kod dla platformy innej niż platforma hosta.                                 |
+| Plik obiektowy   | Wynik kompilacji pojedynczej jednostki, przeznaczony zwykle do późniejszego linkowania.            |
+| ELF              | Format plików wykonywalnych i obiektowych używany na wielu platformach.                            |
+| HEX              | Tekstowy format reprezentacji danych, często wykorzystywany do programowania pamięci urządzeń.     |
+| BIN              | Surowy plik binarny.                                                                               |
+| Debug build      | Konfiguracja budowania ułatwiająca debugowanie.                                                    |
+| Release build    | Konfiguracja budowania zwykle nastawiona na optymalizację i wydanie programu.                      |
+| Optymalizacja    | Przekształcenia kodu mające poprawić wybrane właściwości programu.                                 |
+| Linker script    | Plik opisujący linkerowi między innymi rozmieszczenie sekcji programu w pamięci.                   |
+| Language server  | Proces udostępniający edytorowi informacje o kodzie, np. podpowiedzi i nawigację.                  |
+| System budowania | Narzędzie automatyzujące proces kompilacji i linkowania.                                           |
+
+---
+
+## 17. Ćwiczenia praktyczne
+
+Nie ograniczaj się do przeczytania przykładów. Wykonaj je samodzielnie.
+
+### Ćwiczenie 1 — sprawdzenie środowiska
+
+Otwórz terminal i sprawdź:
+
+```bash
+gcc --version
+```
+
+```bash
+gcc -dumpmachine
+```
+
+Ustal:
+
+- czy GCC jest zainstalowany;
+- jaką wersję uruchamiasz;
+- dla jakiego targetu jest skonfigurowany.
+
+Jeżeli GCC nie jest dostępny, zainstaluj go zgodnie z instrukcją dla swojego systemu.
+
+### Ćwiczenie 2 — pierwszy program
+
+Utwórz katalog `c-learning` i plik `main.c`.
+
+Wpisz:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Uczę się narzędzi C!\n");
+    return 0;
+}
+```
+
+Zbuduj program:
+
+```bash
+gcc -std=c17 -Wall -Wextra -Wpedantic main.c -o program
+```
+
+Uruchom go i sprawdź wynik.
+
+### Ćwiczenie 3 — celowo wywołaj ostrzeżenie
+
+Zmień kod tak, aby zawierał podejrzane przypisanie w warunku:
+
+```c
+int value = 10;
+
+if (value = 20)
+{
+    printf("Warunek zostal wykonany.\n");
+}
+```
+
+Skompiluj program z ostrzeżeniami.
+
+Zastanów się:
+
+- dlaczego kompilator zgłosił ostrzeżenie;
+- czym różni się `=` od `==`;
+- dlaczego ostrzeżenia są przydatne.
+
+Następnie popraw warunek.
+
+### Ćwiczenie 4 — porównaj GCC i Clang
+
+Jeśli masz oba kompilatory, zbuduj ten sam plik:
+
+```bash
+gcc -std=c17 -Wall -Wextra -Wpedantic main.c -o program-gcc
+clang -std=c17 -Wall -Wextra -Wpedantic main.c -o program-clang
+```
+
+Porównaj:
+
+- czy oba programy się zbudowały;
+- czy komunikaty są podobne;
+- czy oba programy działają poprawnie.
+
+### Ćwiczenie 5 — Debug i Release
+
+Zbuduj dwie wersje:
+
+```bash
+gcc -std=c17 -Wall -Wextra -Wpedantic -g -O0 main.c -o program-debug
+```
+
+```bash
+gcc -std=c17 -Wall -Wextra -Wpedantic -O2 main.c -o program-release
+```
+
+Zapisz, jakie opcje różnią te polecenia i do czego służą.
+
+### Ćwiczenie 6 — sprawdź PATH
+
+Znajdź lokalizację kompilatora.
+
+Windows PowerShell:
+
+```powershell
+Get-Command gcc
+```
+
+Linux:
+
+```bash
+command -v gcc
+```
+
+Odpowiedz sobie:
+
+- w jakim katalogu znajduje się kompilator;
+- czy ten katalog jest częścią `PATH`;
+- czy rozumiesz, dlaczego możesz uruchomić `gcc` bez podawania pełnej ścieżki.
+
+### Ćwiczenie 7 — rozpoznaj narzędzia
+
+Wyszukaj oficjalne strony:
+
+- GCC;
+- Clang;
+- LLVM;
+- MSYS2;
+- Visual Studio Code;
+- STM32CubeIDE.
+
+Nie musisz niczego dodatkowo instalować. Ustal, które narzędzie jest kompilatorem, które IDE, a które całym ekosystemem lub środowiskiem dystrybucji narzędzi.
+
+---
+
+## 18. Mini-test
+
+Spróbuj odpowiedzieć bez zaglądania do wcześniejszych sekcji.
+
+### Pytanie 1
+
+Czym różni się kompilator od toolchaina?
+
+### Pytanie 2
+
+Czy zainstalowanie Visual Studio Code oznacza automatycznie, że możesz kompilować programy C?
+
+### Pytanie 3
+
+Czym jest GCC?
+
+### Pytanie 4
+
+Jaka jest relacja między Clang a LLVM?
+
+### Pytanie 5
+
+Co oznaczają pojęcia host i target?
+
+### Pytanie 6
+
+Czym różni się kompilator natywny od cross-kompilatora?
+
+### Pytanie 7
+
+Do czego służy zmienna `PATH`?
+
+### Pytanie 8
+
+Co może oznaczać komunikat, że polecenie `gcc` nie zostało znalezione?
+
+### Pytanie 9
+
+Dlaczego w konfiguracji Debug często używa się `-g -O0`?
+
+### Pytanie 10
+
+Czy `-O3` zawsze oznacza szybszy i lepszy program niż `-O2`?
+
+### Pytanie 11
+
+Dlaczego w projektach embedded może być potrzebny skrypt linkera?
+
+### Pytanie 12
+
+Czym różnią się pliki ELF, HEX i BIN?
+
+---
+
+## Odpowiedzi do mini-testu
+
+Nie czytaj tej sekcji przed próbą samodzielnego rozwiązania pytań.
+
+1. Kompilator jest jednym narzędziem tłumaczącym kod. Toolchain obejmuje kompilator oraz inne narzędzia potrzebne do zbudowania programu.
+2. Nie. VS Code jest edytorem kodu. Kompilator trzeba zainstalować i skonfigurować osobno.
+3. GNU Compiler Collection — zestaw kompilatorów rozwijany w ramach projektu GNU.
+4. Clang jest kompilatorem, a LLVM jest szerszą infrastrukturą i ekosystemem narzędzi kompilatorowych.
+5. Host to platforma uruchamiająca narzędzie, a target to platforma, dla której powstaje program.
+6. Kompilator natywny zwykle tworzy program dla własnej platformy. Cross-compiler tworzy program dla innej platformy.
+7. `PATH` zawiera katalogi, w których system lub powłoka szuka programów uruchamianych po nazwie.
+8. Kompilator może nie być zainstalowany, katalog może nie być w `PATH` albo terminal może mieć nieaktualne zmienne środowiskowe.
+9. `-g` dodaje informacje debugowania, a `-O0` wyłącza optymalizację, co zwykle ułatwia śledzenie programu.
+10. Nie. Wyższy poziom optymalizacji nie gwarantuje lepszej wydajności. Wynik zależy od programu, platformy i pomiarów.
+11. Skrypt linkera opisuje między innymi rozmieszczenie kodu i danych w pamięci mikrokontrolera.
+12. ELF może zawierać strukturę pliku wykonywalnego i informacje debugowania; HEX jest tekstowym formatem danych; BIN jest surowym zapisem bajtów.
+
+---
+
+## Zakończenie
+
+Narzędzia są podstawą codziennej pracy programisty C. Nie wystarczy znać składnię języka — trzeba umieć przygotować środowisko, uruchomić kompilator, odczytać ostrzeżenia i zbudować program dla właściwej platformy.
+
+Na tym etapie najważniejsze jest, abyś potrafił samodzielnie skompilować prosty program z terminala i rozumiał, co robią użyte opcje.
+
+Nie musisz jeszcze konfigurować zaawansowanego projektu embedded. Do tego dojdziemy stopniowo, kiedy poznamy podstawy języka, pamięci i architektury komputera.
+
+**Następny rozdział: 1.3. Pierwszy program w C** — przejdziemy od przygotowanego środowiska do dokładnego zrozumienia struktury programu, funkcji `main`, instrukcji, komentarzy i podstawowego przepływu wykonania.
+
+# 1.3. Pierwszy program w języku C
+
+## Cel lekcji
+
+Po ukończeniu tej lekcji powinieneś umieć:
+
+- rozpoznać podstawową strukturę programu napisanego w C;
+- wyjaśnić, czym jest funkcja `main` i dlaczego program rozpoczyna wykonywanie właśnie od niej;
+- rozumieć rolę dyrektywy `#include`;
+- wyświetlać tekst za pomocą `printf` i `puts`;
+- odróżniać wypisanie tekstu od zwrócenia kodu zakończenia programu;
+- rozumieć wartość zwracaną przez `main`;
+- skompilować program, uruchomić go i odczytać wynik;
+- odróżniać błędy kompilacji od ostrzeżeń;
+- poprawnie stosować komentarze jedno- i wieloliniowe;
+- rozpoznawać, które elementy przykładu wynikają ze standardu C, a które z systemu operacyjnego lub narzędzi.
+
+To pierwsze spotkanie z kompletnym programem w C. Nie chodzi tylko o zapamiętanie kilku instrukcji. Celem jest zrozumienie, jak z tekstowego pliku źródłowego powstaje program, który komputer może uruchomić.
+
+---
+
+## 1. Program C — od pliku źródłowego do działania
+
+Program w C zapisujemy zwykle w pliku z rozszerzeniem `.c`, na przykład `hello.c`.
+
+Plik ten zawiera kod źródłowy, czyli tekst zapisany zgodnie ze składnią języka C. Sam plik `.c` nie jest jeszcze gotowym programem wykonywalnym. Musi zostać przetworzony przez toolchain, przede wszystkim przez kompilator i linker.
+
+Przykładowy przepływ:
+
+```text
+hello.c
+   |
+   v
+Preprocessing
+   |
+   v
+Kompilacja
+   |
+   v
+Asemblacja
+   |
+   v
+Linkowanie
+   |
+   v
+Program wykonywalny
+   |
+   v
+Uruchomienie
+```
+
+GCC i Clang potrafią wykonać kilka lub wszystkie te etapy po jednym poleceniu. Na tym etapie wystarczy rozumieć, że piszesz kod źródłowy, kompilator go przetwarza, linker łączy potrzebne elementy, a system uruchamia wynikowy program.
+
+### 1.1. Pierwszy plik
+
+Utwórz plik `hello.c` i wpisz:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Witaj, swiecie!\n");
+
+    return 0;
+}
+```
+
+To kompletny, poprawny program C. Za chwilę rozłożymy go na części.
+
+---
+
+## 2. Struktura programu C
+
+| Element              | Rola                                                                                    |
+| -------------------- | --------------------------------------------------------------------------------------- |
+| `#include <stdio.h>` | Udostępnia deklaracje funkcji standardowego wejścia i wyjścia, m.in. `printf` i `puts`. |
+| `int`                | Określa typ wartości zwracanej przez `main`.                                            |
+| `main`               | Nazwa funkcji wejściowej typowego programu hostowanego.                                 |
+| `(void)`             | Informuje, że funkcja nie przyjmuje argumentów.                                         |
+| `{` i `}`            | Wyznaczają ciało funkcji.                                                               |
+| `printf(...)`        | Wywołuje funkcję wypisującą sformatowany tekst.                                         |
+| `return 0;`          | Kończy `main`, zwracając status sukcesu.                                                |
+| `;`                  | Kończy instrukcję w języku C.                                                           |
+
+### 2.1. Instrukcje i średnik
+
+W C wiele instrukcji kończy się średnikiem:
+
+```c
+printf("Pierwsza linia\n");
+return 0;
+```
+
+Średnik jest częścią składni. Nie jest ozdobnikiem ani znakiem końca wiersza.
+
+Błędny przykład:
+
+```c
+int main(void)
+{
+    printf("Brakuje srednika\n")
+    return 0;
+}
+```
+
+Poprawnie:
+
+```c
+int main(void)
+{
+    printf("Teraz jest poprawnie\n");
+    return 0;
+}
+```
+
+Nie każda linia w C musi kończyć się średnikiem. Dyrektywa preprocesora `#include` nie ma średnika:
+
+```c
+#include <stdio.h>
+```
+
+### 2.2. Nawiasy klamrowe
+
+Nawiasy `{` i `}` grupują instrukcje w blok:
+
+```c
+int main(void)
+{
+    printf("Pierwsza instrukcja\n");
+    printf("Druga instrukcja\n");
+
+    return 0;
+}
+```
+
+Oba wywołania `printf` i instrukcja `return` znajdują się wewnątrz `main`.
+
+### 2.3. Białe znaki i formatowanie
+
+Kompilator w większości miejsc nie wymaga konkretnego układu wierszy. Poniższe przykłady mogą mieć takie samo znaczenie:
+
+```c
+int main(void)
+{
+    return 0;
+}
+```
+
+```c
+int main(void){return 0;}
+```
+
+Drugi zapis jest jednak trudniejszy do czytania. Stosuj czytelne wcięcia, puste linie między logicznymi częściami kodu i konsekwentny styl.
+
+---
+
+## 3. Funkcja `main`
+
+### 3.1. Czym jest funkcja?
+
+Funkcja to nazwany fragment programu, który wykonuje określone zadanie. Funkcje pozwalają dzielić program na mniejsze, zrozumiałe części.
+
+W typowym programie uruchamianym w środowisku hostowanym wykonywanie rozpoczyna się od funkcji o nazwie `main`.
+
+```c
+int main(void)
+{
+    return 0;
+}
+```
+
+- `int` — funkcja zwraca wartość typu `int`;
+- `main` — nazwa funkcji;
+- `void` w nawiasach — funkcja nie przyjmuje argumentów;
+- `{ ... }` — ciało funkcji.
+
+### 3.2. Dlaczego `main` zwraca `int`?
+
+W typowym środowisku hostowanym wartość zwrócona przez `main` jest przekazywana środowisku uruchomieniowemu jako status zakończenia programu.
+
+```c
+int main(void)
+{
+    printf("Program zakonczyl sie poprawnie.\n");
+    return 0;
+}
+```
+
+Wartość `0` tradycyjnie oznacza sukces. Wartość niezerowa zwykle oznacza błąd lub inny status.
+
+Znaczenie konkretnych niezerowych kodów, np. `1`, `2` czy `10`, ustala konwencja danego programu lub środowiska. Standard C nie narzuca uniwersalnego katalogu znaczeń dla wszystkich takich wartości.
+
+### 3.3. Standardowe postacie `main`
+
+W środowisku hostowanym standardowe postacie funkcji `main` to:
+
+```c
+int main(void)
+{
+    return 0;
+}
+```
+
+oraz:
+
+```c
+int main(int argc, char *argv[])
+{
+    return 0;
+}
+```
+
+Druga postać umożliwia odbieranie argumentów przekazanych programowi podczas uruchamiania. Do `argc` i `argv` wrócimy później.
+
+Na razie używaj `int main(void)`.
+
+Nie zapisuj:
+
+```c
+void main(void)
+{
+}
+```
+
+`void main` nie jest standardową postacią `main` w zwykłym programie hostowanym zgodnym ze standardem C. Niektóre środowiska mogą akceptować własne rozszerzenia, ale nie należy traktować ich jako uniwersalnej reguły.
+
+### 3.4. Czy `return 0;` jest zawsze konieczne?
+
+W funkcji `main` programu hostowanego osiągnięcie końcowej klamry `}` jest równoważne zwróceniu wartości `0`.
+
+Dlatego ten program również jest poprawny:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Koniec programu.\n");
+}
+```
+
+Na początku nauki warto jednak jawnie pisać `return 0;`. Dzięki temu widać, że funkcja zwraca status zakończenia.
+
+---
+
+## 4. Dyrektywa `#include`
+
+### 4.1. Po co jest `#include`?
+
+W programie znajduje się linia:
+
+```c
+#include <stdio.h>
+```
+
+Jest to dyrektywa preprocesora. Informuje preprocesor, aby dołączył zawartość wskazanego nagłówka zgodnie z regułami wyszukiwania nagłówków.
+
+Nagłówek `stdio.h` należy do standardowej biblioteki C i udostępnia deklaracje funkcji oraz typów związanych ze standardowym wejściem i wyjściem. Między innymi znajdują się tam deklaracje `printf` i `puts`.
+
+Bez odpowiedniej deklaracji kompilator może nie znać poprawnego sposobu użycia funkcji. W nowoczesnym C nie należy polegać na dawnym mechanizmie niejawnych deklaracji funkcji — został on usunięty ze standardu.
+
+### 4.2. Co oznacza `stdio.h`?
+
+Nazwa pochodzi od angielskiego _standard input/output_, czyli standardowe wejście/wyjście.
+
+```c
+#include <stdio.h>
+```
+
+Nawiasy ostre oznaczają wyszukiwanie nagłówka zgodnie z regułami implementacji dla nagłówków standardowych.
+
+Możesz spotkać również:
+
+```c
+#include "moj_modul.h"
+```
+
+Cudzysłowy są typowo używane dla nagłówków projektu. Szczegółowa kolejność wyszukiwania zależy od implementacji i opcji kompilatora.
+
+### 4.3. `#include` nie jest zwykłą instrukcją C
+
+```c
+#include <stdio.h>
+```
+
+To dyrektywa preprocesora.
+
+```c
+printf("Czesc\n");
+```
+
+To wywołanie funkcji.
+
+Dyrektywy preprocesora rozpoczynają się znakiem `#`. W kolejnych rozdziałach poznasz również makra i warunkową kompilację.
+
+### 4.4. Czy `#include` wkleja cały kod biblioteki?
+
+To popularne uproszczenie, które może prowadzić do błędnego wyobrażenia.
+
+Nagłówek przede wszystkim udostępnia deklaracje potrzebne kompilatorowi. Implementacja funkcji bibliotecznych znajduje się zwykle w odpowiedniej bibliotece, z którą program jest łączony podczas linkowania lub która jest udostępniana przez środowisko uruchomieniowe.
+
+W przypadku `stdio.h`:
+
+- nagłówek udostępnia deklaracje interfejsu;
+- biblioteka standardowa dostarcza implementacje;
+- linker lub środowisko uruchomieniowe zapewnia odpowiednie powiązanie programu z tymi implementacjami.
+
+Zapamiętaj rozróżnienie między deklaracją a implementacją — będzie ono ważne w dalszej nauce.
+
+---
+
+## 5. Wyświetlanie tekstu: `printf`
+
+### 5.1. Pierwsze użycie
+
+Funkcja `printf` służy do formatowanego wypisywania danych na standardowe wyjście:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Witaj!\n");
+
+    return 0;
+}
+```
+
+Wynik:
+
+```text
+Witaj!
+```
+
+`printf` otrzymuje jako pierwszy argument tekst formatujący. Może on zawierać zwykłe znaki oraz specjalne sekwencje rozpoczynające się od `%`, które zostaną zastąpione wartościami kolejnych argumentów.
+
+Na razie poznajemy prosty tekst. Formatowanie liczb i innych typów będzie rozwijane przy omawianiu typów danych i wyrażeń.
+
+### 5.2. Co oznacza `\n`?
+
+Sekwencja `\n` oznacza znak nowej linii.
+
+```c
+printf("Pierwsza linia\n");
+printf("Druga linia\n");
+printf("Trzecia linia\n");
+```
+
+Wynik:
+
+```text
+Pierwsza linia
+Druga linia
+Trzecia linia
+```
+
+Bez `\n` kolejne wywołania mogą wypisać tekst bezpośrednio obok siebie:
+
+```c
+printf("Ala ");
+printf("ma ");
+printf("kota.\n");
+```
+
+Wynik:
+
+```text
+Ala ma kota.
+```
+
+Znak nowej linii nie jest tym samym co przejście do następnego wiersza w pliku źródłowym. To znak zapisany w łańcuchu znaków, przekazywany funkcji `printf`.
+
+### 5.3. Kilka wywołań `printf`
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Nazwa programu: ");
+    printf("Pierwszy program C\n");
+
+    printf("Status: ");
+    printf("uruchomiony\n");
+
+    return 0;
+}
+```
+
+Wynik:
+
+```text
+Nazwa programu: Pierwszy program C
+Status: uruchomiony
+```
+
+### 5.4. `printf` zwraca wartość
+
+`printf` jest funkcją zwracającą wartość typu `int`.
+
+W przypadku powodzenia zwraca liczbę wypisanych znaków. W przypadku błędu zwraca wartość ujemną.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int result = printf("C jest ciekawe!\n");
+
+    printf("printf zwrocilo: %d\n", result);
+
+    return 0;
+}
+```
+
+Wartość liczbowa zależy od liczby znaków wypisanych przez pierwsze wywołanie. Sekwencja `\n` jest jednym znakiem w przekazywanym łańcuchu.
+
+W tym przykładzie pojawia się `%d`, czyli specyfikator formatu dla wartości typu `int`. Nie musisz jeszcze uczyć się wszystkich specyfikatorów — ważne jest, że `printf` może przyjmować dodatkowe argumenty i formatować ich wartości.
+
+### 5.5. Uważaj na tekst formatujący
+
+Pierwszy argument `printf` jest tekstem formatującym. Nie należy bezrefleksyjnie przekazywać do niego dowolnego tekstu pochodzącego od użytkownika.
+
+Niebezpieczny wzorzec:
+
+```c
+printf(user_text);
+```
+
+Jeśli `user_text` zawiera sekwencje formatujące, takie jak `%s` lub `%x`, funkcja może próbować odczytywać nieprzekazane argumenty. Może to prowadzić do błędów lub luk bezpieczeństwa.
+
+Jeśli chcesz wypisać zawartość zmiennej jako zwykły tekst, użyj stałego formatu:
+
+```c
+printf("%s", user_text);
+```
+
+To zagadnienie będzie ważne w rozdziale dotyczącym bezpieczeństwa. Zapamiętaj zasadę: tekst dostarczony przez użytkownika nie powinien automatycznie stawać się formatem `printf`.
+
+---
+
+## 6. Wyświetlanie tekstu: `puts`
+
+### 6.1. Prostsza alternatywa
+
+Funkcja `puts` również wypisuje tekst na standardowe wyjście:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    puts("Witaj z funkcji puts!");
+
+    return 0;
+}
+```
+
+Wynik:
+
+```text
+Witaj z funkcji puts!
+```
+
+`puts` automatycznie dopisuje znak nowej linii po wypisanym tekście.
+
+### 6.2. `printf` a `puts`
+
+| Cecha                                  | `printf`                                    | `puts`                                                 |
+| -------------------------------------- | ------------------------------------------- | ------------------------------------------------------ |
+| Wypisuje tekst                         | Tak                                         | Tak                                                    |
+| Automatycznie dodaje nową linię        | Nie                                         | Tak                                                    |
+| Obsługuje formatowanie `%d`, `%s` itd. | Tak                                         | Nie                                                    |
+| Przyjmuje tekst                        | Tak                                         | Tak                                                    |
+| Zwraca wynik                           | Liczbę wypisanych znaków lub wartość ujemną | Wartość nieujemną przy sukcesie lub `EOF` przy błędzie |
+
+Przykład:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Tekst wypisany przez printf");
+    puts("Tekst wypisany przez puts");
+
+    return 0;
+}
+```
+
+Wynik:
+
+```text
+Tekst wypisany przez printfTekst wypisany przez puts
+```
+
+Pierwszy tekst nie zawierał `\n`, dlatego `puts` zaczyna wypisywać bezpośrednio po nim. Dopiero po wypisaniu własnego tekstu `puts` dodaje nową linię.
+
+### 6.3. Kiedy używać której funkcji?
+
+Używaj `puts`, gdy chcesz po prostu wypisać tekst zakończony nową linią:
+
+```c
+puts("Uruchamiam program.");
+```
+
+Używaj `printf`, gdy potrzebujesz kontrolować format, na przykład połączyć tekst z liczbą:
+
+```c
+int temperature = 24;
+printf("Temperatura: %d stopnie\n", temperature);
+```
+
+Wartość `temperature` i format `%d` zostaną dokładniej omówione w lekcji o typach danych.
+
+---
+
+## 7. Zwracanie kodu zakończenia programu
+
+### 7.1. Kod zakończenia to nie tekst na ekranie
+
+To jedno z najważniejszych rozróżnień w tej lekcji.
+
+```c
+printf("0\n");
+```
+
+wypisuje znak `0` na standardowe wyjście.
+
+Natomiast:
+
+```c
+return 0;
+```
+
+kończy funkcję `main` i przekazuje status zakończenia do środowiska uruchomieniowego.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Program wykonal swoje zadanie.\n");
+
+    return 0;
+}
+```
+
+Użytkownik widzi tekst na ekranie, a środowisko otrzymuje status zakończenia równy zero.
+
+### 7.2. Sukces i błąd
+
+Przyjęta konwencja:
+
+- `0` — powodzenie;
+- wartość niezerowa — niepowodzenie lub inny status.
+
+```c
+int main(void)
+{
+    return 0;
+}
+```
+
+```c
+int main(void)
+{
+    return 1;
+}
+```
+
+W realnym programie wartość zwracana powinna mieć sens dla użytkownika, skryptu lub procesu, który uruchomił program.
+
+### 7.3. Odczytywanie statusu w terminalu
+
+W systemach Linux i macOS powłoka udostępnia status ostatniego polecenia przez `$?`:
+
+```sh
+./hello
+echo $?
+```
+
+Jeśli program zwrócił `0`, zobaczysz `0`. Jeśli zwrócił `1`, zobaczysz `1`.
+
+W PowerShell status ostatniego uruchomionego programu natywnego jest dostępny przez:
+
+```powershell
+.\hello.exe
+$LASTEXITCODE
+```
+
+W klasycznym `cmd.exe` można użyć:
+
+```bat
+hello.exe
+echo %ERRORLEVEL%
+```
+
+**Zależność platformowa:** sposób odczytu statusu w terminalu zależy od powłoki i systemu operacyjnego. Sam mechanizm zwracania statusu z `main` należy do modelu programu hostowanego w C.
+
+### 7.4. `EXIT_SUCCESS` i `EXIT_FAILURE`
+
+Nagłówek `stdlib.h` definiuje makra `EXIT_SUCCESS` oraz `EXIT_FAILURE`.
+
+```c
+#include <stdlib.h>
+
+int main(void)
+{
+    return EXIT_SUCCESS;
+}
+```
+
+albo:
+
+```c
+#include <stdlib.h>
+
+int main(void)
+{
+    return EXIT_FAILURE;
+}
+```
+
+`EXIT_SUCCESS` oznacza powodzenie, a `EXIT_FAILURE` niepowodzenie. Są to czytelne nazwy standardowych statusów zakończenia.
+
+---
+
+## 8. Kompilacja i uruchamianie programu
+
+### 8.1. Kompilacja przez GCC
+
+Załóżmy, że plik nazywa się `hello.c`.
+
+W terminalu przejdź do katalogu, w którym znajduje się plik, a następnie wykonaj:
+
+```sh
+gcc hello.c -o hello
+```
+
+Znaczenie polecenia:
+
+- `gcc` — uruchamia sterownik kompilatora GCC;
+- `hello.c` — wskazuje plik źródłowy;
+- `-o hello` — określa nazwę pliku wynikowego.
+
+W systemach Linux i macOS uruchomisz program poleceniem:
+
+```sh
+./hello
+```
+
+W Windows, jeśli używasz GCC z MSYS2 lub MinGW, wynik często będzie miał nazwę `hello.exe`.
+
+PowerShell:
+
+```powershell
+.\hello.exe
+```
+
+Powłoka MSYS2:
+
+```sh
+./hello.exe
+```
+
+### 8.2. Kompilacja przez Clang
+
+Jeśli masz zainstalowany Clang:
+
+```sh
+clang hello.c -o hello
+```
+
+Sposób uruchamiania zależy od systemu i formatu pliku wynikowego, tak samo jak przy GCC.
+
+### 8.3. Wybór standardu C
+
+Warto przyzwyczaić się do jawnego wskazywania standardu języka.
+
+GCC:
+
+```sh
+gcc -std=c17 -Wall -Wextra -Wpedantic hello.c -o hello
+```
+
+Clang:
+
+```sh
+clang -std=c17 -Wall -Wextra -Wpedantic hello.c -o hello
+```
+
+| Opcja        | Znaczenie                                                                                                  |
+| ------------ | ---------------------------------------------------------------------------------------------------------- |
+| `-std=c17`   | Wybiera dialekt C17.                                                                                       |
+| `-Wall`      | Włącza szeroki zestaw często przydatnych ostrzeżeń.                                                        |
+| `-Wextra`    | Włącza dodatkowe ostrzeżenia.                                                                              |
+| `-Wpedantic` | Zgłasza ostrzeżenia dotyczące niezgodności z wybranym standardem w zakresie obsługiwanym przez kompilator. |
+| `-o hello`   | Ustawia nazwę pliku wynikowego.                                                                            |
+
+`-Wall` nie oznacza dosłownie „wszystkie możliwe ostrzeżenia”. To nazwa zestawu ostrzeżeń wybranego przez GCC lub Clang.
+
+Na potrzeby kursu używaj tych opcji podczas nauki, ponieważ pomagają zauważać problemy wcześniej.
+
+### 8.4. Wybór standardu a dostępność kompilatora
+
+Opcja `-std=c17` mówi kompilatorowi, według jakiego dialektu C ma analizować kod. Nie gwarantuje jednak, że każdy kompilator i każda biblioteka na każdej platformie implementują wszystkie możliwości standardu w identyczny sposób.
+
+W dalszej nauce będziemy rozróżniać:
+
+- wymagania standardu C;
+- rozszerzenia konkretnego kompilatora;
+- możliwości biblioteki standardowej;
+- funkcje systemu operacyjnego;
+- funkcje SDK producenta mikrokontrolera.
+
+---
+
+## 9. Ostrzeżenia i błędy kompilatora
+
+### 9.1. Błąd kompilacji
+
+Błąd oznacza, że kompilator nie może poprawnie przetworzyć programu lub wygenerować wymaganego wyniku.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Hello\n")
+    return 0;
+}
+```
+
+Brakuje średnika po `printf`.
+
+Kompilator może zgłosić komunikat podobny do:
+
+```text
+error: expected ';' before 'return'
+```
+
+Dokładna treść i wskazana linia zależą od kompilatora. Komunikat często pokazuje miejsce, w którym kompilator zauważył problem, a niekoniecznie dokładne miejsce, w którym problem powstał.
+
+### 9.2. Ostrzeżenie
+
+Ostrzeżenie informuje o podejrzanym lub potencjalnie błędnym kodzie. Program może mimo niego zostać skompilowany.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int value;
+
+    printf("Program dziala.\n");
+
+    return 0;
+}
+```
+
+Niektóre konfiguracje kompilatora mogą zgłosić ostrzeżenie, jeśli zmienna `value` jest nieużywana.
+
+- błąd zwykle blokuje wygenerowanie poprawnego pliku wynikowego;
+- ostrzeżenie może pozwolić na kompilację, ale sygnalizuje coś, co należy sprawdzić.
+
+Nie ignoruj ostrzeżeń tylko dlatego, że program się uruchamia.
+
+### 9.3. Ostrzeżenie nie zawsze oznacza błąd
+
+Kompilator nie zna wszystkich intencji autora. Może zgłosić ostrzeżenie dotyczące kodu, który jest celowy, albo nie zgłosić problemu, którego nie potrafi wykryć.
+
+Dlatego:
+
+1. przeczytaj komunikat;
+2. ustal, której części kodu dotyczy;
+3. zrozum przyczynę;
+4. popraw kod albo świadomie uzasadnij wyjątek;
+5. nie wyłączaj ostrzeżeń tylko po to, aby zniknęły z terminala.
+
+### 9.4. Przykład nieużywanej zmiennej
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int number = 42;
+
+    puts("Witaj!");
+
+    return 0;
+}
+```
+
+Zmienna `number` nie jest używana. Kompilator może zwrócić uwagę na ten fakt.
+
+Poprawienie przykładu może polegać na usunięciu niepotrzebnej zmiennej:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    puts("Witaj!");
+
+    return 0;
+}
+```
+
+Kod powinien zawierać tylko elementy, które mają uzasadnioną rolę.
+
+---
+
+## 10. Komentarze w C
+
+Komentarze są fragmentami kodu źródłowego przeznaczonymi dla ludzi. Kompilator nie traktuje ich jako wykonywalnych instrukcji programu.
+
+### 10.1. Komentarz jednoliniowy `//`
+
+```c
+// To jest komentarz.
+```
+
+Wszystko od `//` do końca danego wiersza jest komentarzem.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    // Wypisujemy powitanie.
+    puts("Witaj!");
+
+    return 0;
+}
+```
+
+Komentarz może znajdować się również za instrukcją:
+
+```c
+return 0; // Program zakonczyl sie poprawnie.
+```
+
+### 10.2. Komentarz wieloliniowy `/* ... */`
+
+```c
+/*
+    To jest komentarz,
+    który zajmuje kilka linii.
+*/
+```
+
+Przykład:
+
+```c
+#include <stdio.h>
+
+/*
+    Pierwszy program w C.
+    Wypisuje komunikat i kończy działanie.
+*/
+int main(void)
+{
+    puts("Moj pierwszy program.");
+
+    return 0;
+}
+```
+
+### 10.3. Komentarze nie są zagnieżdżane
+
+Nie próbuj umieszczać komentarza wieloliniowego wewnątrz drugiego komentarza tego samego rodzaju:
+
+```c
+/*
+    Komentarz zewnetrzny
+
+    /*
+        To nie jest poprawny sposob zagniezdzania.
+    */
+*/
+```
+
+Komentarz `/* ... */` nie jest zagnieżdżany. Pierwsze napotkane `*/` kończy komentarz.
+
+### 10.4. Komentarz powinien wyjaśniać „dlaczego”
+
+Dobry komentarz:
+
+```c
+// Status 1 oznacza blad inicjalizacji w konwencji tego programu.
+return 1;
+```
+
+Mniej przydatny komentarz:
+
+```c
+// Zwracamy 1.
+return 1;
+```
+
+Drugi komentarz tylko powtarza kod. Dobry komentarz powinien wyjaśniać intencję, ograniczenie, powód nietypowego rozwiązania lub ważną zależność.
+
+Nie komentuj każdej oczywistej instrukcji. Komentarze powinny poprawiać zrozumienie programu.
+
+### 10.5. Komentarze a kod wykonywalny
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    // puts("Ten tekst nie zostanie wypisany.");
+
+    puts("Ten tekst zostanie wypisany.");
+
+    return 0;
+}
+```
+
+Wywołanie `puts` zamienione w komentarz nie zostanie wykonane.
+
+---
+
+## 11. Kompletny przykład — kilka komunikatów
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    /*
+        Program demonstracyjny:
+        - wypisuje kilka komunikatow,
+        - pokazuje roznice miedzy puts i printf,
+        - konczy sie statusem sukcesu.
+    */
+
+    puts("================================");
+    puts("       Moj pierwszy program");
+    puts("================================");
+
+    printf("Napis wypisany przez printf.\n");
+    puts("Napis wypisany przez puts.");
+
+    return 0;
+}
+```
+
+Przykładowy wynik:
+
+```text
+================================
+       Moj pierwszy program
+================================
+Napis wypisany przez printf.
+Napis wypisany przez puts.
+```
+
+### 11.1. Co dzieje się po kolei?
+
+1. `#include <stdio.h>` udostępnia deklaracje funkcji wejścia/wyjścia.
+2. Środowisko uruchomieniowe rozpoczyna wykonanie programu od `main`.
+3. Pierwsze `puts` wypisuje linię znaków i dodaje nową linię.
+4. Kolejne `puts` wypisują następne linie.
+5. `printf` wypisuje tekst zakończony `\n`.
+6. Ostatnie `puts` wypisuje komunikat i dodaje nową linię.
+7. `return 0` kończy `main` statusem sukcesu.
+
+---
+
+## 12. Pierwszy program a embedded
+
+Na pierwszy rzut oka `printf` i `puts` mogą wydawać się mało związane z mikrokontrolerami. W rzeczywistości komunikaty tekstowe są przydatne podczas diagnostyki firmware.
+
+Przykładowe komunikaty mogą informować o:
+
+- rozpoczęciu inicjalizacji urządzenia;
+- wykryciu błędu czujnika;
+- zakończeniu testu pamięci;
+- otrzymaniu danych przez UART;
+- wykryciu niepoprawnej konfiguracji;
+- uruchomieniu trybu diagnostycznego.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    puts("Firmware start");
+    puts("Initializing peripherals...");
+    puts("System ready");
+
+    return 0;
+}
+```
+
+To nadal jest zwykły program hostowany. Sam fakt, że komunikaty przypominają logi firmware, nie czyni go programem dla mikrokontrolera.
+
+### 12.1. Dlaczego `printf` nie zawsze działa na mikrokontrolerze?
+
+W typowym programie komputerowym standardowe wyjście jest obsługiwane przez środowisko uruchomieniowe systemu operacyjnego. Może być powiązane z terminalem, konsolą lub przekierowanym strumieniem.
+
+Mikrokontroler może nie mieć systemu operacyjnego ani terminala. Nie oznacza to, że `printf` jest niemożliwe. Oznacza to, że trzeba zapewnić odpowiednią implementację i sposób przekazywania danych.
+
+Przykładowe rozwiązania zależne od platformy:
+
+- przekierowanie wyjścia na UART;
+- użycie semihostingu;
+- wykorzystanie interfejsu debuggera;
+- zapis komunikatów do bufora;
+- użycie biblioteki diagnostycznej producenta.
+
+W konkretnym SDK może istnieć gotowa konfiguracja. W innym projekcie trzeba przygotować własną obsługę wyjścia.
+
+### 12.2. Koszt `printf` w firmware
+
+W systemach embedded `printf` może mieć istotny koszt:
+
+- zwiększać rozmiar firmware;
+- wymagać dodatkowej pamięci;
+- wykonywać kosztowne formatowanie;
+- blokować wykonanie podczas przesyłania danych;
+- utrudniać spełnienie ograniczeń czasowych.
+
+Nie oznacza to, że należy zawsze unikać `printf`. Oznacza to, że trzeba świadomie zdecydować, czy jest odpowiednie dla konkretnego urządzenia.
+
+Na małym mikrokontrolerze czasem lepiej użyć prostego, własnego mechanizmu diagnostycznego albo ograniczonej wersji funkcji formatowania.
+
+### 12.3. Co jest standardem, a co zależy od platformy?
+
+| Element                              | Źródło reguły                             |
+| ------------------------------------ | ----------------------------------------- |
+| Składnia `int main(void)`            | Standard C dla środowiska hostowanego     |
+| Znaczenie `return 0` w `main`        | Standard C i model środowiska hostowanego |
+| Deklaracje `printf` i `puts`         | Standardowa biblioteka C                  |
+| Dostępność biblioteki na MCU         | Implementacja toolchaina i biblioteki     |
+| To, gdzie trafia standardowe wyjście | Środowisko uruchomieniowe/platforma       |
+| Przekierowanie `printf` na UART      | SDK, biblioteka lub kod platformowy       |
+| Dostępność semihostingu              | Debugger, architektura i toolchain        |
+| Fizyczne połączenie UART             | Schemat płytki i konfiguracja MCU         |
+
+Nie zakładaj, że przykład działający na komputerze z Linuxem automatycznie zadziała na każdym mikrokontrolerze.
+
+---
+
+## 13. Najczęstsze błędy początkujących
+
+### 13.1. Brak `stdio.h`
+
+Błędny przykład:
+
+```c
+int main(void)
+{
+    printf("Witaj!\n");
+    return 0;
+}
+```
+
+Problem: brakuje nagłówka udostępniającego deklarację `printf`.
+
+Poprawnie:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Witaj!\n");
+    return 0;
+}
+```
+
+### 13.2. Brak średnika
+
+Błędnie:
+
+```c
+puts("Witaj!")
+return 0;
+```
+
+Poprawnie:
+
+```c
+puts("Witaj!");
+return 0;
+```
+
+### 13.3. Brak nawiasów klamrowych
+
+Błędnie:
+
+```c
+int main(void)
+    puts("Witaj!");
+    return 0;
+```
+
+Poprawnie:
+
+```c
+int main(void)
+{
+    puts("Witaj!");
+    return 0;
+}
+```
+
+### 13.4. Literówka w nazwie funkcji
+
+Błędnie:
+
+```c
+pritnf("Witaj!\n");
+```
+
+Poprawnie:
+
+```c
+printf("Witaj!\n");
+```
+
+### 13.5. Mylenie `puts` z `printf`
+
+`puts` nie obsługuje specyfikatorów formatujących tak jak `printf`.
+
+```c
+puts("Wynik: %d");
+```
+
+`puts` wypisze znaki `%d` dosłownie.
+
+### 13.6. Mylenie kodu zakończenia z tekstem
+
+```c
+return 0;
+```
+
+nie wypisuje zera na ekranie.
+
+Jeśli chcesz wypisać zero:
+
+```c
+printf("0\n");
+```
+
+Jeśli chcesz zakończyć program statusem sukcesu:
+
+```c
+return 0;
+```
+
+### 13.7. Uruchamianie pliku źródłowego zamiast programu wynikowego
+
+Plik `hello.c` zawiera kod źródłowy. Nie jest zwykle bezpośrednio uruchamiany jak program wykonywalny.
+
+Najpierw kompilujesz:
+
+```sh
+gcc hello.c -o hello
+```
+
+Dopiero potem uruchamiasz:
+
+```sh
+./hello
+```
+
+### 13.8. Nieczytanie komunikatu kompilatora
+
+Jeżeli kompilacja się nie powiedzie, nie poprawiaj losowo kodu. Przeczytaj komunikat:
+
+- jaki plik wskazano;
+- jaki numer linii podano;
+- jaki rodzaj problemu zgłoszono;
+- czy problem dotyczy bieżącej linii, czy wcześniejszego fragmentu.
+
+Kompilator jest narzędziem diagnostycznym. Naucz się czytać jego komunikaty.
+
+---
+
+## 14. Standard C a środowisko uruchomieniowe
+
+W tej lekcji pojawiło się kilka pojęć, które trzeba od siebie oddzielić.
+
+### 14.1. Standard C
+
+Standard języka określa między innymi:
+
+- składnię funkcji;
+- zasady deklarowania i wywoływania funkcji;
+- znaczenie instrukcji `return`;
+- standardowe nagłówki i interfejsy biblioteki;
+- reguły działania programu w określonym modelu środowiska.
+
+### 14.2. Kompilator i toolchain
+
+GCC, Clang lub kompilator producenta MCU odpowiadają za przetworzenie kodu zgodnie z wybranym dialektem C i możliwościami danego targetu.
+
+Toolchain może obejmować:
+
+- kompilator;
+- asembler;
+- linker;
+- biblioteki;
+- narzędzia do analizy plików wynikowych;
+- debugger.
+
+### 14.3. System operacyjny i środowisko hostowane
+
+Na komputerze z systemem operacyjnym środowisko uruchomieniowe zapewnia między innymi mechanizm uruchamiania programu i obsługi standardowych strumieni.
+
+Dlatego `printf` może wypisać tekst w terminalu, jeśli standardowe wyjście programu jest z nim połączone.
+
+### 14.4. Środowisko freestanding
+
+W embedded często spotkasz środowisko określane jako _freestanding_. Jest to model środowiska C, w którym nie zakłada się pełnego środowiska hostowanego.
+
+W takim środowisku:
+
+- sposób rozpoczęcia wykonywania programu może być zależny od platformy;
+- dostępność biblioteki standardowej może być ograniczona;
+- standardowe wejście/wyjście może nie być dostępne;
+- start programu może być obsługiwany przez kod startowy toolchaina lub projektu;
+- `main` może być wywoływane przez kod startowy, jeśli tak zaprojektowano środowisko.
+
+Nie należy bezrefleksyjnie przenosić wszystkich zasad programu konsolowego na firmware. Szczegóły środowisk freestanding omówimy szerzej w części poświęconej kompilacji, pamięci i mikrokontrolerom.
+
+---
+
+## 15. Ćwiczenia praktyczne
+
+Wykonuj ćwiczenia samodzielnie. Najpierw spróbuj rozwiązać zadanie bez patrzenia na przykładowe rozwiązanie.
+
+### Ćwiczenie 1 — pierwszy komunikat
+
+Utwórz plik `exercise_01.c`, który:
+
+1. dołącza `stdio.h`;
+2. zawiera funkcję `main`;
+3. wypisuje tekst `Ucze sie jezyka C`;
+4. kończy się statusem sukcesu.
+
+Wymagania: użyj `puts`, zastosuj czytelne wcięcia i jawnie zwróć `0`.
+
+### Ćwiczenie 2 — kilka linii
+
+Napisz program wypisujący:
+
+```text
+Jestem na poczatku nauki C.
+Poznaje strukture programu.
+Ucze sie kompilowac kod.
+```
+
+Wykorzystaj co najmniej dwa wywołania `printf` i jedno `puts`.
+
+### Ćwiczenie 3 — porównanie funkcji
+
+Napisz program, w którym:
+
+1. `printf` wypisze tekst bez `\n`;
+2. `puts` wypisze kolejny tekst;
+3. kolejne `printf` rozpocznie nową linię.
+
+Przed uruchomieniem przewidź dokładny wynik. Następnie sprawdź, czy miałeś rację.
+
+### Ćwiczenie 4 — status zakończenia
+
+Przygotuj dwa programy:
+
+```c
+int main(void)
+{
+    return 0;
+}
+```
+
+oraz:
+
+```c
+int main(void)
+{
+    return 7;
+}
+```
+
+Uruchom każdy z nich i odczytaj status zakończenia w używanej powłoce.
+
+Odpowiedz:
+
+- Czy wartość zwrócona przez program jest automatycznie wypisywana na ekran?
+- Co zobaczy proces lub skrypt, który uruchomił program?
+- Czy `7` ma uniwersalne znaczenie błędu dla wszystkich programów?
+
+### Ćwiczenie 5 — naprawianie błędów
+
+Znajdź i popraw błędy w programie:
+
+```c
+#include <stdio.h>
+
+void main()
+{
+    printf("Moj program")
+    puts("Dziala")
+    return 0;
+}
+```
+
+Zapisz poprawioną wersję i wyjaśnij każdą wprowadzoną zmianę.
+
+### Ćwiczenie 6 — komentarze
+
+Dodaj do poniższego programu:
+
+- jeden komentarz jednoliniowy;
+- jeden komentarz wieloliniowy;
+- komentarz wyjaśniający, dlaczego program zwraca `0`.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    puts("Pierwszy etap nauki C");
+
+    return 0;
+}
+```
+
+Nie opisuj komentarzem każdej instrukcji. Skup się na intencji programu.
+
+### Ćwiczenie 7 — ostrzeżenia
+
+Skompiluj program:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int unused_value = 123;
+
+    puts("Test ostrzezen");
+
+    return 0;
+}
+```
+
+Użyj:
+
+```sh
+gcc -std=c17 -Wall -Wextra -Wpedantic exercise_07.c -o exercise_07
+```
+
+Sprawdź, czy kompilator zgłosi ostrzeżenie o nieużywanej zmiennej. Następnie usuń zmienną i skompiluj program ponownie.
+
+### Ćwiczenie 8 — własny komunikat diagnostyczny
+
+Napisz program udający prosty etap uruchamiania urządzenia:
+
+```text
+Device startup
+Checking configuration...
+Initializing system...
+System ready
+```
+
+Użyj `puts` i `printf`. Dodaj komentarz opisujący, że jest to symulacja komunikatów, a nie rzeczywista inicjalizacja mikrokontrolera.
+
+### Ćwiczenie 9 — analiza kodu
+
+Przeczytaj program:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("A");
+    puts("B");
+    printf("C\n");
+
+    return 0;
+}
+```
+
+Odpowiedz:
+
+1. Ile razy wywoływana jest funkcja `printf`?
+2. Ile razy wywoływana jest funkcja `puts`?
+3. Która funkcja automatycznie dodaje znak nowej linii?
+4. Jaki będzie dokładny wynik?
+5. Jaki status zakończenia zwróci program?
+
+### Ćwiczenie 10 — kompilacja dwoma kompilatorami
+
+Jeśli masz dostęp do GCC i Clang:
+
+1. skompiluj ten sam plik przez GCC;
+2. skompiluj go przez Clang;
+3. użyj `-std=c17 -Wall -Wextra -Wpedantic`;
+4. porównaj komunikaty;
+5. uruchom oba programy i porównaj ich zachowanie.
+
+Nie zakładaj, że identyczne komunikaty oznaczają identyczne implementacje.
+
+---
+
+## 16. Mini-projekt — konsolowy ekran startowy urządzenia
+
+### Cel
+
+Stwórz niewielki program, który symuluje ekran startowy urządzenia embedded.
+
+Program powinien:
+
+- wyświetlić nazwę urządzenia;
+- wypisać kilka etapów inicjalizacji;
+- poinformować o gotowości systemu;
+- zakończyć się statusem sukcesu.
+
+### Wymagania
+
+1. Plik powinien nazywać się `device_startup.c`.
+2. Program ma używać `stdio.h`.
+3. Funkcja wejściowa ma mieć postać `int main(void)`.
+4. Użyj co najmniej trzech wywołań `puts`.
+5. Użyj co najmniej jednego wywołania `printf`.
+6. Dodaj komentarz opisujący cel programu.
+7. Zwróć `0` po poprawnym wykonaniu.
+
+### Przykładowy wynik
+
+```text
+========================
+      DEVICE START
+========================
+Device: Sensor Node
+Checking configuration...
+Initializing communication...
+Initializing sensors...
+System ready.
+```
+
+### Przykładowe rozwiązanie
+
+Najpierw wykonaj projekt samodzielnie. Dopiero potem porównaj go z przykładem:
+
+```c
+#include <stdio.h>
+
+/*
+    Symulacja komunikatow wyswietlanych
+    podczas uruchamiania prostego urzadzenia.
+*/
+
+int main(void)
+{
+    puts("========================");
+    puts("      DEVICE START");
+    puts("========================");
+
+    printf("Device: %s\n", "Sensor Node");
+
+    puts("Checking configuration...");
+    puts("Initializing communication...");
+    puts("Initializing sensors...");
+    puts("System ready.");
+
+    return 0;
+}
+```
+
+### Co ten projekt robi, a czego nie robi?
+
+Program jedynie wypisuje komunikaty. Nie sprawdza rzeczywistej konfiguracji, nie inicjalizuje interfejsu komunikacyjnego i nie uruchamia czujników.
+
+To celowa symulacja. W kolejnych częściach kursu zastąpimy takie komunikaty rzeczywistą obsługą sprzętu.
+
+---
+
+## 17. Pytania kontrolne
+
+Spróbuj odpowiedzieć bez zaglądania do wcześniejszych sekcji.
+
+1. Co zawiera plik `.c`?
+2. Od jakiej funkcji rozpoczyna się typowy program hostowany w C?
+3. Co oznacza `int` przed nazwą `main`?
+4. Co oznacza `void` w `main(void)`?
+5. Dlaczego dołączamy `stdio.h`?
+6. Czym różni się dyrektywa `#include` od wywołania `printf`?
+7. Do czego służy `printf`?
+8. Do czego służy `puts`?
+9. Która z tych funkcji automatycznie dodaje znak nowej linii?
+10. Co oznacza `\n`?
+11. Co robi `return 0` w funkcji `main`?
+12. Czy `return 0` wypisuje zero na ekran?
+13. Co oznacza niezerowy kod zakończenia?
+14. Czym różni się błąd kompilacji od ostrzeżenia?
+15. Co robi opcja `-Wall`?
+16. Czy `-Wall` oznacza wszystkie możliwe ostrzeżenia?
+17. Jak skompilować program przez GCC?
+18. Jak uruchomić wynikowy program w PowerShell?
+19. Czym różni się komentarz `//` od `/* ... */`?
+20. Dlaczego nie należy traktować `printf` jako automatycznie dostępnego kanału diagnostycznego w każdym mikrokontrolerze?
+
+### Odpowiedzi kontrolne
+
+1. Kod źródłowy zapisany w języku C.
+2. Od funkcji `main` w typowym środowisku hostowanym.
+3. Funkcja zwraca wartość typu `int`.
+4. Funkcja nie przyjmuje argumentów.
+5. Aby udostępnić deklaracje funkcji standardowego wejścia/wyjścia.
+6. `#include` jest dyrektywą preprocesora, a `printf` wywołaniem funkcji.
+7. Do wypisywania formatowanego tekstu.
+8. Do wypisywania tekstu zakończonego nową linią.
+9. `puts`.
+10. Znak nowej linii.
+11. Kończy `main` i zwraca status sukcesu.
+12. Nie. Status jest przekazywany środowisku uruchomieniowemu.
+13. Zwykle oznacza niepowodzenie lub inny status ustalony przez program.
+14. Błąd zwykle blokuje poprawne wygenerowanie programu, ostrzeżenie sygnalizuje potencjalny problem.
+15. Włącza określony zestaw często przydatnych ostrzeżeń.
+16. Nie.
+17. Na przykład `gcc -std=c17 -Wall -Wextra -Wpedantic hello.c -o hello`.
+18. Na przykład `.\hello.exe`.
+19. Pierwszy kończy się na końcu wiersza, drugi na `*/`.
+20. Mikrokontroler może nie mieć standardowego wyjścia połączonego z terminalem; potrzebna jest implementacja i konfiguracja zależna od platformy.
+
+---
+
+## 18. Najważniejsze pojęcia do zapamiętania
+
+| Pojęcie                 | Znaczenie                                                                |
+| ----------------------- | ------------------------------------------------------------------------ |
+| Kod źródłowy            | Tekst programu zapisany w języku C.                                      |
+| Plik `.c`               | Typowy plik zawierający kod źródłowy C.                                  |
+| `main`                  | Funkcja wejściowa typowego programu hostowanego.                         |
+| `int`                   | Typ całkowity; w nagłówku `main` określa typ zwracanej wartości.         |
+| `void`                  | W tym miejscu oznacza brak parametrów funkcji.                           |
+| `#include`              | Dyrektywa preprocesora dołączająca nagłówek.                             |
+| `stdio.h`               | Standardowy nagłówek wejścia/wyjścia.                                    |
+| `printf`                | Funkcja formatowanego wyjścia.                                           |
+| `puts`                  | Funkcja wypisująca tekst i dodająca nową linię.                          |
+| `\n`                    | Znak nowej linii.                                                        |
+| `return 0`              | Zakończenie `main` statusem sukcesu.                                     |
+| Kod zakończenia         | Status przekazywany środowisku uruchomieniowemu.                         |
+| Kompilator              | Narzędzie przetwarzające kod źródłowy.                                   |
+| Linker                  | Narzędzie łączące pliki obiektowe i biblioteki.                          |
+| Ostrzeżenie             | Informacja o potencjalnym problemie.                                     |
+| Błąd                    | Problem uniemożliwiający poprawne przetworzenie programu.                |
+| Komentarz               | Tekst dla człowieka, niebędący wykonywaną instrukcją.                    |
+| Środowisko hostowane    | Środowisko z usługami wymaganymi przez pełny model programu hostowanego. |
+| Środowisko freestanding | Ograniczony model środowiska C, często spotykany w systemach embedded.   |
+
+---
+
+## 19. Checklista ukończenia lekcji
+
+Przed przejściem dalej sprawdź, czy potrafisz wykonać wszystkie czynności:
+
+- [ ] Utworzyć plik `.c`.
+- [ ] Napisać `int main(void)`.
+- [ ] Poprawnie użyć nawiasów klamrowych.
+- [ ] Dołączyć `stdio.h`.
+- [ ] Wypisać tekst przez `printf`.
+- [ ] Wypisać tekst przez `puts`.
+- [ ] Wyjaśnić działanie `\n`.
+- [ ] Zwrócić status sukcesu przez `return 0`.
+- [ ] Zwrócić status niezerowy i odczytać go w terminalu.
+- [ ] Skompilować program przez GCC.
+- [ ] Skompilować program z opcjami ostrzeżeń.
+- [ ] Rozpoznać prosty błąd składni.
+- [ ] Odróżnić ostrzeżenie od błędu.
+- [ ] Zastosować komentarz jednoliniowy.
+- [ ] Zastosować komentarz wieloliniowy.
+- [ ] Wyjaśnić, dlaczego `printf` nie musi działać na MCU bez dodatkowej konfiguracji.
+
+Jeżeli nie potrafisz jeszcze wykonać któregoś punktu, wróć do odpowiedniej sekcji i powtórz przykład.
+
+---
+
+## 20. Co dalej?
+
+W lekcji 1.3 poznałeś szkielet programu C, funkcję `main`, podstawowe wyjście tekstowe, status zakończenia, kompilację oraz komentarze.
+
+Następny temat w kolejności kursu to:
+
+**1.4. Struktura projektu C**
+
+W kolejnej lekcji przejdziemy od pojedynczego pliku do organizacji małego projektu. Poznasz między innymi:
+
+- pliki źródłowe `.c`;
+- pliki nagłówkowe `.h`;
+- deklaracje i definicje;
+- podział programu na moduły;
+- relacje między plikami;
+- podstawową organizację katalogów;
+- dlaczego nie warto umieszczać całego projektu w jednym pliku.
+
+To naturalny następny krok: najpierw umiesz napisać i uruchomić jeden program, a następnie nauczysz się porządkować większy kod.
+
+---
+
+## 21. Końcowe podsumowanie
+
+Najważniejszy szkielet programu, który powinieneś umieć napisać z pamięci, wygląda tak:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    puts("Witaj, swiecie!");
+
+    return 0;
+}
+```
+
+Pamiętaj o pięciu zasadach:
+
+1. `main` jest punktem wejścia typowego programu hostowanego w C.
+2. Nagłówek `stdio.h` udostępnia deklaracje funkcji takich jak `printf` i `puts`.
+3. `printf` pozwala formatować wyjście, a `puts` wypisuje tekst i dodaje nową linię.
+4. `return 0` przekazuje status sukcesu — nie wypisuje zera na ekran.
+5. Kod, który działa w programie konsolowym, nie musi działać identycznie w środowisku mikrokontrolera.
+
+Nie ucz się tego przykładu wyłącznie na pamięć. Zrozum, co robi każda linia, skompiluj go samodzielnie, celowo wprowadź kilka błędów i sprawdź, jak reaguje kompilator.
+
+**Lekcja 1.3 jest ukończona, gdy potrafisz samodzielnie utworzyć, skompilować, uruchomić i wyjaśnić prosty program C.**
+
+# 1.4. Standardy języka C
+
+## Cel lekcji
+
+Po przeczytaniu tego rozdziału będziesz potrafił:
+
+- wyjaśnić, czym jest standard języka C i dlaczego istnieje;
+- odróżnić C90/C95, C99, C11, C17 i C23;
+- rozpoznać, które konstrukcje pochodzą z konkretnej wersji języka;
+- wybrać standard kompilacji odpowiedni do projektu;
+- odróżnić wymagania standardu C od rozszerzeń GCC, Clang i
+  kompilatorów producentów MCU;
+- korzystać z dokumentacji standardu, kompilatora i biblioteki
+  standardowej;
+- świadomie oceniać przenośność kodu, szczególnie w projektach
+  embedded.
+
+---
+
+## 1. Dlaczego język C ma standard?
+
+Wyobraź sobie, że piszesz program w C na komputerze z systemem Linux, a
+następnie chcesz skompilować go na Windowsie albo na mikrokontrolerze
+ARM. Czy ten sam kod powinien zachowywać się tak samo?
+
+Właśnie temu służy standard języka C.
+
+C jest używany na wielu platformach, przez wiele kompilatorów i w bardzo
+różnych środowiskach. Bez wspólnego zestawu reguł każdy producent mógłby
+inaczej interpretować podstawowe elementy języka: typy danych,
+wyrażenia, wskaźniki, funkcje czy preprocesor. Program napisany dla
+jednego kompilatora mógłby wtedy nie działać na innym, nawet jeśli oba
+narzędzia nazywałyby swój język „C".
+
+**Standard C opisuje wspólny kontrakt między programistą a implementacją
+języka.** Określa między innymi:
+
+- składnię języka;
+- znaczenie konstrukcji i wyrażeń;
+- typy danych i reguły ich konwersji;
+- sposób deklarowania i definiowania obiektów oraz funkcji;
+- zasady działania preprocesora;
+- wymagane elementy biblioteki standardowej;
+- zachowanie programu w określonych sytuacjach;
+- sytuacje, w których implementacja może wybrać własne rozwiązanie
+  albo nie musi go obsługiwać.
+
+Standard nie opisuje jednak całego komputera. Nie określa na przykład,
+jak skonfigurować konkretny rejestr GPIO w mikrokontrolerze STM32, jak
+uruchomić kontroler DMA ani jaki adres ma rejestr timera. To zależy od
+architektury procesora, producenta układu, płytki i używanego SDK.
+
+### 1.1. Standard a implementacja
+
+W praktyce trzeba rozróżniać kilka pojęć:
+
+| Pojęcie                  | Co oznacza?                                               | Przykład                                      |
+| ------------------------ | --------------------------------------------------------- | --------------------------------------------- |
+| Standard C               | Reguły języka i biblioteki określone przez ISO/IEC        | Reguły działania `sizeof`, typów i operatorów |
+| Implementacja C          | Konkretna realizacja języka przez kompilator i bibliotekę | GCC wraz z biblioteką C na danej platformie   |
+| Rozszerzenie kompilatora | Funkcja wykraczająca poza wymagania standardu             | Atrybut `__attribute__((...))` w GCC          |
+| ABI                      | Umowa dotycząca współpracy kodu na poziomie binarnym      | Sposób przekazywania argumentów funkcji       |
+| Architektura CPU         | Cechy procesora i jego zestawu instrukcji                 | ARM Cortex-M, x86-64                          |
+| SDK/HAL/RTOS             | Biblioteki i środowisko dostarczane dla platformy         | STM32 HAL, CMSIS, FreeRTOS                    |
+| Płytka                   | Konkretne połączenia i elementy sprzętowe                 | LED podłączona do określonego pinu            |
+
+Kompilator może obsługiwać standard C11, a jednocześnie oferować wiele
+rozszerzeń. Nie oznacza to, że rozszerzenia te są częścią C11.
+
+Podobnie program może być poprawny składniowo według standardu C, ale
+nie dać się uruchomić na danej płytce, ponieważ brakuje odpowiedniego
+sterownika, pamięci albo sprzętowego peryferium.
+
+### 1.2. Co standard gwarantuje, a czego nie?
+
+Standard opisuje zachowanie programu w granicach swojej specyfikacji.
+Nie obiecuje, że:
+
+- każdy typ całkowity ma identyczny rozmiar na każdej platformie;
+- `int` zawsze ma 32 bity;
+- wskaźnik ma zawsze 64 bity;
+- bajt ma zawsze osiem bitów;
+- operacje na liczbach zmiennoprzecinkowych są identyczne na każdym
+  CPU;
+- program z błędem pamięci będzie zachowywał się w przewidywalny
+  sposób;
+- każda implementacja obsługuje wszystkie opcjonalne możliwości
+  standardu.
+
+Przykładowo standard C definiuje `sizeof(char)` jako `1`, ale nie mówi,
+że ten jeden bajt musi mieć osiem bitów. Liczbę bitów w bajcie opisuje
+makro `CHAR_BIT` z nagłówka `<limits.h>`.
+
+```c
+#include <limits.h>
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Liczba bitow w bajcie: %d\n", CHAR_BIT);
+    printf("Rozmiar char: %zu\n", sizeof(char));
+    printf("Rozmiar int: %zu\n", sizeof(int));
+
+    return 0;
+}
+```
+
+Na typowym komputerze wynik może wyglądać tak:
+
+```text
+Liczba bitow w bajcie: 8
+Rozmiar char: 1
+Rozmiar int: 4
+```
+
+To przykład wyniku konkretnej implementacji, a nie uniwersalna obietnica
+dotycząca każdej platformy.
+
+---
+
+## 2. Krótka historia standardów C
+
+Język C powstał na początku lat 70. XX wieku w Bell Labs. Przez pewien
+czas jego rozwój był związany przede wszystkim z praktyką
+programistyczną i dokumentacją konkretnych implementacji. Wraz z rosnącą
+popularnością języka potrzebne stały się wspólne, formalne zasady.
+
+Ważnym punktem odniesienia stała się książka _The C Programming
+Language_ autorstwa Briana Kernighana i Dennisa Ritchiego. Opisywany w
+niej dialekt jest często nazywany **K&R C**. Nie należy jednak mylić
+książki z późniejszymi standardami ISO.
+
+Najważniejsze etapy standaryzacji:
+
+| Wersja    | Rok  | Znaczenie                                                                  |
+| --------- | ---- | -------------------------------------------------------------------------- |
+| C90       | 1990 | Pierwszy standard ISO języka C                                             |
+| C95       | 1995 | Poprawka do C90, między innymi rozszerzenia dotyczące znaków i lokalizacji |
+| C99       | 1999 | Duży rozwój języka i biblioteki                                            |
+| C11       | 2011 | Wątki, atomiki, asercje statyczne i inne mechanizmy                        |
+| C17 / C18 | 2018 | Głównie poprawki i doprecyzowania C11                                      |
+| C23       | 2024 | Kolejna duża rewizja języka                                                |
+
+**Przyczyna:** generator dokumentu prawdopodobnie używa innego dialektu Markdown niż ten, w którym później wyświetlasz plik.
+
+Jeśli generujesz książkę przez Pandoc, ustaw generowanie tabel w formacie `pipe_tables`, a nie `grid_tables`. Wtedy tabele będą poprawnie wyświetlane również w VS Code i na GitHubie.
+
+Nazwy bywają mylące. Standard nazywany potocznie **C17** został
+opublikowany jako ISO/IEC 9899:2018, dlatego można spotkać również
+określenie **C18**. W praktyce nazwy C17 i C18 odnoszą się do tej samej
+rewizji.
+
+C23 również jest nazwą powszechnie używaną, mimo że publikacja standardu
+ISO/IEC 9899:2024 nastąpiła w 2024 roku.
+
+---
+
+## 3. C90 -- fundament klasycznego C
+
+**C90** to pierwszy formalny standard ISO języka C. Jest znany również
+jako ANSI C lub C89, zależnie od kontekstu i odniesienia do procesu
+standaryzacji. To bardzo ważna wersja, ponieważ przez lata stanowiła
+podstawę ogromnej liczby kompilatorów, bibliotek i systemów.
+
+C90 uporządkował język, który wcześniej był rozwijany przez praktykę i
+różne implementacje.
+
+### 3.1. Charakterystyczne cechy C90
+
+W C90 spotkasz między innymi:
+
+- deklaracje zmiennych na początku bloku;
+- komentarze w postaci `/* ... */`;
+- klasyczne typy podstawowe, takie jak `char`, `int`, `long`, `float`
+  i `double`;
+- funkcje i wskaźniki;
+- preprocesor z dyrektywami `#include` i `#define`;
+- bibliotekę standardową w znanym dziś podstawowym kształcie.
+
+Przykład zgodny ze stylem C90:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int counter;
+    int limit;
+
+    counter = 0;
+    limit = 3;
+
+    while (counter < limit) {
+        printf("Licznik: %d\n", counter);
+        counter++;
+    }
+
+    return 0;
+}
+```
+
+Zwróć uwagę, że deklaracje `counter` i `limit` znajdują się na początku
+bloku, przed instrukcjami wykonywalnymi.
+
+### 3.2. Komentarze w C90
+
+C90 używa komentarzy blokowych:
+
+```c
+/* To jest komentarz blokowy. */
+```
+
+Zapis z dwoma ukośnikami:
+
+```c
+// To jest komentarz liniowy.
+```
+
+został wprowadzony do standardowego C w C99. Wcześniej niektóre
+kompilatory go obsługiwały jako rozszerzenie, ale nie był częścią C90.
+
+### 3.3. Deklaracje zmiennych
+
+W C90 deklaracje lokalnych zmiennych umieszcza się na początku bloku:
+
+```c
+void process(void)
+{
+    int value;
+    int result;
+
+    value = 10;
+    result = value * 2;
+
+    printf("%d\n", result);
+}
+```
+
+W C99 można już deklarować zmienną w miejscu, w którym jest potrzebna:
+
+```c
+void process(void)
+{
+    int value = 10;
+
+    printf("%d\n", value);
+
+    int result = value * 2;
+    printf("%d\n", result);
+}
+```
+
+Ten drugi przykład nie jest zgodny z ograniczeniami składniowymi C90.
+
+### 3.4. Kiedy spotkasz C90?
+
+C90 ma dziś przede wszystkim znaczenie historyczne i kompatybilnościowe.
+Możesz jednak natknąć się na starsze projekty, narzędzia lub środowiska,
+które wymagają bardzo konserwatywnego podzbioru C.
+
+W embedded starszy kompilator lub narzędzie producenta może mieć
+ograniczone wsparcie dla nowszych wersji języka. W takim przypadku
+znajomość C90 pomaga zrozumieć, dlaczego pewne konstrukcje nie są
+akceptowane.
+
+---
+
+## 4. C95 -- poprawka do C90
+
+**C95** nie jest zwykle traktowany jako zupełnie nowa generacja języka.
+To poprawka do standardu C90, znana jako Amendment 1.
+
+Rozszerzała między innymi możliwości obsługi znaków międzynarodowych i
+lokalizacji. Wprowadzono lub rozwinięto mechanizmy związane z szerokimi
+znakami oraz obsługą różnych zestawów znaków.
+
+W praktyce programista początkujący rzadko wybiera osobny tryb „C95".
+Większość współczesnych kompilatorów oferuje tryby C90/C89, C99 i
+nowsze.
+
+Warto jednak wiedzieć, że C95 istnieje, ponieważ dokumentacja
+historyczna może używać tej nazwy, a niektóre funkcje biblioteki
+związane z szerokimi znakami mają korzenie właśnie w tej poprawce.
+
+---
+
+## 5. C99 -- duży krok naprzód
+
+**C99** wprowadził wiele funkcji, które dziś są normalną częścią
+codziennego programowania w C.
+
+To jedna z najważniejszych rewizji języka. Dodała między innymi nowe
+typy całkowite, elastyczniejsze deklaracje, nowe możliwości składniowe i
+rozszerzenia biblioteki standardowej.
+
+### 5.1. Komentarze liniowe
+
+Od C99 można używać komentarzy rozpoczynanych przez `//`:
+
+```c
+// To jest komentarz liniowy.
+int temperature = 25;
+```
+
+Komentarz kończy się wraz z końcem wiersza.
+
+### 5.2. Deklaracje w dowolnym miejscu bloku
+
+C99 pozwala deklarować zmienne bliżej miejsca ich użycia:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int first = 10;
+
+    printf("Pierwsza wartosc: %d\n", first);
+
+    int second = 20;
+    int sum = first + second;
+
+    printf("Suma: %d\n", sum);
+
+    return 0;
+}
+```
+
+To poprawia czytelność kodu, ponieważ zmienna może być zadeklarowana
+dopiero wtedy, gdy jest potrzebna.
+
+### 5.3. Typy całkowite o określonej szerokości
+
+C99 wprowadził nagłówek `<stdint.h>`, który udostępnia typy takie jak:
+
+- `int8_t`, `int16_t`, `int32_t`, `int64_t`;
+- `uint8_t`, `uint16_t`, `uint32_t`, `uint64_t`;
+- `intptr_t` i `uintptr_t`, jeśli implementacja je udostępnia.
+
+Przykład:
+
+```c
+#include <stdint.h>
+#include <stdio.h>
+
+int main(void)
+{
+    uint8_t status = 1U;
+    uint32_t counter = 100000U;
+
+    printf("Status: %u\n", (unsigned int)status);
+    printf("Licznik: %lu\n", (unsigned long)counter);
+
+    return 0;
+}
+```
+
+Ważne: typy `intN_t` i `uintN_t` są dostępne, jeśli implementacja ma
+odpowiedni typ o dokładnie wymaganej szerokości i bez bitów
+dopełniających. Nie każda teoretycznie możliwa platforma musi
+udostępniać wszystkie te typy.
+
+W embedded typy o jawnej szerokości są bardzo przydatne, ponieważ często
+pracujemy z rejestrami, protokołami i formatami danych, w których liczba
+bitów ma znaczenie.
+
+### 5.4. Typ `long long`
+
+C99 wprowadził standardowe typy `long long` oraz `unsigned long long`,
+zapewniające co najmniej 64 bity szerokości dla typu `long long`.
+
+Nie oznacza to, że `long` ma zawsze 64 bity. Jego rozmiar zależy od
+implementacji i modelu danych platformy.
+
+### 5.5. Zmienne tablice o długości określanej w czasie wykonania
+
+C99 wprowadził VLA (Variable Length Arrays), czyli tablice o długości
+ustalanej w czasie wykonania:
+
+```c
+#include <stdio.h>
+
+void print_values(int count)
+{
+    int values[count];
+
+    for (int i = 0; i < count; ++i) {
+        values[i] = i * 10;
+    }
+
+    for (int i = 0; i < count; ++i) {
+        printf("%d\n", values[i]);
+    }
+}
+```
+
+Długość tablicy jest znana dopiero podczas działania funkcji.
+
+**Uwaga:** obsługa VLA została w C11 pozostawiona jako możliwość
+opcjonalna implementacji. Nie wszystkie kompilatory i środowiska muszą
+je obsługiwać. VLA mogą też być ryzykowne w systemach embedded, jeśli
+rozmiar tablicy jest duży lub niekontrolowany, ponieważ zwykle zajmują
+pamięć automatyczną, często związaną ze stosem.
+
+Nie należy zakładać, że VLA są zawsze dobrym zamiennikiem dynamicznej
+alokacji pamięci.
+
+### 5.6. Inicjalizatory oznaczone
+
+C99 dodał inicjalizatory oznaczone, które ułatwiają inicjalizację
+struktur i tablic:
+
+```c
+struct DeviceConfig {
+    int baud_rate;
+    int data_bits;
+    int stop_bits;
+};
+
+int main(void)
+{
+    struct DeviceConfig config = {
+        .baud_rate = 115200,
+        .data_bits = 8,
+        .stop_bits = 1
+    };
+
+    return config.baud_rate == 115200 ? 0 : 1;
+}
+```
+
+Dzięki nazwom pól kod jest czytelniejszy. Nie trzeba pamiętać kolejności
+wszystkich elementów struktury.
+
+### 5.7. `inline`
+
+C99 wprowadził standardowe użycie specyfikatora `inline`:
+
+```c
+static inline int square(int value)
+{
+    return value * value;
+}
+```
+
+`inline` nie jest poleceniem, które bezwzględnie nakazuje kompilatorowi
+wstawienie treści funkcji w miejsce wywołania. To wskazówka i element
+reguł języka dotyczących definicji funkcji. Ostateczna decyzja o
+optymalizacji należy do kompilatora.
+
+### 5.8. Inne ważne elementy C99
+
+Do istotnych zmian należą również:
+
+- typ `_Bool` oraz nagłówek `<stdbool.h>` z makrami `bool`, `true` i
+  `false`;
+- typy zespolone;
+- elastyczne tablice jako ostatni element struktury;
+- deklaracje mieszane z instrukcjami;
+- `restrict`, czyli kwalifikator związany z obietnicą dotyczącą
+  aliasowania wskaźników;
+- `long long`;
+- ulepszenia biblioteki matematycznej i formatowania.
+
+Nie musisz od razu znać wszystkich tych mechanizmów. Ważne jest, aby
+rozpoznawać, że kod korzystający z nich wymaga co najmniej odpowiedniego
+poziomu obsługi C99.
+
+---
+
+## 6. C11 -- współczesne mechanizmy języka
+
+**C11** opublikowano w 2011 roku. Standard przyniósł między innymi
+mechanizmy związane z wielowątkowością, atomikami, kontrolą wyrównania
+pamięci i asercjami statycznymi.
+
+C11 jest szczególnie interesujący dla programistów systemowych i
+embedded, ale trzeba pamiętać, że część jego możliwości jest opcjonalna.
+
+### 6.1. Asercje statyczne -- `_Static_assert`
+
+Asercja statyczna pozwala sprawdzić warunek podczas kompilacji:
+
+```c
+#include <stdint.h>
+
+_Static_assert(sizeof(uint32_t) == 4,
+               "uint32_t musi zajmowac 4 bajty");
+
+int main(void)
+{
+    return 0;
+}
+```
+
+Jeżeli warunek nie jest spełniony, kompilator zgłosi błąd.
+
+To bardzo użyteczne przy tworzeniu struktur danych, protokołów,
+sterowników i kodu zależnego od rozmiarów typów.
+
+W C23 słowo kluczowe `static_assert` jest dostępne bez podkreślenia. W
+kodzie przeznaczonym dla starszych standardów używaj formy
+`_Static_assert`.
+
+### 6.2. Wyrażenie `_Generic`
+
+C11 wprowadził `_Generic`, czyli mechanizm wyboru wyrażenia na podstawie
+typu:
+
+```c
+#include <stdio.h>
+
+#define type_name(value) \
+    _Generic((value), \
+        int: "int", \
+        long: "long", \
+        float: "float", \
+        double: "double", \
+        default: "inny typ")
+
+int main(void)
+{
+    printf("%s\n", type_name(10));
+    printf("%s\n", type_name(10.0));
+
+    return 0;
+}
+```
+
+`_Generic` jest rozstrzygany podczas kompilacji. Nie jest to dynamiczne
+sprawdzanie typu w czasie działania programu.
+
+Mechanizm bywa wykorzystywany do tworzenia makr, które dobierają
+odpowiednią funkcję do typu argumentu.
+
+### 6.3. Wyrównanie pamięci
+
+C11 dodał standardowe mechanizmy kontroli wyrównania:
+
+- `_Alignof` -- sprawdza wymagane wyrównanie typu;
+- `_Alignas` -- określa wymagane wyrównanie obiektu.
+
+Przykład:
+
+```c
+#include <stdalign.h>
+#include <stdio.h>
+
+int main(void)
+{
+    _Alignas(16) unsigned char buffer[32];
+
+    printf("Wyrównanie int: %zu\n", _Alignof(int));
+    printf("Adres bufora: %p\n", (void *)buffer);
+
+    return 0;
+}
+```
+
+Wyrównanie ma znaczenie dla wydajności i poprawności dostępu do pamięci.
+Niektóre architektury mają ograniczenia dotyczące odczytu danych spod
+niewyrównanych adresów.
+
+Nie należy jednak utożsamiać wyrównania obiektu w C z pełną kontrolą nad
+fizycznym rozmieszczeniem wszystkich danych w pamięci. Ostateczne
+szczegóły zależą również od implementacji, ABI i platformy.
+
+### 6.4. Atomiki i `<stdatomic.h>`
+
+C11 wprowadził model operacji atomowych. Atomiki są ważne wtedy, gdy
+wiele wątków lub kontekstów wykonania może uzyskiwać dostęp do wspólnych
+danych.
+
+Przykład prostego licznika atomowego:
+
+```c
+#include <stdatomic.h>
+#include <stdio.h>
+
+int main(void)
+{
+    atomic_int counter = ATOMIC_VAR_INIT(0);
+
+    atomic_fetch_add(&counter, 1);
+    atomic_fetch_add(&counter, 1);
+
+    printf("Counter: %d\n", atomic_load(&counter));
+
+    return 0;
+}
+```
+
+Operacje atomowe pozwalają wykonywać określone odczyty i modyfikacje bez
+rozdzielania ich na niebezpieczne, współbieżne kroki.
+
+**Ważne:** atomowość nie oznacza automatycznie, że każda operacja jest
+lock-free ani że jest dostępna na każdej platformie. Implementacja może
+realizować atomiki przy użyciu mechanizmów programowych. W środowiskach
+embedded wsparcie zależy od kompilatora, architektury i biblioteki.
+
+Atomiki nie zastępują też zrozumienia synchronizacji, kolejności pamięci
+i wyścigów danych. Do tego wrócimy w rozdziałach poświęconych
+współbieżności i RTOS.
+
+### 6.5. Wątki C11
+
+C11 opisał opcjonalny interfejs wątków w nagłówku `<threads.h>`.
+Udostępnia on między innymi typ `thrd_t`, funkcje tworzenia i kończenia
+wątków oraz mechanizmy synchronizacji.
+
+Nie każda implementacja C musi zapewniać pełną obsługę tego interfejsu.
+W systemach embedded często korzysta się zamiast tego z RTOS, na
+przykład FreeRTOS, albo z mechanizmów dostarczonych przez producenta.
+
+Nie należy zakładać, że samo ustawienie `-std=c11` automatycznie zapewni
+działający system wątków.
+
+### 6.6. Anonimowe struktury i unie
+
+C11 ustandaryzował między innymi anonimowe struktury i unie jako
+elementy języka:
+
+```c
+struct Packet {
+    unsigned int type;
+
+    union {
+        unsigned int number;
+        float measurement;
+    };
+};
+
+int main(void)
+{
+    struct Packet packet = {0};
+
+    packet.type = 1;
+    packet.number = 42;
+
+    return packet.number == 42 ? 0 : 1;
+}
+```
+
+Anonimowa unia pozwala odwoływać się bezpośrednio do `packet.number`,
+bez dodatkowej nazwy pola pośredniego.
+
+Przy używaniu unii trzeba rozumieć, który element jest aktualnie
+zapisany i jakie reguły odczytu obowiązują. Nie jest to uniwersalny
+sposób na bezpieczne reinterpretowanie dowolnych danych.
+
+### 6.7. C11 a embedded
+
+C11 może być bardzo przydatny w firmware, ale wsparcie poszczególnych
+funkcji trzeba sprawdzić osobno.
+
+Przykładowo:
+
+- `_Static_assert` jest dobrym narzędziem do sprawdzania założeń o
+  rozmiarach i konfiguracji;
+- `_Alignas` może pomóc przy buforach DMA, jeśli wymagania platformy
+  są znane;
+- atomiki mogą być użyteczne w komunikacji między kontekstami
+  wykonania;
+- `<threads.h>` nie musi być dostępne w toolchainie dla MCU;
+- obsługa atomików może zależeć od instrukcji CPU i biblioteki
+  runtime.
+
+Warto sprawdzać nie tylko deklarowaną wersję języka, ale też konkretne
+możliwości implementacji.
+
+---
+
+## 7. C17 / C18 -- stabilizacja C11
+
+C17, publikowany jako ISO/IEC 9899:2018 i często nazywany C18, nie
+wprowadził rewolucji podobnej do C99 czy C11.
+
+Jego głównym celem było poprawienie i doprecyzowanie wcześniejszego
+standardu. Uwzględniono raporty o błędach i niejasnościach, które
+pojawiły się po publikacji C11.
+
+Można powiedzieć, że C17 to przede wszystkim bardziej dopracowana wersja
+C11.
+
+### 7.1. Czy kod C11 jest kodem C17?
+
+W dużym uproszczeniu: kod poprawny w C11 zwykle pozostaje poprawny w
+C17, ale standardy mogą doprecyzowywać zachowanie i usuwać problemy
+specyfikacji. Nie należy traktować tego jako gwarancji dla każdego
+programu, szczególnie jeśli korzysta z zachowań nieokreślonych,
+niezdefiniowanych albo rozszerzeń kompilatora.
+
+Najważniejsza zasada pozostaje taka sama: kod powinien opierać się na
+zachowaniach gwarantowanych przez standard, a nie na przypadkowym
+działaniu konkretnego kompilatora.
+
+### 7.2. Dlaczego C17 jest często dobrym wyborem?
+
+C17 jest rozsądnym standardem dla wielu nowych i istniejących projektów,
+ponieważ:
+
+- jest szeroko obsługiwany przez współczesne kompilatory;
+- zawiera funkcje C11;
+- nie wymaga przyjmowania wszystkich nowości C23;
+- stanowi stabilny punkt odniesienia dla kodu przenośnego.
+
+Jeśli projekt ma działać na wielu platformach albo korzysta z
+konserwatywnego toolchaina, C17 może być praktycznym kompromisem.
+Ostateczny wybór zależy jednak od wymagań projektu i wsparcia narzędzi.
+
+---
+
+## 8. C23 -- najnowsza duża rewizja języka
+
+**C23** to nazwa kolejnej rewizji języka C, opublikowanej jako ISO/IEC
+9899:2024. Wprowadza wiele zmian składniowych, typów i biblioteki
+standardowej.
+
+Nie oznacza to, że każdy kompilator dostępny na rynku obsługuje już
+wszystkie elementy C23. Standard może być opublikowany, a implementacje
+mogą wdrażać jego funkcje stopniowo.
+
+### 8.1. `bool`, `true` i `false` jako elementy języka
+
+W starszych standardach korzystanie z nazw `bool`, `true` i `false`
+wiązało się z nagłówkiem `<stdbool.h>` i mechanizmem makr opartym na
+`_Bool`.
+
+W C23 `bool`, `true` i `false` są słowami kluczowymi języka. Prosty
+przykład:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    bool is_ready = true;
+
+    if (is_ready) {
+        puts("System gotowy");
+    }
+
+    return 0;
+}
+```
+
+To jedna z widocznych zmian w codziennym kodzie.
+
+### 8.2. `nullptr`
+
+C23 wprowadza `nullptr` jako stałą wskaźnikową reprezentującą wskaźnik
+pusty:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int *pointer = nullptr;
+
+    if (pointer == nullptr) {
+        puts("Wskaznik jest pusty");
+    }
+
+    return 0;
+}
+```
+
+W starszym kodzie C powszechnie używa się `NULL` albo stałej całkowitej
+`0` w odpowiednim kontekście wskaźnikowym. `nullptr` daje wyraźniejszą,
+typowaną reprezentację pustego wskaźnika.
+
+Nie należy mylić `nullptr` z adresem fizycznym o wartości zero ani
+zakładać, że każdy sprzęt reprezentuje pusty wskaźnik identycznym
+wzorcem bitów.
+
+### 8.3. Separatory cyfr
+
+C23 pozwala używać apostrofu jako separatora cyfr w literałach
+liczbowych:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    unsigned int buffer_size = 1'024;
+    unsigned long long device_id = 12'345'678'901ULL;
+
+    printf("%u\n", buffer_size);
+    printf("%llu\n", device_id);
+
+    return 0;
+}
+```
+
+Separator poprawia czytelność dużych wartości. Nie zmienia wartości
+liczby.
+
+### 8.4. Literały binarne
+
+C23 standaryzuje zapis literałów binarnych z prefiksem `0b` lub `0B`:
+
+```c
+unsigned int flags = 0b0000'0101;
+```
+
+Jest to wygodne w kodzie operującym na bitach, flagach i rejestrach. W
+starszych standardach podobny zapis mógł być dostępny jako rozszerzenie
+kompilatora, ale nie był standardowym zapisem C.
+
+### 8.5. `#embed`
+
+C23 wprowadza dyrektywę preprocesora `#embed`, która umożliwia włączanie
+zasobów binarnych do programu na etapie przetwarzania źródła.
+
+Może być użyteczna na przykład do osadzania małych tablic danych,
+obrazów lub innych zasobów. Obsługa tej funkcji zależy od kompilatora i
+jego wersji.
+
+Nie należy zakładać, że każdy toolchain embedded obsługuje `#embed`. W
+starszych środowiskach spotyka się inne rozwiązania, takie jak
+generowanie pliku C z tablicą bajtów.
+
+### 8.6. `typeof` i `typeof_unqual`
+
+C23 standaryzuje mechanizmy `typeof` oraz `typeof_unqual`, znane
+wcześniej z niektórych kompilatorów jako rozszerzenia.
+
+Pozwalają one uzyskać typ na podstawie wyrażenia. Mogą ułatwiać
+tworzenie generycznych makr i ograniczać powtarzanie nazw typów.
+
+Przykład ideowy:
+
+```c
+int value = 10;
+typeof(value) another_value = 20;
+```
+
+Dokładne reguły i ograniczenia należy sprawdzić w dokumentacji
+implementacji oraz standardu. Nie należy zakładać, że kod używający
+`typeof` będzie kompilował się w trybie C11 lub C17.
+
+### 8.7. Atrybuty standardowe
+
+C23 wprowadza standardową składnię atrybutów w podwójnych nawiasach
+kwadratowych:
+
+```c
+[[deprecated("Uzyj new_function")]]
+void old_function(void)
+{
+}
+```
+
+Atrybut `deprecated` informuje, że element jest przestarzały i nie
+powinien być używany w nowym kodzie.
+
+Wcześniej podobne możliwości były dostępne w postaci rozszerzeń
+kompilatorów, na przykład atrybutów GCC lub Clang. Standardowa składnia
+poprawia przenośność, o ile dana implementacja obsługuje konkretny
+atrybut.
+
+### 8.8. `constexpr`
+
+C23 wprowadza słowo kluczowe `constexpr` dla obiektów, których wartości
+mogą być wymagane jako stałe wyrażenia w odpowiednich kontekstach:
+
+```c
+constexpr int MAX_CHANNELS = 8;
+```
+
+Nie należy utożsamiać tego mechanizmu z `constexpr` w C++. To podobnie
+nazwane rozwiązania w dwóch językach, ale ich reguły i zakres możliwości
+są różne.
+
+### 8.9. `_BitInt`
+
+C23 wprowadza typy całkowite o określonej przez programistę liczbie
+bitów, zapisywane z użyciem `_BitInt(N)`:
+
+```c
+_BitInt(12) sensor_value;
+unsigned _BitInt(9) packed_field;
+```
+
+To zaawansowana funkcja, która może być interesująca w systemach o
+ograniczonej szerokości danych, przetwarzaniu sygnałów i kodzie blisko
+sprzętu.
+
+Nie oznacza jednak, że każdy procesor ma natywne instrukcje dla dowolnej
+szerokości. Implementacja może realizować takie typy w różny sposób, a
+wsparcie kompilatorów jest zróżnicowane.
+
+### 8.10. Inne zmiany C23
+
+C23 zawiera także wiele innych zmian, między innymi:
+
+- poprawki i rozszerzenia biblioteki standardowej;
+- zmiany w regułach deklaracji i typów;
+- uzupełnienia dotyczące atrybutów;
+- nowe możliwości związane z typami i stałymi wyrażeniami;
+- usunięcie lub zmianę niektórych przestarzałych elementów języka;
+- doprecyzowania istniejących reguł.
+
+Nie warto uczyć się C23 wyłącznie jako listy nowych słów kluczowych.
+Najważniejsze jest zrozumienie, że standard rozwija język, ale nie
+zmienia podstawowych zasad dobrego programowania: jawnych założeń,
+kontroli pamięci, czytelności i testowania.
+
+---
+
+## 9. Jak wybrać standard kompilacji?
+
+Nie ma jednej wersji C, która będzie najlepsza dla każdego projektu.
+
+Wybór zależy od:
+
+1.  wymagań projektu;
+2.  kompilatora i jego wersji;
+3.  biblioteki standardowej;
+4.  platformy docelowej;
+5.  zależności zewnętrznych;
+6.  wymagań dotyczących przenośności i utrzymania kodu.
+
+### 9.1. Przykładowe kryteria wyboru
+
+---
+
+Sytuacja Rozsądny punkt wyjścia
+
+---
+
+Nauka podstaw języka i szeroka C11 lub C17
+kompatybilność
+
+Nowy projekt na współczesnym C17 albo C23, zależnie od wymagań
+GCC/Clang
+
+Projekt korzystający z funkcji C11 C11 lub nowszy
+
+Starszy toolchain embedded Standard faktycznie obsługiwany
+przez narzędzie
+
+Biblioteka przeznaczona dla wielu Konserwatywny standard i testy na
+kompilatorów kilku implementacjach
+
+Kod utrzymywany przez długi czas Standard obsługiwany przez cały
+wymagany okres życia projektu
+
+---
+
+Dla nauki warto rozumieć C11 i C17, a następnie poznawać C23. Dzięki
+temu łatwiej odróżnisz podstawowe mechanizmy języka od nowości
+wprowadzonych później.
+
+### 9.2. GCC -- wybór standardu
+
+W GCC standard można wskazać opcją `-std`.
+
+Przykłady:
+
+```bash
+gcc -std=c90 -Wall -Wextra -pedantic-errors main.c -o program
+gcc -std=c99 -Wall -Wextra -pedantic-errors main.c -o program
+gcc -std=c11 -Wall -Wextra -pedantic-errors main.c -o program
+gcc -std=c17 -Wall -Wextra -pedantic-errors main.c -o program
+gcc -std=c23 -Wall -Wextra -pedantic-errors main.c -o program
+```
+
+W zależności od wersji GCC dostępna nazwa trybu C23 może być inna lub
+wsparcie może być niepełne. W starszych wersjach GCC spotyka się opcję
+`-std=c2x`, która była używana w okresie rozwoju przyszłego C23.
+
+Dlatego przed użyciem konkretnej opcji sprawdź wersję kompilatora i jego
+dokumentację.
+
+Warto również znać:
+
+```bash
+gcc --version
+gcc -std=c17 -dM -E - < /dev/null
+```
+
+Druga komenda wypisuje predefiniowane makra preprocesora. Wśród nich
+znajduje się `__STDC_VERSION__`, jeśli implementacja je definiuje.
+
+### 9.3. Clang -- wybór standardu
+
+Clang również korzysta z opcji `-std`:
+
+```bash
+clang -std=c17 -Wall -Wextra -pedantic-errors main.c -o program
+```
+
+Dla C23 można użyć trybu obsługiwanego przez konkretną wersję Clang. Tak
+samo jak w GCC, sama możliwość podania opcji nie oznacza pełnej
+implementacji wszystkich funkcji standardu.
+
+### 9.4. Kompilatory producentów mikrokontrolerów
+
+W projektach embedded możesz używać między innymi:
+
+- Arm Compiler;
+- IAR C/C++ Compiler;
+- kompilatorów Microchip;
+- kompilatorów dostarczanych z SDK producenta;
+- GCC w wariantach cross-compilation.
+
+Przykładowy toolchain może mieć nazwę w rodzaju `arm-none-eabi-gcc`.
+Jest to kompilator GCC skonfigurowany do generowania kodu dla celu ARM
+bare-metal.
+
+W takim środowisku trzeba sprawdzić nie tylko obsługę `-std=c11`, ale
+również:
+
+- wersję kompilatora;
+- dostępność nagłówków biblioteki standardowej;
+- obsługę atomików;
+- model pamięci i ABI;
+- dostępność funkcji biblioteki C;
+- ograniczenia wynikające z platformy.
+
+Niektóre projekty używają bibliotek ograniczonych, na przykład wariantów
+newlib-nano. To może wpływać na dostępne funkcje i rozmiar programu, ale
+nie zmienia automatycznie samej składni języka C.
+
+---
+
+## 10. Standard a rozszerzenia kompilatora
+
+To jedno z najważniejszych rozróżnień w całym kursie.
+
+Kompilator może oferować funkcje, których nie ma w wybranym standardzie.
+Takie funkcje nazywamy **rozszerzeniami kompilatora**.
+
+Przykładem są atrybuty GCC:
+
+```c
+#include <stdint.h>
+
+uint32_t read_register(void)
+    __attribute__((noinline));
+```
+
+`__attribute__((noinline))` jest rozszerzeniem GCC, obsługiwanym także
+przez niektóre inne kompilatory. Nie jest to składnia z C90, C99, C11
+ani C17.
+
+Inny przykład to niektóre wbudowane funkcje kompilatora, na przykład:
+
+```c
+unsigned int count_bits(unsigned int value)
+{
+    return (unsigned int)__builtin_popcount(value);
+}
+```
+
+`__builtin_popcount` jest wbudowaną funkcją GCC/Clang, a nie funkcją
+biblioteki standardowej C.
+
+### 10.1. Dlaczego rozszerzenia są użyteczne?
+
+Rozszerzenia często umożliwiają:
+
+- dostęp do instrukcji procesora;
+- optymalizację kodu;
+- kontrolę rozmieszczenia danych;
+- obsługę przerwań;
+- definiowanie sekcji pamięci;
+- integrację z linker script;
+- korzystanie z funkcji specyficznych dla platformy.
+
+W embedded rozszerzenia bywają niezbędne. Przykładowo atrybuty funkcji
+mogą służyć do wskazania procedury obsługi przerwania albo umieszczenia
+kodu w specjalnej sekcji.
+
+### 10.2. Dlaczego rozszerzenia mogą być problemem?
+
+Kod oparty na rozszerzeniach może być trudniejszy do przeniesienia.
+
+Załóżmy, że używasz atrybutu GCC do umieszczenia funkcji w określonej
+sekcji:
+
+```c
+void startup_handler(void)
+    __attribute__((section(".startup")));
+```
+
+Inny kompilator może nie rozumieć tej składni albo wymagać innego
+zapisu.
+
+Dlatego w większych projektach warto izolować zależności od kompilatora:
+
+```c
+#if defined(__GNUC__)
+    #define PROJECT_SECTION(name) __attribute__((section(name)))
+#else
+    #define PROJECT_SECTION(name)
+#endif
+
+void startup_handler(void) PROJECT_SECTION(".startup");
+```
+
+To tylko przykład. W rzeczywistym projekcie trzeba ustalić zachowanie
+dla każdego wspieranego toolchaina. Pusta definicja makra nie zawsze
+jest bezpiecznym zamiennikiem atrybutu, ponieważ może usunąć ważne
+wymaganie dotyczące rozmieszczenia kodu.
+
+**Dobra praktyka:** rozszerzenia powinny być świadomą decyzją
+architektoniczną, a nie przypadkowym efektem kopiowania kodu z
+internetu.
+
+---
+
+## 11. Makro `__STDC_VERSION__` -- sprawdzanie wersji standardu
+
+Implementacje zgodne z odpowiednimi wersjami C definiują makro
+`__STDC_VERSION__`, które pozwala sprawdzić wersję standardu w kodzie
+preprocesora.
+
+Typowe wartości:
+
+Standard `__STDC_VERSION__`
+
+---
+
+C95 `199409L`
+C99 `199901L`
+C11 `201112L`
+C17/C18 `201710L`
+C23 `202311L`
+
+Dla C90 makro to nie jest standardowo wymagane.
+
+Przykład:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+#ifdef __STDC_VERSION__
+    printf("Wersja standardu: %ld\n",
+           (long)__STDC_VERSION__);
+#else
+    puts("Brak makra __STDC_VERSION__");
+#endif
+
+    return 0;
+}
+```
+
+Można też używać tego makra do warunkowego włączania fragmentów kodu:
+
+```c
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
+
+_Static_assert(sizeof(int) >= 2,
+               "int jest zbyt maly");
+
+#else
+
+typedef char int_must_have_at_least_two_bytes[
+    (sizeof(int) >= 2) ? 1 : -1
+];
+
+#endif
+```
+
+W praktyce nie należy jednak tworzyć skomplikowanego systemu warunków
+bez potrzeby. Jeśli projekt wymaga C11, lepiej jawnie ustawić C11 w
+konfiguracji kompilacji i zakończyć konfigurację błędem, gdy toolchain
+nie spełnia wymagań.
+
+### 11.1. Makro a rzeczywista obsługa funkcji
+
+`__STDC_VERSION__` informuje o deklarowanej wersji języka, ale nie
+odpowiada na wszystkie pytania o możliwości implementacji.
+
+Przykładowo:
+
+- część funkcji C11 jest opcjonalna;
+- obsługa biblioteki może zależeć od platformy;
+- kompilator może mieć błędy implementacyjne;
+- rozszerzenia mogą być dostępne niezależnie od standardu.
+
+Do sprawdzania konkretnych możliwości służą również inne makra,
+dokumentacja kompilatora oraz testy kompilacyjne.
+
+---
+
+## 12. Dokumentacja standardu i dokumentacja kompilatora
+
+Dobry programista C powinien umieć znaleźć odpowiedź w dokumentacji,
+zamiast polegać wyłącznie na przypadkowych przykładach z internetu.
+
+Warto rozróżniać trzy poziomy dokumentacji.
+
+### 12.1. Dokumentacja standardu ISO C
+
+Standard ISO opisuje formalne reguły języka. To źródło rozstrzygające,
+gdy chcesz wiedzieć, co gwarantuje dana wersja C.
+
+Oficjalne standardy ISO są publikacjami normatywnymi i zwykle są
+dostępne odpłatnie. W praktyce można korzystać również z publicznych
+materiałów WG14, projektów standardu i dokumentów dotyczących raportów o
+błędach.
+
+Przydatne miejsca:
+
+- ISO -- katalog standardów: <https://www.iso.org/>
+- WG14 -- komitet odpowiedzialny za język C:
+  <https://www.open-std.org/jtc1/sc22/wg14/>
+- projekty i dokumenty WG14:
+  <https://www.open-std.org/jtc1/sc22/wg14/www/docs/>
+
+Projekt standardu jest bardzo wartościowy, ale należy pamiętać, że
+projekt roboczy nie zawsze jest identyczny z ostatecznie opublikowanym
+dokumentem ISO.
+
+### 12.2. Dokumentacja GCC
+
+Dokumentacja GCC opisuje zachowanie konkretnego kompilatora, jego opcje,
+rozszerzenia i ograniczenia.
+
+Przydatne sekcje:
+
+- <https://gcc.gnu.org/onlinedocs/>
+- <https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html>
+
+Szukaj tam informacji o:
+
+- `-std`;
+- `-Wall`, `-Wextra`, `-Wpedantic`;
+- rozszerzeniach GNU C;
+- predefiniowanych makrach;
+- obsłudze konkretnych funkcji standardu.
+
+### 12.3. Dokumentacja Clang
+
+Dokumentacja Clang:
+
+- <https://clang.llvm.org/docs/>
+- <https://clang.llvm.org/docs/UsersManual.html>
+
+Jest przydatna do sprawdzania opcji kompilacji, diagnostyki, obsługi
+standardów i rozszerzeń.
+
+### 12.4. Dokumentacja producenta MCU
+
+W embedded dokumentacja kompilatora to dopiero początek. Potrzebujesz
+również dokumentacji:
+
+- architektury procesora;
+- konkretnego mikrokontrolera;
+- biblioteki producenta;
+- płytki rozwojowej;
+- debuggera i narzędzi programistycznych.
+
+Przykładowo standard C może określać, jak działa operator `&`, ale nie
+powie Ci, pod jakim adresem znajduje się rejestr GPIO konkretnego
+mikrokontrolera.
+
+---
+
+## 13. Standard C w praktyce embedded
+
+W systemach embedded wybór standardu ma znaczenie, ale nie powinien być
+oderwany od całego toolchaina.
+
+Wyobraź sobie projekt sterownika czujnika, który ma działać na dwóch
+mikrokontrolerach. Kod zawiera:
+
+- logikę przetwarzania pomiarów;
+- struktury przechowujące konfigurację;
+- bufor komunikacyjny;
+- sterownik UART;
+- obsługę przerwań;
+- kod inicjalizacji sprzętu.
+
+Nie wszystkie te części mają takie same wymagania.
+
+### 13.1. Kod niezależny od sprzętu
+
+Logika obliczeń może być napisana w standardowym C:
+
+```c
+#include <stdint.h>
+
+uint16_t calculate_average(uint16_t first, uint16_t second)
+{
+    return (uint16_t)(((uint32_t)first + second) / 2U);
+}
+```
+
+Ta funkcja nie odwołuje się do rejestrów ani funkcji konkretnego MCU.
+Jej przenośność jest znacznie większa niż kodu sterownika sprzętowego.
+
+### 13.2. Kod zależny od platformy
+
+Dostęp do rejestru sprzętowego może wymagać nagłówka producenta:
+
+```c
+#include "device_registers.h"
+
+void enable_peripheral_clock(void)
+{
+    PERIPHERAL_CLOCK_REG |= PERIPHERAL_CLOCK_ENABLE;
+}
+```
+
+Nazwy w tym przykładzie są symboliczne i zależą od konkretnego SDK. Nie
+jest to uniwersalny kod C dla dowolnego mikrokontrolera.
+
+Sam operator `|=` jest standardowym elementem języka C. Znaczenie
+`PERIPHERAL_CLOCK_REG` oraz wymagania dotyczące dostępu do rejestru
+wynikają już z platformy.
+
+### 13.3. `volatile` nie jest zamiennikiem atomików
+
+W kodzie embedded często spotkasz:
+
+```c
+volatile unsigned int *status_register;
+```
+
+`volatile` informuje kompilator, że dostęp do obiektu ma szczególne
+znaczenie i nie powinien być usuwany lub traktowany jak zwykły dostęp do
+niezmiennej wartości.
+
+Jest często używany przy rejestrach sprzętowych i danych zmienianych
+poza normalnym przepływem programu.
+
+Jednak `volatile`:
+
+- nie gwarantuje atomowości operacji;
+- nie zapewnia synchronizacji między wątkami;
+- nie rozwiązuje automatycznie wyścigów danych;
+- nie zastępuje barier pamięci wymaganych przez architekturę lub
+  urządzenie.
+
+To ważne rozróżnienie. Szczegóły omówimy w rozdziałach poświęconych
+wskaźnikom, pamięci, przerwaniom i współbieżności.
+
+### 13.4. Co jest przenośne?
+
+Przy analizie kodu embedded zadaj sobie pytania:
+
+1.  Czy ta konstrukcja jest częścią standardu C?
+2.  Czy wymaga rozszerzenia kompilatora?
+3.  Czy zależy od architektury CPU?
+4.  Czy zależy od konkretnego MCU?
+5.  Czy pochodzi z SDK, HAL albo RTOS?
+6.  Czy wymaga określonego połączenia na płytce?
+
+Takie rozdzielenie ułatwia przenoszenie kodu i diagnozowanie problemów.
+
+---
+
+## 14. Ostrzeżenia kompilatora i rygor standardu
+
+Kompilator może zaakceptować kod, który nie jest w pełni zgodny z
+wybranym standardem, szczególnie jeśli pozwalają na to jego
+rozszerzenia.
+
+Dlatego przy nauce warto korzystać z ostrzeżeń.
+
+Dla GCC przykładowa komenda:
+
+```bash
+gcc -std=c17 -Wall -Wextra -Wpedantic -pedantic-errors \
+    -O0 -g main.c -o program
+```
+
+Znaczenie opcji:
+
+---
+
+Opcja Znaczenie
+
+---
+
+`-std=c17` Wybiera dialekt C17
+
+`-Wall` Włącza wiele przydatnych ostrzeżeń
+
+`-Wextra` Włącza dodatkowe ostrzeżenia
+
+`-Wpedantic` Ostrzega o odstępstwach od
+wybranego standardu w określonych
+sytuacjach
+
+`-pedantic-errors` Zamienia część diagnostyki
+pedantycznej w błędy
+
+`-O0` Wyłącza typowe optymalizacje
+
+`-g` Dodaje informacje debugowania
+
+---
+
+`-Wall` nie oznacza dosłownie wszystkich możliwych ostrzeżeń. To zestaw
+wybrany przez GCC.
+
+Warto też pamiętać, że ostrzeżenia nie są dowodem poprawności programu.
+Kompilator może nie wykryć błędu logicznego, wyścigu danych ani
+wszystkich problemów z pamięcią.
+
+### 14.1. Dlaczego warto testować kod na więcej niż jednym kompilatorze?
+
+Jeśli kod kompiluje się w GCC, nie oznacza to automatycznie, że
+skompiluje się w Clang lub kompilatorze producenta MCU.
+
+Testowanie na różnych implementacjach może ujawnić:
+
+- użycie rozszerzeń specyficznych dla kompilatora;
+- niejawne założenia dotyczące rozmiarów typów;
+- niepoprawne deklaracje;
+- problemy z nagłówkami;
+- różnice w diagnostyce;
+- zależności od niegwarantowanego zachowania.
+
+Ważne jest jednak, aby testować na kompilatorach, które rzeczywiście
+wspierają docelową platformę. Sam fakt, że kod kompiluje się na
+komputerze x86-64, nie dowodzi jego poprawności na mikrokontrolerze.
+
+---
+
+## 15. Zachowanie zdefiniowane, niezdefiniowane i zależne od implementacji
+
+To rozróżnienie jest kluczowe dla bezpiecznego programowania w C.
+
+### 15.1. Zachowanie zdefiniowane przez standard
+
+Jeżeli standard określa zachowanie danej konstrukcji, poprawny program
+może na nim polegać.
+
+Przykładowo dodawanie dwóch wartości typu `int`, jeśli wynik mieści się
+w zakresie tego typu, ma określone reguły.
+
+### 15.2. Zachowanie niezdefiniowane (Undefined Behavior, UB)
+
+Undefined Behavior oznacza, że standard nie nakłada wymagań na
+zachowanie programu w danej sytuacji.
+
+Przykład:
+
+```c
+int values[3] = {10, 20, 30};
+int result = values[5];
+```
+
+Odczyt poza zakresem tablicy powoduje niezdefiniowane zachowanie.
+
+Nie można zakładać, że program zwróci zero, odczyta „jakąś następną
+zmienną" albo zawsze się zawiesi. Kompilator może optymalizować kod przy
+założeniu, że program nie wykonuje operacji powodujących UB.
+
+### 15.3. Zachowanie zależne od implementacji
+
+W niektórych miejscach standard pozwala implementacji wybrać określony
+sposób działania. Implementacja powinna taki wybór udokumentować.
+
+Przykładem mogą być pewne właściwości typów całkowitych i reprezentacji
+danych.
+
+To nie jest to samo co UB. Zachowanie zależne od implementacji może być
+przewidywalne dla konkretnego kompilatora i platformy, o ile znamy jego
+dokumentację.
+
+### 15.4. Zachowanie nieokreślone (Unspecified Behavior)
+
+Standard może również dopuszczać kilka możliwości bez wymagania, aby
+implementacja dokumentowała, którą wybierze.
+
+Nie należy mylić tego pojęcia z zachowaniem niezdefiniowanym. To osobne
+kategorie.
+
+Te rozróżnienia będą wracać w kolejnych rozdziałach, zwłaszcza przy
+wskaźnikach, konwersjach typów, kolejności ewaluacji i pamięci.
+
+---
+
+## 16. Czego nie należy mylić ze standardem C?
+
+W praktyce łatwo pomieszać kilka warstw.
+
+### Przykład: `uint32_t`
+
+- `uint32_t` jest nazwą typu udostępnianą przez `<stdint.h>`, jeśli
+  implementacja ma odpowiedni typ dokładnie 32-bitowy.
+- Nagłówek i reguły tego typu są częścią standardu od C99.
+- To, jak procesor wykonuje operacje na tym typie, zależy od
+  architektury i kompilatora.
+- To, czy typ jest wygodny do mapowania rejestru, zależy także od
+  wymagań sprzętu.
+
+### Przykład: obsługa przerwania
+
+- Standard C nie definiuje uniwersalnego mechanizmu przerwań
+  sprzętowych.
+- Kompilator może udostępniać rozszerzenie do deklarowania funkcji
+  obsługi przerwania.
+- MCU określa wektory przerwań i sposób ich działania.
+- SDK może dostarczać gotowe nazwy i funkcje.
+- Płytka i schemat określają, jakie źródła przerwań są fizycznie
+  podłączone.
+
+### Przykład: `printf`
+
+- Deklaracja i podstawowe zachowanie `printf` należą do biblioteki
+  standardowej C.
+- To, czy pełna obsługa formatowania jest dostępna w małym firmware,
+  zależy od biblioteki i konfiguracji.
+- To, dokąd trafiają znaki, zależy od środowiska: terminal, UART,
+  semihosting albo własna implementacja.
+- W małym MCU użycie `printf` może znacząco zwiększyć rozmiar
+  programu.
+
+To pokazuje, dlaczego znajomość standardu jest ważna, ale nie wystarcza
+do zrozumienia całego systemu.
+
+---
+
+## 17. Ćwiczenia
+
+Wykonuj ćwiczenia samodzielnie. Nie ograniczaj się do odczytania kodu
+--- kompiluj go, zmieniaj i obserwuj komunikaty kompilatora.
+
+### Ćwiczenie 1 -- sprawdź wersję kompilatora
+
+1.  Uruchom `gcc --version`.
+2.  Zapisz wersję GCC.
+3.  Skompiluj prosty program z `-std=c90`, `-std=c99`, `-std=c11` i
+    `-std=c17`.
+4.  Sprawdź, czy kompilator obsługuje `-std=c23`.
+5.  Zapisz różnice w komunikatach.
+
+### Ćwiczenie 2 -- komentarze i deklaracje
+
+Przygotuj program, który zawiera:
+
+- komentarz `/* ... */`;
+- komentarz `// ...`;
+- deklarację zmiennej po instrukcji wykonywalnej.
+
+Skompiluj go jako C90 i C99. Wyjaśnij, dlaczego wynik jest różny.
+
+### Ćwiczenie 3 -- typy o określonej szerokości
+
+Napisz program używający `uint8_t`, `uint16_t` i `uint32_t`.
+
+Wyświetl ich rozmiary przez `sizeof`. Następnie sprawdź `CHAR_BIT`.
+
+Odpowiedz: dlaczego `sizeof(uint32_t)` nie jest tym samym co liczba
+bitów typu?
+
+### Ćwiczenie 4 -- asercja statyczna
+
+Napisz program z `_Static_assert`, który sprawdzi rozmiar wybranego
+typu.
+
+Następnie celowo zmień warunek tak, aby był fałszywy. Zaobserwuj, że
+błąd pojawia się na etapie kompilacji, a nie uruchamiania programu.
+
+### Ćwiczenie 5 -- rozszerzenie kompilatora
+
+W GCC skompiluj program korzystający z `__builtin_popcount`.
+
+Następnie sprawdź, czy inne środowisko kompilacyjne oferuje podobną
+funkcję. Zapisz, dlaczego taki kod nie jest automatycznie przenośnym C.
+
+### Ćwiczenie 6 -- sprawdzanie `__STDC_VERSION__`
+
+Napisz program, który wyświetla wartość `__STDC_VERSION__`.
+
+Skompiluj go w kilku trybach standardu. Porównaj wyniki.
+
+### Ćwiczenie 7 -- analiza dokumentacji
+
+Znajdź w dokumentacji GCC opis opcji `-std`.
+
+Odpowiedz:
+
+1.  Jakie tryby C obsługuje Twoja wersja GCC?
+2.  Jaki tryb jest domyślny?
+3.  Czym różni się tryb `-std=c17` od trybu GNU C17?
+4.  Gdzie opisane są rozszerzenia GNU C?
+
+### Ćwiczenie 8 -- perspektywa embedded
+
+Znajdź dokumentację kompilatora używanego przez wybrany zestaw narzędzi
+MCU.
+
+Sprawdź:
+
+- obsługiwane standardy C;
+- dostępność `<stdint.h>`;
+- dostępność `<stdatomic.h>`;
+- obsługę VLA;
+- sposób definiowania funkcji obsługi przerwań.
+
+Nie zakładaj, że wszystkie te możliwości będą dostępne.
+
+---
+
+## 18. Mini-projekt -- program świadomy standardu
+
+Zbuduj niewielki program, który wypisuje informacje o środowisku
+kompilacji.
+
+Program powinien:
+
+1.  wyświetlić wartość `__STDC_VERSION__`, jeśli makro jest
+    zdefiniowane;
+2.  wyświetlić `CHAR_BIT`;
+3.  wyświetlić rozmiary `char`, `short`, `int`, `long` i wskaźnika;
+4.  użyć `_Static_assert`, jeśli kompilujesz w C11 lub nowszym;
+5.  kompilować się bez błędów w C11 i C17.
+
+Przykładowa implementacja:
+
+```c
+#include <limits.h>
+#include <stdio.h>
+
+int main(void)
+{
+    puts("Informacje o implementacji C");
+
+#ifdef __STDC_VERSION__
+    printf("__STDC_VERSION__: %ld\n",
+           (long)__STDC_VERSION__);
+#else
+    puts("__STDC_VERSION__: brak");
+#endif
+
+    printf("CHAR_BIT: %d\n", CHAR_BIT);
+    printf("sizeof(char): %zu\n", sizeof(char));
+    printf("sizeof(short): %zu\n", sizeof(short));
+    printf("sizeof(int): %zu\n", sizeof(int));
+    printf("sizeof(long): %zu\n", sizeof(long));
+    printf("sizeof(void *): %zu\n", sizeof(void *));
+
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
+    _Static_assert(CHAR_BIT >= 8,
+                   "Implementacja musi miec co najmniej 8 bitow na bajt");
+#endif
+
+    return 0;
+}
+```
+
+Skompiluj program:
+
+```bash
+gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors \
+    -O0 -g standard_info.c -o standard_info
+```
+
+Następnie uruchom go i zapisz wynik.
+
+**Ważne:** wynik opisuje konkretną implementację, na której program
+został skompilowany. Nie jest tabelą uniwersalnych rozmiarów typów dla
+całego języka C.
+
+---
+
+## 19. Pytania kontrolne
+
+1.  Po co powstał standard języka C?
+2.  Czym różni się standard C od konkretnego kompilatora?
+3.  Dlaczego C90 i C99 nie są identyczne?
+4.  Jaką rolę pełni C95?
+5.  Jakie istotne możliwości wprowadził C99?
+6.  Co oznacza skrót VLA?
+7.  Dlaczego nie każda implementacja C11 musi obsługiwać wszystkie
+    funkcje opcjonalne?
+8.  Do czego służy `_Static_assert`?
+9.  Czym są atomiki i czy `volatile` może je zastąpić?
+10. Dlaczego C17 bywa nazywany C18?
+11. Jakie są przykładowe nowości C23?
+12. Co oznacza opcja `-std=c17`?
+13. Czy użycie GCC oznacza automatycznie, że kod jest zgodny ze
+    standardem ISO C?
+14. Czym różni się rozszerzenie kompilatora od funkcji standardowej?
+15. Do czego służy `__STDC_VERSION__`?
+16. Dlaczego `sizeof(int)` nie musi zwracać tej samej wartości na każdej
+    platformie?
+17. Czy standard C definiuje sposób obsługi przerwań sprzętowych?
+18. Dlaczego kod kompilujący się na komputerze nie musi działać na
+    mikrokontrolerze?
+19. Czym różni się zachowanie niezdefiniowane od zależnego od
+    implementacji?
+20. Jakie dokumentacje powinieneś sprawdzić przed użyciem funkcji
+    specyficznej dla MCU?
+
+---
+
+## 20. Najważniejsze wnioski
+
+1.  **Standard C określa reguły języka**, ale nie opisuje całego sprzętu
+    ani całego toolchaina.
+2.  **C90** jest pierwszym standardem ISO i podstawą klasycznego C.
+3.  **C95** to poprawka do C90, związana między innymi z obsługą znaków
+    i lokalizacji.
+4.  **C99** wprowadził wiele ważnych funkcji, takich jak `//`,
+    deklaracje mieszane, `<stdint.h>`, VLA i `long long`.
+5.  **C11** dodał między innymi `_Static_assert`, `_Generic`, atomiki i
+    opcjonalne wątki.
+6.  **C17/C18** przede wszystkim dopracował C11.
+7.  **C23** wprowadza kolejne usprawnienia, między innymi `nullptr`,
+    binarne literały, separatory cyfr, standardowe atrybuty i nowe
+    możliwości typów.
+8.  Opcja `-std` wybiera dialekt języka, ale nie gwarantuje dostępności
+    każdej opcjonalnej funkcji.
+9.  Rozszerzenia GCC, Clang i kompilatorów producentów MCU nie są
+    automatycznie częścią standardu ISO C.
+10. W embedded trzeba oddzielać standard C, kompilator, ABI,
+    architekturę CPU, MCU, SDK/HAL/RTOS i konkretną płytkę.
+11. `volatile` nie zastępuje atomików ani mechanizmów synchronizacji.
+12. Dokumentacja standardu odpowiada na pytanie „co gwarantuje C?", a
+    dokumentacja kompilatora i producenta odpowiada na pytanie „jak
+    działa to konkretne środowisko?".
+
+---
+
+## 21. Co dalej?
+
+W kolejnym rozdziale przejdziemy od informacji o standardzie do
+praktycznego pisania kodu. Zaczniemy poznawać podstawowe elementy
+języka: instrukcje, wyrażenia, zmienne i typy danych.
+
+Warto zapamiętać jedną zasadę na dalszą naukę:
+
+> **Nie pytaj wyłącznie, czy kompilator akceptuje dany kod. Pytaj
+> również, dlaczego go akceptuje, jaki standard go opisuje i czy jego
+> zachowanie jest gwarantowane na docelowej platformie.**
+
+To podejście będzie szczególnie ważne, gdy przejdziemy do wskaźników,
+pamięci, rejestrów sprzętowych i programowania mikrokontrolerów.
+
+
+## 2. Typy danych i reprezentacja wartości
+
+### 2.1. Podstawowe typy danych w języku C
+
+Po ukończeniu tej lekcji powinieneś umieć:
+
+- wyjaśnić, czym jest typ danych i dlaczego język C wymaga określania typów;
+- rozróżniać typy całkowite, zmiennoprzecinkowe i typ `void`;
+- poprawnie stosować `char`, `signed char` oraz `unsigned char`;
+- rozumieć podstawowe różnice między `short`, `int`, `long` i `long long`;
+- rozróżniać `float`, `double` i `long double`;
+- wyjaśnić rolę `_Bool` oraz `bool` z nagłówka `<stdbool.h>`;
+- rozumieć, czym są typy arytmetyczne i typy skalarne;
+- używać operatora `sizeof` do sprawdzania rozmiaru obiektów i typów;
+- korzystać z nagłówków `<limits.h>` i `<float.h>` do poznawania właściwości typów;
+- rozumieć, dlaczego rozmiary i zakresy niektórych typów zależą od implementacji;
+- odróżniać gwarancje standardu C od właściwości kompilatora, ABI, CPU i platformy;
+- rozpoznawać typowe błędy związane z doborem typu danych.
+
+W tej lekcji poznasz podstawowe typy wbudowane języka C. To fundament dalszej nauki: zmienne, wskaźniki, tablice, struktury, rejestry sprzętowe i komunikacja z urządzeniami zawsze operują na określonych typach.
+
+---
+
+## 1. Dlaczego typ danych ma znaczenie?
+
+Komputer przechowuje informacje w postaci bitów. Sam ciąg bitów nie mówi jednak, czy należy go interpretować jako liczbę całkowitą, wartość zmiennoprzecinkową, znak, wartość logiczną czy adres.
+
+Typ danych określa, jak język C interpretuje wartość oraz jakie operacje są dla niej dozwolone.
+
+Przykładowo:
+
+```c
+int temperature = 24;
+float voltage = 3.3f;
+char symbol = 'A';
+_Bool is_ready = 1;
+```
+
+W tych deklaracjach:
+
+- `int` określa typ liczby całkowitej;
+- `float` określa typ liczby zmiennoprzecinkowej;
+- `char` określa typ znaku;
+- `_Bool` określa typ wartości logicznej.
+
+Typ wpływa między innymi na:
+
+1. **Interpretację wartości** – te same bity mogą oznaczać różne wartości w zależności od typu.
+2. **Zakres wartości** – typ określa, jakie wartości można reprezentować.
+3. **Rozmiar obiektu** – obiekt danego typu zajmuje określoną liczbę bajtów w konkretnej implementacji.
+4. **Dozwolone operacje** – inne operacje mają sens dla liczb całkowitych, inne dla wskaźników.
+5. **Konwersje** – język określa, jak wartości są przekształcane między typami.
+6. **Sposób przekazywania danych** – typ ma znaczenie dla ABI, wywołań funkcji i komunikacji między modułami.
+
+### 1.1. Typ a zmienna
+
+Zmienna jest nazwanym obiektem, który może przechowywać wartość. Typ jest częścią deklaracji tego obiektu.
+
+```c
+int counter = 10;
+```
+
+W tym przykładzie:
+
+- `int` jest specyfikatorem typu;
+- `counter` jest nazwą obiektu;
+- `10` jest wartością inicjalizującą.
+
+Typ nie jest tylko etykietą. Kompilator wykorzystuje go do sprawdzania poprawności operacji i generowania odpowiedniego kodu.
+
+### 1.2. C jest językiem o statycznym systemie typów
+
+W C typ obiektu jest określany w deklaracji i nie zmienia się w trakcie życia tego obiektu.
+
+```c
+int value = 10;
+
+value = 25;      /* poprawnie */
+```
+
+Obiekt `value` nadal ma typ `int`. Zmieniła się jego wartość, a nie typ.
+
+Nie można przypisać obiektowi nowego typu przez zwykłe ponowne przypisanie:
+
+```c
+int value = 10;
+
+/* value = "tekst"; */
+```
+
+Taki zapis nie jest poprawnym przypisaniem wartości tekstowej do obiektu typu `int`.
+
+### 1.3. Typ obiektu a typ wyrażenia
+
+Typ ma nie tylko zmienna. Typ mają również wyrażenia.
+
+```c
+int a = 10;
+int b = 20;
+
+int result = a + b;
+```
+
+Wyrażenie `a + b` ma typ wynikający z reguł języka C. W tym prostym przypadku jest to `int`.
+
+W bardziej złożonych wyrażeniach mogą występować konwersje, na przykład promocje całkowitoliczbowe i konwersje arytmetyczne. Zostaną omówione dokładniej w rozdziale o operatorach i wyrażeniach.
+
+---
+
+## 2. Główne grupy typów wbudowanych
+
+Podstawowe typy wbudowane można uporządkować według ich przeznaczenia.
+
+| Grupa | Typy | Typowe zastosowanie |
+|---|---|---|
+| Typ znakowy | `char`, `signed char`, `unsigned char` | Znaki, bajty i małe wartości całkowite |
+| Typy całkowite | `short`, `int`, `long`, `long long` oraz ich warianty ze znakiem i bez znaku | Liczniki, indeksy, wartości całkowite |
+| Typy zmiennoprzecinkowe | `float`, `double`, `long double` | Ułamki, pomiary, obliczenia numeryczne |
+| Typ logiczny | `_Bool`, `bool` | Wartości prawda/fałsz |
+| Typ specjalny | `void` | Brak wartości lub brak określonego typu obiektu |
+
+Ważne: `char`, `short`, `int`, `long`, `long long` i `_Bool` należą do rodziny typów całkowitoliczbowych. `float`, `double` i `long double` są typami zmiennoprzecinkowymi.
+
+Typy całkowite i zmiennoprzecinkowe razem tworzą **typy arytmetyczne**.
+
+---
+
+## 3. Typ `char`
+
+Typ `char` służy do przechowywania pojedynczej jednostki znakowej. Jest również typem całkowitoliczbowym.
+
+```c
+char letter = 'A';
+```
+
+W C literał znakowy zapisuje się w apostrofach:
+
+```c
+char first = 'A';
+char digit = '7';
+char newline = '\n';
+```
+
+Nie należy mylić apostrofów z cudzysłowami:
+
+```c
+char letter = 'A';       /* pojedynczy znak */
+const char *text = "A";  /* łańcuch znaków */
+```
+
+Łańcuchy znaków i wskaźniki zostaną dokładniej omówione w kolejnych rozdziałach.
+
+### 3.1. `char` jest typem całkowitoliczbowym
+
+W C `char` nie jest wyłącznie typem przeznaczonym do tekstu. Można wykonywać na nim operacje całkowitoliczbowe.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    char code = 65;
+
+    printf("Wartosc code: %d\n", code);
+
+    return 0;
+}
+```
+
+W typowej implementacji wykorzystującej ASCII program wypisze:
+
+```text
+Wartosc code: 65
+```
+
+Nie należy jednak traktować kodu 65 jako uniwersalnej gwarancji, że każda implementacja C używa ASCII. Standard C nie wymaga konkretnego kodowania znaków dla wszystkich implementacji.
+
+### 3.2. Czy `char` jest signed czy unsigned?
+
+To ważna cecha języka C:
+
+**Zwykły typ `char` może być w danej implementacji typem ze znakiem albo bez znaku.**
+
+Oznacza to, że wynik takiego programu może zależeć od implementacji:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    char value = -1;
+
+    printf("%d\n", value);
+
+    return 0;
+}
+```
+
+Jeżeli `char` jest typem ze znakiem, wartość `-1` może być reprezentowana bezpośrednio. Jeżeli `char` jest bez znaku, przypisanie wartości ujemnej podlega konwersji do zakresu typu bez znaku.
+
+Nie zakładaj więc, że zwykły `char` zawsze jest signed.
+
+Jeśli znakowość ma znaczenie, określ ją jawnie.
+
+### 3.3. `signed char`
+
+` signed char` jest typem znakowym ze znakiem.
+
+```c
+signed char temperature_offset = -5;
+```
+
+Może reprezentować wartości ujemne, zero i dodatnie.
+
+### 3.4. `unsigned char`
+
+`unsigned char` jest typem znakowym bez znaku.
+
+```c
+unsigned char brightness = 200;
+```
+
+Nie reprezentuje wartości ujemnych. Zakres zaczyna się od zera.
+
+`unsigned char` jest szczególnie istotny w programowaniu niskopoziomowym, ponieważ służy do pracy z reprezentacją obiektów w pamięci. W C dostęp do reprezentacji obiektu przez typ znakowy jest specjalnie dopuszczony przez reguły języka.
+
+Przykładowo:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    unsigned char bytes[] = { 0x12, 0x34, 0x56, 0x78 };
+
+    for (unsigned int i = 0; i < sizeof bytes; ++i)
+    {
+        printf("%02X ", (unsigned int)bytes[i]);
+    }
+
+    puts("");
+
+    return 0;
+}
+```
+
+Przykładowy wynik:
+
+```text
+12 34 56 78
+```
+
+Wartość `unsigned char` może być używana do przechowywania pojedynczej jednostki bajtowej reprezentacji danych. Należy jednak pamiętać, że w terminologii standardu C bajt to jednostka adresowalnej pamięci, a jego liczba bitów jest określana przez `CHAR_BIT`. Nie każda teoretycznie zgodna implementacja musi mieć bajt ośmiobitowy.
+
+### 3.5. Różnice między wariantami `char`
+
+| Typ | Znakowość | Typowe zastosowanie |
+|---|---|---|
+| `char` | Zależna od implementacji | Tekst i podstawowe dane znakowe |
+| `signed char` | Ze znakiem | Małe liczby całkowite ze znakiem |
+| `unsigned char` | Bez znaku | Bajty, dane binarne, wartości nieujemne |
+
+Nie należy automatycznie zamieniać tych typów miejscami. Chociaż mają zbliżone przeznaczenie i rozmiar, są odrębnymi typami w języku C.
+
+---
+
+## 4. Typy całkowite: `short`, `int`, `long` i `long long`
+
+Typy całkowite służą do przechowywania wartości bez części ułamkowej.
+
+W C dostępne są następujące podstawowe rodziny:
+
+- `short int`;
+- `int`;
+- `long int`;
+- `long long int`.
+
+Słowo `int` można w wielu deklaracjach pominąć:
+
+```c
+short int a;
+short b;
+
+long int c;
+long d;
+
+long long int e;
+long long f;
+```
+
+W każdej parze deklarowany jest ten sam typ.
+
+### 4.1. `short`
+
+`short` jest typem całkowitym, którego zakres jest co najmniej tak szeroki jak wymagane minimum standardu.
+
+```c
+short sensor_count = 120;
+```
+
+Typ `short` może być użyteczny, gdy potrzebujesz wartości całkowitej o ograniczonym zakresie. Nie oznacza to jednak, że zawsze zajmuje dokładnie 16 bitów.
+
+### 4.2. `int`
+
+`int` jest podstawowym typem całkowitym języka C.
+
+```c
+int counter = 1000;
+```
+
+Jest często wykorzystywany do:
+
+- liczników;
+- wyników obliczeń całkowitoliczbowych;
+- indeksów;
+- kodów statusu;
+- wartości zwracanych przez funkcje.
+
+Nie zakładaj, że `int` zawsze ma 32 bity. Na wielu współczesnych platformach tak jest, ale standard C określa wymagania minimalne, a nie jeden obowiązkowy rozmiar dla wszystkich systemów.
+
+### 4.3. `long`
+
+`long` jest typem całkowitym o zakresie co najmniej takim jak `int`.
+
+```c
+long total_bytes = 5000000L;
+```
+
+Przyrostek `L` w literałach całkowitych wskazuje typ `long` lub odpowiedni typ wynikający z reguł dopasowania literału.
+
+Rozmiar `long` różni się między popularnymi ABI. Przykładowo:
+
+- w wielu 64-bitowych systemach Linux używających modelu LP64 `long` ma 64 bity;
+- w 64-bitowym Windows używającym modelu LLP64 `long` zwykle ma 32 bity.
+
+To przykład różnicy wynikającej z platformy i ABI, a nie zmiany samego języka C.
+
+### 4.4. `long long`
+
+`long long` jest typem całkowitym zapewniającym co najmniej zakres wymagany przez standard dla tego typu. Został wprowadzony do standardu C99.
+
+```c
+long long large_counter = 9000000000LL;
+```
+
+Przyrostek `LL` oznacza literał typu `long long`.
+
+Typ ten jest przydatny, gdy potrzebujesz większego zakresu wartości całkowitych niż oferuje `int` na danej platformie.
+
+### 4.5. Typy ze znakiem i bez znaku
+
+Typy całkowite — poza `_Bool` — mogą występować w wariantach ze znakiem i bez znaku.
+
+Przykłady:
+
+```c
+signed int temperature = -10;
+unsigned int packet_count = 500;
+```
+
+Dla `int` słowo `signed` można zwykle pominąć:
+
+```c
+int value = -10;
+signed int another_value = -10;
+```
+
+Obie deklaracje oznaczają typ `int` ze znakiem.
+
+Warianty bez znaku zapisuje się przez `unsigned`:
+
+```c
+unsigned short retries = 3;
+unsigned long total = 100000UL;
+unsigned long long ticks = 123456789ULL;
+```
+
+### 4.6. Typy całkowite — zestawienie
+
+| Typ | Wariant ze znakiem | Wariant bez znaku |
+|---|---|---|
+| `short` | `short` lub `signed short` | `unsigned short` |
+| `int` | `int` lub `signed int` | `unsigned int` |
+| `long` | `long` lub `signed long` | `unsigned long` |
+| `long long` | `long long` lub `signed long long` | `unsigned long long` |
+
+### 4.7. Minimalne wymagania standardu
+
+Standard C określa minimalne zakresy typów całkowitych. Nie wymaga, aby każdy typ miał taki sam rozmiar na wszystkich platformach.
+
+| Typ | Minimalna szerokość wynikająca z wymagań zakresu | Minimalna wartość | Maksymalna wartość |
+|---|---:|---:|---:|
+| `signed char` | 8 bitów | -127 | 127 |
+| `unsigned char` | 8 bitów | 0 | 255 |
+| `short` | 16 bitów | -32767 | 32767 |
+| `unsigned short` | 16 bitów | 0 | 65535 |
+| `int` | 16 bitów | -32767 | 32767 |
+| `unsigned int` | 16 bitów | 0 | 65535 |
+| `long` | 32 bity | -2147483647 | 2147483647 |
+| `unsigned long` | 32 bity | 0 | 4294967295 |
+| `long long` | 64 bity | -9223372036854775807 | 9223372036854775807 |
+| `unsigned long long` | 64 bity | 0 | 18446744073709551615 |
+
+Tabela przedstawia minimalne wymagania standardu dla typowych zakresów. Nie jest tabelą rozmiarów obowiązujących na każdym komputerze. Konkretna implementacja może zapewniać szersze zakresy.
+
+Warto zwrócić uwagę, że standard dopuszcza reprezentacje, w których minimalna wartość typu ze znakiem ma wartość bezwzględną równą maksymalnej wartości dodatniej. Dlatego w tabeli nie wpisano automatycznie `-128`, `-32768` ani `-2147483648` jako gwarantowanych minimów.
+
+### 4.8. Kolejność rozmiarów
+
+Standard gwarantuje relacje zakresów i rozmiarów określone dla typów całkowitych. W uproszczeniu:
+
+```text
+sizeof(short) <= sizeof(int) <= sizeof(long) <= sizeof(long long)
+```
+
+To użyteczna reguła dotycząca rozmiarów wyrażonych w bajtach dla tych typów. Nie oznacza jednak, że każdy kolejny typ musi być większy. Dwa sąsiednie typy mogą mieć taki sam rozmiar.
+
+Przykładowo `short` i `int` mogą mieć po 16 bitów, a `long` i `long long` mogą mieć po 64 bity.
+
+### 4.9. Kiedy używać którego typu?
+
+Nie wybieraj typu wyłącznie na podstawie nazwy albo przyzwyczajenia.
+
+| Typ | Rozważ użycie, gdy |
+|---|---|
+| `short` | Potrzebujesz typu całkowitego o ograniczonym zakresie i jego właściwości pasują do interfejsu lub formatu danych |
+| `int` | Potrzebujesz zwykłej wartości całkowitej i nie masz powodu wybierać innego typu |
+| `long` | Wymaga go API, format danych lub świadomie przyjęta konwencja projektu |
+| `long long` | Potrzebujesz szerokiego zakresu całkowitego |
+| Typ bez znaku | Wartość z założenia jest nieujemna albo operujesz na danych binarnych zgodnie z ich semantyką |
+
+W kodzie przenośnym nie opieraj poprawności programu na założeniu, że `long` ma 64 bity lub `int` ma 32 bity. Jeśli potrzebujesz dokładnie określonej szerokości, poznasz odpowiednie typy w nagłówku `<stdint.h>` w dalszej części kursu.
+
+---
+
+## 5. Literały całkowite i przyrostki
+
+Literał jest wartością zapisaną bezpośrednio w kodzie źródłowym.
+
+```c
+int decimal = 42;
+int hexadecimal = 0x2A;
+int octal = 052;
+```
+
+Te zapisy reprezentują tę samą wartość liczbową w różnych systemach zapisu:
+
+- `42` – zapis dziesiętny;
+- `0x2A` – zapis szesnastkowy;
+- `052` – zapis ósemkowy.
+
+Literały mogą mieć przyrostki określające typ lub wpływające na dobór typu.
+
+| Przyrostek | Znaczenie |
+|---|---|
+| `U` lub `u` | Wariant bez znaku |
+| `L` lub `l` | Co najmniej wariant `long` zgodnie z regułami literałów |
+| `LL` lub `ll` | Wariant `long long` |
+| `UL`, `LU` | Wariant `unsigned long` |
+| `ULL`, `LLU` | Wariant `unsigned long long` |
+
+Przykłady:
+
+```c
+unsigned int flags = 100U;
+long file_size = 100000L;
+long long timestamp = 9000000000LL;
+unsigned long long mask = 0xFFFFFFFFULL;
+```
+
+Dobór dokładnego typu literału zależy również od jego wartości i podstawy zapisu. Przyrostki pomagają wyrazić intencję i uniknąć niejednoznaczności.
+
+---
+
+## 6. Typy zmiennoprzecinkowe: `float`, `double` i `long double`
+
+Typy zmiennoprzecinkowe służą do reprezentowania liczb, które mogą zawierać część ułamkową.
+
+```c
+float temperature = 21.5f;
+double voltage = 3.3;
+long double measurement = 123.456L;
+```
+
+W C dostępne są trzy podstawowe typy zmiennoprzecinkowe:
+
+- `float`;
+- `double`;
+- `long double`.
+
+### 6.1. `float`
+
+`float` jest podstawowym typem zmiennoprzecinkowym o precyzji co najmniej wymaganej przez standard.
+
+```c
+float temperature = 23.75f;
+```
+
+Literał zmiennoprzecinkowy bez przyrostka ma domyślnie typ `double`. Przyrostek `f` lub `F` wskazuje typ `float`.
+
+```c
+float a = 1.25f;
+float b = 2.5F;
+```
+
+### 6.2. `double`
+
+`double` zapewnia co najmniej taką precyzję jak `float`.
+
+```c
+double distance = 1234.56789;
+```
+
+Zwykły literał zmiennoprzecinkowy, na przykład `3.14`, ma typ `double`.
+
+```c
+double pi_approx = 3.141592653589793;
+```
+
+`double` jest często domyślnym wyborem w obliczeniach zmiennoprzecinkowych na komputerach ogólnego przeznaczenia.
+
+### 6.3. `long double`
+
+`long double` zapewnia co najmniej taką precyzję jak `double`.
+
+```c
+long double precise_value = 1.234567890123456789L;
+```
+
+Przyrostek `L` lub `l` wskazuje literał typu `long double`.
+
+Nie zakładaj jednak, że `long double` zawsze ma większą precyzję niż `double`. Standard wymaga, aby nie była mniejsza, ale konkretna implementacja może używać dla obu typów takiej samej reprezentacji i precyzji.
+
+### 6.4. Porównanie typów zmiennoprzecinkowych
+
+| Typ | Typowy zapis literału | Właściwość |
+|---|---|---|
+| `float` | `1.5f` | Mniejsza lub równa precyzja niż `double` |
+| `double` | `1.5` | Co najmniej precyzja `float` |
+| `long double` | `1.5L` | Co najmniej precyzja `double` |
+
+Słowo „typowy” jest istotne. Standard C nie nakazuje wszystkim implementacjom używać dokładnie takiej samej liczby bitów ani identycznego formatu reprezentacji.
+
+### 6.5. Liczby zmiennoprzecinkowe nie są zwykłymi ułamkami dziesiętnymi
+
+Wartości zmiennoprzecinkowe są reprezentowane w określonym formacie binarnym lub innym formacie zgodnym z implementacją. Wiele wartości dziesiętnych nie ma dokładnej reprezentacji w systemie binarnym.
+
+Przykład:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    double value = 0.1 + 0.2;
+
+    printf("%.17f\n", value);
+
+    return 0;
+}
+```
+
+Na typowej platformie używającej arytmetyki IEEE 754 wynik może wyglądać tak:
+
+```text
+0.30000000000000004
+```
+
+Nie oznacza to automatycznie błędu kompilatora. Jest to konsekwencja ograniczonej precyzji reprezentacji liczb zmiennoprzecinkowych.
+
+**Nie porównuj bezrefleksyjnie wyników obliczeń zmiennoprzecinkowych operatorem `==`.** W wielu zastosowaniach trzeba stosować tolerancję odpowiednią do skali i charakteru obliczeń. Temat dokładności, błędów zaokrągleń i IEEE 754 zostanie rozwinięty w części dotyczącej reprezentacji danych.
+
+### 6.6. Zmiennoprzecinkowe w embedded
+
+Typy zmiennoprzecinkowe mogą być używane między innymi do:
+
+- przeliczania pomiarów z czujników;
+- obliczania temperatury, napięcia i prądu;
+- filtracji sygnałów;
+- algorytmów sterowania;
+- obliczeń fizycznych.
+
+Nie każdy mikrokontroler ma sprzętową jednostkę FPU. Na MCU bez odpowiedniego wsparcia operacje zmiennoprzecinkowe mogą być realizowane programowo i być znacznie wolniejsze.
+
+Nie oznacza to, że `float` jest zawsze złym wyborem w embedded. Decyzja zależy od wymagań dokładności, czasu wykonania, zużycia pamięci, możliwości CPU i biblioteki matematycznej.
+
+---
+
+## 7. Typ logiczny: `_Bool` i `bool`
+
+Programy często muszą przechowywać informację, czy dany warunek jest prawdziwy, czy fałszywy.
+
+Przykłady:
+
+- czy urządzenie jest gotowe;
+- czy transmisja zakończyła się powodzeniem;
+- czy przycisk jest wciśnięty;
+- czy wystąpił błąd;
+- czy czujnik został zainicjalizowany.
+
+Do tego służy typ logiczny.
+
+### 7.1. `_Bool`
+
+`_Bool` jest wbudowanym typem logicznym języka C, wprowadzonym w C99.
+
+```c
+_Bool is_ready = 1;
+_Bool has_error = 0;
+```
+
+Typ `_Bool` przechowuje wartości logiczne:
+
+- `0` oznacza fałsz;
+- `1` oznacza prawdę.
+
+Jeśli do `_Bool` przypiszesz inną wartość całkowitą niż zero, wynik konwersji będzie równy `1`.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    _Bool first = 0;
+    _Bool second = 25;
+    _Bool third = -7;
+
+    printf("first: %d\n", first);
+    printf("second: %d\n", second);
+    printf("third: %d\n", third);
+
+    return 0;
+}
+```
+
+Wynik:
+
+```text
+first: 0
+second: 1
+third: 1
+```
+
+Wartość logiczna nie zachowuje pierwotnej liczby. Informuje tylko, czy wartość była zerowa, czy niezerowa.
+
+### 7.2. `bool` z `<stdbool.h>`
+
+W standardach C99, C11 i C17 typ logiczny był zwykle używany przez nazwę `bool`, udostępnianą przez nagłówek `<stdbool.h>` jako makro odnoszące się do `_Bool`.
+
+```c
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void)
+{
+    bool is_connected = true;
+    bool is_busy = false;
+
+    printf("is_connected: %d\n", is_connected);
+    printf("is_busy: %d\n", is_busy);
+
+    return 0;
+}
+```
+
+Wynik:
+
+```text
+is_connected: 1
+is_busy: 0
+```
+
+Nagłówek `<stdbool.h>` udostępniał również nazwy `true` i `false`.
+
+### 7.3. C23 i nazwy logiczne
+
+C23 wprowadza `bool`, `true` i `false` jako słowa kluczowe języka. W kodzie przeznaczonym dla starszych standardów, takich jak C17, należy dołączyć `<stdbool.h>`, aby korzystać z wygodnych nazw `bool`, `true` i `false`.
+
+Przykład zgodny z podejściem C17:
+
+```c
+#include <stdbool.h>
+
+bool initialized = true;
+```
+
+Przy pisaniu przenośnego kodu zwracaj uwagę na wybrany standard kompilacji i wersję kompilatora.
+
+### 7.4. Wartości logiczne w warunkach
+
+W C warunki nie wymagają, aby wyrażenie miało typ `_Bool`. W kontekście warunku:
+
+- wartość równa zero oznacza fałsz;
+- wartość różna od zera oznacza prawdę.
+
+```c
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void)
+{
+    bool sensor_ready = true;
+
+    if (sensor_ready)
+    {
+        puts("Sensor is ready.");
+    }
+    else
+    {
+        puts("Sensor is not ready.");
+    }
+
+    return 0;
+}
+```
+
+Typ `bool` poprawia czytelność intencji. Zamiast przechowywać stan urządzenia jako liczbę o niejasnym znaczeniu, można użyć nazwy wyrażającej prawdę lub fałsz.
+
+---
+
+## 8. Typ `void`
+
+`void` jest specjalnym typem oznaczającym brak wartości lub brak określonego typu obiektu.
+
+Nie jest typem arytmetycznym ani skalarnym.
+
+### 8.1. Funkcja, która nie zwraca wartości
+
+Najczęstsze zastosowanie `void` to określenie, że funkcja nie zwraca wartości.
+
+```c
+#include <stdio.h>
+
+void print_startup_message(void)
+{
+    puts("Device starting...");
+}
+
+int main(void)
+{
+    print_startup_message();
+
+    return 0;
+}
+```
+
+Funkcja `print_startup_message` wykonuje zadanie, ale nie przekazuje wartości przez `return`.
+
+### 8.2. `void` w liście parametrów
+
+W deklaracji funkcji:
+
+```c
+void initialize_device(void);
+```
+
+`void` w nawiasach oznacza, że funkcja nie przyjmuje parametrów.
+
+To nie jest to samo co pominięcie listy parametrów w starym stylu deklaracji. W nowoczesnym C używaj `(void)`, jeśli funkcja nie ma parametrów.
+
+### 8.3. `void` jako typ wyniku funkcji
+
+```c
+void reset_counter(void)
+{
+    /* wykonanie operacji */
+}
+```
+
+Funkcja typu `void` może zakończyć działanie przez:
+
+```c
+return;
+```
+
+albo przez dojście do końcowej klamry.
+
+Nie może zwrócić wartości:
+
+```c
+void reset_counter(void)
+{
+    /* return 10; */ /* niepoprawne */
+}
+```
+
+### 8.4. Wskaźnik `void *`
+
+Często spotkasz również wskaźnik do `void`:
+
+```c
+void *memory;
+```
+
+`void *` jest wskaźnikiem ogólnego przeznaczenia, który może przechowywać adres obiektu. Nie oznacza to, że można bezpośrednio dereferencjonować taki wskaźnik — przed dostępem do obiektu trzeba uzyskać odpowiedni typ wskaźnika.
+
+Wskaźniki zostaną szczegółowo omówione w osobnym rozdziale.
+
+### 8.5. Czy można utworzyć zmienną typu `void`?
+
+Nie można deklarować zwykłego obiektu o typie `void`:
+
+```c
+/* void value; */ /* niepoprawne */
+```
+
+`void` nie opisuje obiektu przechowującego wartość. Jest używany w określonych konstrukcjach języka, takich jak funkcje bez wartości zwracanej i wskaźniki `void *`.
+
+---
+
+## 9. Typy arytmetyczne
+
+**Typy arytmetyczne** to typy, na których można wykonywać operacje arytmetyczne zgodnie z regułami C.
+
+Dzielą się na:
+
+1. typy całkowite;
+2. typy zmiennoprzecinkowe.
+
+### 9.1. Typy całkowite
+
+Do typów całkowitych należą między innymi:
+
+- `_Bool`;
+- `char`, `signed char`, `unsigned char`;
+- `short`, `unsigned short`;
+- `int`, `unsigned int`;
+- `long`, `unsigned long`;
+- `long long`, `unsigned long long`.
+
+Typy wyliczeniowe `enum` również należą do rodziny typów całkowitych, ale zostaną omówione później.
+
+### 9.2. Typy zmiennoprzecinkowe
+
+Do typów zmiennoprzecinkowych należą:
+
+- `float`;
+- `double`;
+- `long double`.
+
+### 9.3. Przykład typów arytmetycznych
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int count = 10;
+    float voltage = 3.3f;
+    double current = 0.125;
+
+    int next_count = count + 1;
+    float total_voltage = voltage + 1.0f;
+    double power_estimate = voltage * current;
+
+    printf("count: %d\n", count);
+    printf("next_count: %d\n", next_count);
+    printf("total_voltage: %.2f\n", (double)total_voltage);
+    printf("power_estimate: %.6f\n", power_estimate);
+
+    return 0;
+}
+```
+
+W tym przykładzie występują zarówno działania całkowitoliczbowe, jak i zmiennoprzecinkowe.
+
+Zwróć uwagę, że typy operandów wpływają na typ wyniku. Szczegółowe reguły konwersji i promocji zostaną omówione w lekcji poświęconej wyrażeniom.
+
+---
+
+## 10. Typy skalarne
+
+**Typy skalarne** to kategoria typów obejmująca:
+
+- typy arytmetyczne;
+- typy wskaźnikowe.
+
+Oznacza to, że każdy typ arytmetyczny jest skalarny, a typy wskaźnikowe również są skalarne.
+
+`void` nie jest typem skalarnym.
+
+### 10.1. Przykłady typów skalarnych
+
+```c
+int counter = 10;
+double voltage = 3.3;
+_Bool enabled = 1;
+
+int *counter_pointer = &counter;
+```
+
+W tym kodzie:
+
+- `int` jest typem arytmetycznym i skalarnym;
+- `double` jest typem arytmetycznym i skalarnym;
+- `_Bool` jest typem arytmetycznym i skalarnym;
+- `int *` jest typem wskaźnikowym i skalarnym.
+
+### 10.2. Typy skalarne a typy agregatowe
+
+Dla uporządkowania pojęć warto odróżnić typy skalarne od typów agregatowych.
+
+Typy agregatowe obejmują tablice i struktury. Unia jest typem złożonym, ale w klasyfikacji standardu C jest odrębną kategorią typów złożonych, a nie typem skalarnym.
+
+Przykładowo:
+
+```c
+int values[3] = { 10, 20, 30 };
+```
+
+`values` jest tablicą, a nie obiektem typu skalarnego.
+
+```c
+struct Sensor
+{
+    int id;
+    float value;
+};
+```
+
+`struct Sensor` jest typem strukturalnym, a nie skalarnym.
+
+Nie trzeba jeszcze znać wszystkich szczegółów tych konstrukcji. Ważne jest zapamiętanie podstawowego podziału:
+
+| Kategoria | Co obejmuje |
+|---|---|
+| Arytmetyczne | Typy całkowite i zmiennoprzecinkowe |
+| Wskaźnikowe | Wskaźniki do typów i funkcji |
+| Skalarne | Typy arytmetyczne i wskaźnikowe |
+| Tablicowe | Tablice elementów określonego typu |
+| Strukturalne | Typy `struct` |
+| Unijne | Typy `union` |
+| `void` | Specjalny typ oznaczający brak wartości |
+
+---
+
+## 11. Operator `sizeof`
+
+Operator `sizeof` pozwala określić rozmiar obiektu lub typu wyrażony w bajtach.
+
+```c
+sizeof(int)
+```
+
+Wynikiem jest wartość typu `size_t`.
+
+Do wypisywania wartości `size_t` przez `printf` należy używać specyfikatora `%zu`.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("char: %zu bytes\n", sizeof(char));
+    printf("short: %zu bytes\n", sizeof(short));
+    printf("int: %zu bytes\n", sizeof(int));
+    printf("long: %zu bytes\n", sizeof(long));
+    printf("long long: %zu bytes\n", sizeof(long long));
+    printf("float: %zu bytes\n", sizeof(float));
+    printf("double: %zu bytes\n", sizeof(double));
+    printf("long double: %zu bytes\n", sizeof(long double));
+
+    return 0;
+}
+```
+
+Przykładowy wynik na jednej z popularnych platform może wyglądać tak:
+
+```text
+char: 1 bytes
+short: 2 bytes
+int: 4 bytes
+long: 8 bytes
+long long: 8 bytes
+float: 4 bytes
+double: 8 bytes
+long double: 16 bytes
+```
+
+**To tylko przykład.** Nie kopiuj tych rozmiarów jako uniwersalnych reguł języka C.
+
+### 11.1. Dlaczego `sizeof(char)` zawsze wynosi 1?
+
+Standard C gwarantuje, że:
+
+```c
+sizeof(char) == 1
+```
+
+Nie oznacza to jednak, że `char` musi mieć dokładnie osiem bitów.
+
+W języku C bajt jest jednostką adresowalnej pamięci, a jego rozmiar bitowy określa makro `CHAR_BIT` z nagłówka `<limits.h>`.
+
+Na większości współczesnych komputerów:
+
+```text
+CHAR_BIT = 8
+```
+
+Ale standard C nie ogranicza wszystkich implementacji wyłącznie do ośmiobitowych bajtów.
+
+### 11.2. `sizeof` a rozmiar w bitach
+
+Jeżeli chcesz poznać liczbę bitów w bajcie, użyj `CHAR_BIT`.
+
+```c
+#include <limits.h>
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Bits in a byte: %d\n", CHAR_BIT);
+    printf("Bits in int object: %zu\n", sizeof(int) * CHAR_BIT);
+
+    return 0;
+}
+```
+
+Drugi wynik przedstawia liczbę bitów zajmowanych przez obiekt `int`, wyliczoną na podstawie rozmiaru w bajtach i liczby bitów w bajcie.
+
+Nie należy jednak automatycznie utożsamiać tej wartości z liczbą bitów wartościowych typu. Reprezentacja może zawierać bity dopełniające, a szczegóły zależą od implementacji.
+
+### 11.3. `sizeof` typu i obiektu
+
+Możesz użyć `sizeof` zarówno z nazwą typu, jak i z wyrażeniem:
+
+```c
+int value = 10;
+
+size_t type_size = sizeof(int);
+size_t object_size = sizeof value;
+```
+
+Nawiasy są wymagane w zapisie z nazwą typu:
+
+```c
+sizeof(int)
+```
+
+Dla wyrażenia można je pominąć:
+
+```c
+sizeof value
+```
+
+`sizeof` nie oblicza wartości zwykłego wyrażenia w typowym przypadku, ale istnieją wyjątki związane z typami o zmiennym rozmiarze (VLA), które poznasz później.
+
+---
+
+## 12. Nagłówki `<limits.h>` i `<float.h>`
+
+Standard C udostępnia nagłówki zawierające informacje o właściwościach typów.
+
+### 12.1. `<limits.h>`
+
+Nagłówek `<limits.h>` definiuje makra opisujące zakresy typów całkowitych.
+
+Przykładowe makra:
+
+| Makro | Znaczenie |
+|---|---|
+| `CHAR_BIT` | Liczba bitów w bajcie |
+| `CHAR_MIN` | Minimalna wartość zwykłego `char` |
+| `CHAR_MAX` | Maksymalna wartość zwykłego `char` |
+| `SCHAR_MIN` | Minimalna wartość `signed char` |
+| `SCHAR_MAX` | Maksymalna wartość `signed char` |
+| `UCHAR_MAX` | Maksymalna wartość `unsigned char` |
+| `SHRT_MIN` | Minimalna wartość `short` |
+| `SHRT_MAX` | Maksymalna wartość `short` |
+| `USHRT_MAX` | Maksymalna wartość `unsigned short` |
+| `INT_MIN` | Minimalna wartość `int` |
+| `INT_MAX` | Maksymalna wartość `int` |
+| `UINT_MAX` | Maksymalna wartość `unsigned int` |
+| `LONG_MIN` | Minimalna wartość `long` |
+| `LONG_MAX` | Maksymalna wartość `long` |
+| `ULONG_MAX` | Maksymalna wartość `unsigned long` |
+| `LLONG_MIN` | Minimalna wartość `long long` |
+| `LLONG_MAX` | Maksymalna wartość `long long` |
+| `ULLONG_MAX` | Maksymalna wartość `unsigned long long` |
+
+Przykład:
+
+```c
+#include <limits.h>
+#include <stdio.h>
+
+int main(void)
+{
+    printf("CHAR_BIT: %d\n", CHAR_BIT);
+    printf("INT_MIN: %d\n", INT_MIN);
+    printf("INT_MAX: %d\n", INT_MAX);
+    printf("UINT_MAX: %u\n", UINT_MAX);
+    printf("LONG_MAX: %ld\n", LONG_MAX);
+    printf("ULLONG_MAX: %llu\n", ULLONG_MAX);
+
+    return 0;
+}
+```
+
+Używaj odpowiedniego specyfikatora formatu dla typu makra. W tym przykładzie typy makr odpowiadają wskazanym typom całkowitym.
+
+### 12.2. `<float.h>`
+
+Nagłówek `<float.h>` udostępnia informacje o zakresach i precyzji typów zmiennoprzecinkowych.
+
+Przykładowe makra:
+
+| Makro | Znaczenie |
+|---|---|
+| `FLT_RADIX` | Podstawa reprezentacji wykładnika |
+| `FLT_MANT_DIG` | Liczba cyfr podstawy `FLT_RADIX` w precyzji `float` |
+| `DBL_MANT_DIG` | Liczba cyfr podstawy `FLT_RADIX` w precyzji `double` |
+| `LDBL_MANT_DIG` | Liczba cyfr podstawy `FLT_RADIX` w precyzji `long double` |
+| `FLT_DIG` | Liczba cyfr dziesiętnych precyzji `float` |
+| `DBL_DIG` | Liczba cyfr dziesiętnych precyzji `double` |
+| `LDBL_DIG` | Liczba cyfr dziesiętnych precyzji `long double` |
+| `FLT_MIN` | Najmniejsza dodatnia znormalizowana wartość `float` |
+| `FLT_MAX` | Największa skończona wartość `float` |
+| `DBL_MIN` | Najmniejsza dodatnia znormalizowana wartość `double` |
+| `DBL_MAX` | Największa skończona wartość `double` |
+| `LDBL_MIN` | Najmniejsza dodatnia znormalizowana wartość `long double` |
+| `LDBL_MAX` | Największa skończona wartość `long double` |
+
+Przykład:
+
+```c
+#include <float.h>
+#include <stdio.h>
+
+int main(void)
+{
+    printf("FLT_RADIX: %d\n", FLT_RADIX);
+    printf("FLT_DIG: %d\n", FLT_DIG);
+    printf("DBL_DIG: %d\n", DBL_DIG);
+    printf("LDBL_DIG: %d\n", LDBL_DIG);
+
+    printf("FLT_MIN: %e\n", (double)FLT_MIN);
+    printf("FLT_MAX: %e\n", (double)FLT_MAX);
+
+    return 0;
+}
+```
+
+Warto pamiętać, że `FLT_MIN` nie oznacza najmniejszej dodatniej liczby, jaką można reprezentować w każdej sytuacji. Oznacza najmniejszą dodatnią wartość znormalizowaną. W implementacjach obsługujących liczby subnormalne istnieją również mniejsze dodatnie wartości.
+
+---
+
+## 13. Przykład zbiorczy — podstawowe typy w jednym programie
+
+Poniższy program pokazuje podstawowe typy danych w praktyce.
+
+```c
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void)
+{
+    char device_letter = 'A';
+    signed char temperature_offset = -5;
+    unsigned char raw_byte = 200;
+
+    short retry_count = 3;
+    int sensor_id = 1024;
+    long total_samples = 100000L;
+    long long uptime_ticks = 9000000000LL;
+
+    float voltage = 3.3f;
+    double current = 0.125;
+    long double calibration_factor = 1.0000000001L;
+
+    bool is_initialized = true;
+
+    printf("Device letter: %c\n", device_letter);
+    printf("Temperature offset: %hhd\n", temperature_offset);
+    printf("Raw byte: %hhu\n", raw_byte);
+
+    printf("Retry count: %hd\n", retry_count);
+    printf("Sensor ID: %d\n", sensor_id);
+    printf("Total samples: %ld\n", total_samples);
+    printf("Uptime ticks: %lld\n", uptime_ticks);
+
+    printf("Voltage: %.2f\n", (double)voltage);
+    printf("Current: %.3f\n", current);
+    printf("Calibration factor: %.10Lf\n", calibration_factor);
+
+    printf("Initialized: %d\n", is_initialized);
+
+    return 0;
+}
+```
+
+### 13.1. Co pokazuje przykład?
+
+- `char` przechowuje znak;
+- `signed char` przechowuje małą wartość ze znakiem;
+- `unsigned char` przechowuje wartość bez znaku;
+- `short`, `int`, `long` i `long long` przechowują wartości całkowite;
+- `float`, `double` i `long double` przechowują wartości zmiennoprzecinkowe;
+- `bool` przechowuje wartość logiczną.
+
+W `printf` zastosowano specyfikatory dopasowane do typów argumentów. Niezgodność specyfikatora formatu z rzeczywistym typem argumentu może prowadzić do niezdefiniowanego zachowania. Zagadnienie formatowania i promocji argumentów będzie rozwijane w kolejnych lekcjach.
+
+---
+
+## 14. Dobór typów w programowaniu embedded
+
+W programowaniu mikrokontrolerów wybór typu może wpływać na poprawność komunikacji ze sprzętem, zużycie pamięci i czas wykonania.
+
+### 14.1. Licznik zdarzeń
+
+Jeśli licznik nie może przyjmować wartości ujemnych, typ bez znaku może wydawać się naturalny:
+
+```c
+unsigned int event_count = 0;
+```
+
+Trzeba jednak pamiętać, że operacje na typach bez znaku są wykonywane zgodnie z arytmetyką modulo. Przepełnienie nie zachowuje się tak samo jak przepełnienie typu ze znakiem.
+
+Nie oznacza to, że `unsigned` należy stosować zawsze dla liczników. Wybór zależy od zakresu, interfejsu i oczekiwanej semantyki.
+
+### 14.2. Odczyt bajtu z urządzenia
+
+```c
+unsigned char received_byte = 0xA5;
+```
+
+`unsigned char` jest dobrym typem do reprezentowania pojedynczej jednostki danych bajtowych. Przy pracy z protokołami należy jednak dodatkowo określić:
+
+- kolejność bajtów;
+- znaczenie poszczególnych bitów;
+- szerokość pól protokołu;
+- sposób konwersji danych do większych wartości.
+
+Sam typ `unsigned char` nie definiuje formatu całego pakietu.
+
+### 14.3. Pomiar analogowy
+
+```c
+float measured_voltage = 2.75f;
+```
+
+`float` może być wygodny do przechowywania przeliczonej wartości fizycznej. W niektórych projektach lepsza będzie arytmetyka całkowitoliczbowa, na przykład przechowywanie napięcia w miliwoltach:
+
+```c
+unsigned int voltage_millivolts = 2750U;
+```
+
+Drugi zapis może być bardziej przewidywalny i wydajny na MCU bez FPU. Z kolei obliczenia zmiennoprzecinkowe mogą być prostsze w algorytmach wymagających szerokiego zakresu i ułamków.
+
+### 14.4. Stan urządzenia
+
+```c
+#include <stdbool.h>
+
+bool communication_ready = false;
+bool fault_detected = false;
+```
+
+Wartości logiczne ułatwiają czytelne wyrażanie stanów i warunków.
+
+### 14.5. Nie zakładaj rozmiaru rejestru na podstawie typu
+
+To bardzo ważna zasada embedded.
+
+Nie zakładaj, że `int` zawsze odpowiada szerokości rejestru CPU albo peryferium. Typ `int` jest określony przez implementację C i ABI, a rejestry sprzętowe mają szerokość wynikającą z dokumentacji konkretnego MCU.
+
+Jeśli dokumentacja mówi, że rejestr ma 32 bity, należy użyć typu i mechanizmu dostępu odpowiedniego dla danego SDK lub projektu. W kolejnych rozdziałach poznasz typy o określonej szerokości oraz kwalifikatory i wskaźniki używane przy dostępie do rejestrów.
+
+---
+
+## 15. Standard C a implementacja
+
+W tej lekcji wielokrotnie pojawiała się informacja, że rozmiar lub właściwości typu zależą od implementacji. Trzeba umieć wskazać, skąd wynika dana reguła.
+
+| Zagadnienie | Co określa |
+|---|---|
+| Standard C | Dostępne typy, ich relacje, minimalne zakresy i reguły konwersji |
+| Kompilator | Obsługiwany standard, rozszerzenia i diagnostykę |
+| ABI | Między innymi rozmiary typów, sposób przekazywania argumentów i układ danych dla danej platformy |
+| Architektura CPU | Dostępne instrukcje, rejestry i możliwości sprzętowe |
+| Biblioteka standardowa | Implementacje funkcji i makr standardowej biblioteki |
+| MCU i jego dokumentacja | Szerokość rejestrów, peryferia i ograniczenia sprzętowe |
+| SDK/HAL | Typy, definicje i interfejsy udostępniane przez producenta |
+
+### 15.1. Standard nie narzuca jednego rozmiaru dla każdego typu
+
+Niepoprawne założenie:
+
+> `int` zawsze ma 32 bity, a `long` zawsze ma 64 bity.
+
+Poprawne podejście:
+
+> Standard C określa minimalne wymagania i relacje między typami. Rzeczywisty rozmiar sprawdzam dla używanej implementacji.
+
+### 15.2. Jak sprawdzić właściwości swojej platformy?
+
+Możesz napisać program diagnostyczny:
+
+```c
+#include <limits.h>
+#include <stdio.h>
+
+int main(void)
+{
+    printf("CHAR_BIT: %d\n", CHAR_BIT);
+
+    printf("sizeof(char): %zu\n", sizeof(char));
+    printf("sizeof(short): %zu\n", sizeof(short));
+    printf("sizeof(int): %zu\n", sizeof(int));
+    printf("sizeof(long): %zu\n", sizeof(long));
+    printf("sizeof(long long): %zu\n", sizeof(long long));
+
+    printf("INT_MIN: %d\n", INT_MIN);
+    printf("INT_MAX: %d\n", INT_MAX);
+
+    return 0;
+}
+```
+
+Skompiluj program tym samym toolchainem, którego używasz w projekcie. Wynik dla kompilatora hosta nie musi być taki sam jak wynik dla kompilatora cross-compile przeznaczonego dla MCU.
+
+---
+
+## 16. Najczęstsze błędy i pułapki
+
+### 16.1. Założenie, że `char` zawsze jest signed
+
+Błędne założenie:
+
+```c
+char value = -10;
+```
+
+i przekonanie, że każdy kompilator zachowa tę wartość jako ujemną.
+
+Jeżeli znakowość ma znaczenie, użyj `signed char`.
+
+### 16.2. Założenie, że `int` ma zawsze 32 bity
+
+Nie opieraj przenośnego kodu na takim założeniu. Sprawdź właściwości implementacji albo użyj typu o jawnie określonej szerokości, jeśli wymaga tego interfejs.
+
+### 16.3. Mylenie rozmiaru z zakresem
+
+`sizeof` zwraca rozmiar obiektu w bajtach. Nie jest bezpośrednio funkcją zwracającą maksymalną wartość typu.
+
+Do zakresów typów całkowitych używaj `<limits.h>`, a do właściwości typów zmiennoprzecinkowych – `<float.h>`.
+
+### 16.4. Używanie złego przyrostka literału
+
+```c
+float value = 1.25;
+```
+
+To jest poprawna deklaracja, ale literał `1.25` ma typ `double`, a następnie jego wartość jest konwertowana do `float`.
+
+Jeżeli zamierzasz zapisać literał typu `float`, użyj:
+
+```c
+float value = 1.25f;
+```
+
+### 16.5. Oczekiwanie dokładnych ułamków dziesiętnych
+
+```c
+double value = 0.1 + 0.2;
+```
+
+Nie zakładaj, że wynik będzie matematycznie identyczny z dokładną wartością `0.3`. Reprezentacja zmiennoprzecinkowa ma ograniczoną precyzję.
+
+### 16.6. Traktowanie `bool` jak dowolnej liczby
+
+`bool` służy do reprezentowania prawdy i fałszu. Przypisanie wartości niezerowej daje `true`, a nie zachowuje pierwotnej liczby.
+
+```c
+bool status = 42;
+
+/* status ma wartość true, a nie 42 */
+```
+
+### 16.7. Deklarowanie obiektu `void`
+
+```c
+/* void result; */
+```
+
+Nie można utworzyć zwykłego obiektu typu `void`. Używaj `void` w miejscach przewidzianych przez język, na przykład jako typ zwracany funkcji.
+
+### 16.8. Niezgodność typu z formatem `printf`
+
+```c
+int count = 10;
+
+/* Niepoprawny dobór specyfikatora: */
+/* printf("%f\n", count); */
+```
+
+Specyfikator `%f` oczekuje argumentu typu `double` w wywołaniu wariadycznym `printf`. Nie należy dobierać formatu na podstawie tego, jaką wartość chcemy zobaczyć, tylko na podstawie rzeczywistego typu argumentu po wymaganych promocjach.
+
+Poprawnie:
+
+```c
+printf("%d\n", count);
+```
+
+### 16.9. Używanie typu bez znaku bez zrozumienia przepełnienia
+
+Typy bez znaku wykonują arytmetykę modulo. Przykładowo zwiększenie maksymalnej wartości typu bez znaku powoduje przejście do zera.
+
+Nie oznacza to, że takie zachowanie zawsze jest błędem — może być celowo wykorzystywane. Musisz jednak rozumieć konsekwencje, szczególnie w licznikach, indeksach i obliczaniu rozmiarów.
+
+### 16.10. Traktowanie `long double` jako zawsze dokładniejszego
+
+Standard gwarantuje co najmniej precyzję `double`, ale konkretna implementacja może nie zapewniać dodatkowej precyzji. Sprawdź `<float.h>`, jeśli ma to znaczenie.
+
+---
+
+## 17. Ćwiczenia praktyczne
+
+Wykonuj zadania samodzielnie. Najpierw spróbuj przewidzieć wynik, a dopiero później uruchom program.
+
+### Ćwiczenie 1 — rozpoznawanie typów
+
+Dla każdej deklaracji określ:
+
+1. nazwę zmiennej;
+2. jej typ;
+3. czy typ jest całkowity, zmiennoprzecinkowy czy specjalny;
+4. czy należy do typów arytmetycznych.
+
+```c
+char letter = 'Z';
+unsigned int packet_count = 150U;
+long long uptime = 9000000000LL;
+float temperature = 22.5f;
+double voltage = 3.3;
+_Bool ready = 1;
+```
+
+### Ćwiczenie 2 — trzy warianty `char`
+
+Napisz program deklarujący:
+
+- `char`;
+- `signed char`;
+- `unsigned char`.
+
+Wypisz ich wartości i rozmiary. Nie zakładaj, że zwykły `char` jest ze znakiem.
+
+### Ćwiczenie 3 — rozmiary typów
+
+Napisz program wypisujący wyniki `sizeof` dla:
+
+- `char`;
+- `short`;
+- `int`;
+- `long`;
+- `long long`;
+- `float`;
+- `double`;
+- `long double`.
+
+Skompiluj go na komputerze hosta. Jeśli masz dostęp do toolchaina dla MCU, skompiluj analogiczny program również dla targetu i porównaj wyniki.
+
+### Ćwiczenie 4 — zakresy typów całkowitych
+
+Użyj `<limits.h>`, aby wypisać:
+
+- `INT_MIN`;
+- `INT_MAX`;
+- `UINT_MAX`;
+- `LONG_MIN`;
+- `LONG_MAX`;
+- `ULLONG_MAX`.
+
+Wyjaśnij, dlaczego wyniki mogą różnić się między platformami.
+
+### Ćwiczenie 5 — typy zmiennoprzecinkowe
+
+Napisz program deklarujący `float`, `double` i `long double`. Wypisz wartości z różną liczbą cyfr po przecinku.
+
+Następnie porównaj:
+
+```c
+double result = 0.1 + 0.2;
+```
+
+z wartością `0.3`. Wyjaśnij zaobserwowaną różnicę.
+
+### Ćwiczenie 6 — `_Bool` i `bool`
+
+Napisz program, który:
+
+1. deklaruje zmienną `_Bool`;
+2. deklaruje zmienną `bool` z `<stdbool.h>`;
+3. przypisuje im kolejno `0`, `1` i `25`;
+4. wypisuje wyniki.
+
+Wyjaśnij, dlaczego wartość `25` po konwersji do typu logicznego jest reprezentowana jako `1`.
+
+### Ćwiczenie 7 — `void`
+
+Napisz funkcję:
+
+```c
+void show_message(void);
+```
+
+Niech wypisuje komunikat. Wywołaj ją z `main`.
+
+Wyjaśnij znaczenie obu wystąpień `void`.
+
+### Ćwiczenie 8 — klasyfikacja typów
+
+Przyporządkuj poniższe typy do kategorii: arytmetyczne, skalarne, wskaźnikowe lub `void`.
+
+- `int`;
+- `float`;
+- `_Bool`;
+- `unsigned char`;
+- `int *`;
+- `void`;
+- `double`.
+
+Zwróć uwagę, że typy arytmetyczne są jednocześnie skalarne.
+
+### Ćwiczenie 9 — diagnostyka platformy
+
+Przygotuj program, który wypisze:
+
+- `CHAR_BIT`;
+- rozmiar podstawowych typów;
+- zakres `int`;
+- zakres `long`;
+- precyzję `float`, `double` i `long double` na podstawie `<float.h>`.
+
+Zapisz wyniki i nazwę użytego kompilatora oraz targetu.
+
+### Ćwiczenie 10 — wybór typu
+
+Dobierz typ do każdej sytuacji i uzasadnij decyzję:
+
+1. liczba wykrytych pakietów;
+2. ujemna korekta temperatury;
+3. surowy bajt odebrany przez UART;
+4. napięcie po przeliczeniu pomiaru ADC;
+5. flaga informująca o gotowości urządzenia;
+6. licznik czasu o dużym zakresie.
+
+Nie wystarczy podać samego typu. Wyjaśnij, jakie właściwości wartości wpłynęły na wybór.
+
+---
+
+## 18. Mini-projekt — diagnostyka typów platformy
+
+### Cel
+
+Przygotuj mały program diagnostyczny, który pokaże podstawowe właściwości typów danych w środowisku, w którym został skompilowany.
+
+### Wymagania
+
+Program powinien:
+
+1. dołączać `<stdio.h>`, `<limits.h>` i `<float.h>`;
+2. wypisywać liczbę bitów w bajcie;
+3. wypisywać rozmiary podstawowych typów całkowitych i zmiennoprzecinkowych;
+4. wypisywać minimalną i maksymalną wartość `int`;
+5. wypisywać maksymalną wartość `unsigned int`;
+6. wypisywać podstawowe informacje o precyzji typów zmiennoprzecinkowych;
+7. kończyć działanie statusem sukcesu.
+
+### Przykładowe rozwiązanie
+
+```c
+#include <float.h>
+#include <limits.h>
+#include <stdio.h>
+
+/*
+ * Program pokazuje właściwości podstawowych typów
+ * w implementacji, dla której został skompilowany.
+ */
+
+int main(void)
+{
+    puts("=== C TYPE DIAGNOSTICS ===");
+
+    printf("Bits in byte: %d\n", CHAR_BIT);
+
+    puts("\nInteger type sizes:");
+    printf("char: %zu\n", sizeof(char));
+    printf("short: %zu\n", sizeof(short));
+    printf("int: %zu\n", sizeof(int));
+    printf("long: %zu\n", sizeof(long));
+    printf("long long: %zu\n", sizeof(long long));
+
+    puts("\nFloating-point type sizes:");
+    printf("float: %zu\n", sizeof(float));
+    printf("double: %zu\n", sizeof(double));
+    printf("long double: %zu\n", sizeof(long double));
+
+    puts("\nInteger limits:");
+    printf("INT_MIN: %d\n", INT_MIN);
+    printf("INT_MAX: %d\n", INT_MAX);
+    printf("UINT_MAX: %u\n", UINT_MAX);
+
+    puts("\nFloating-point precision:");
+    printf("FLT_DIG: %d\n", FLT_DIG);
+    printf("DBL_DIG: %d\n", DBL_DIG);
+    printf("LDBL_DIG: %d\n", LDBL_DIG);
+
+    return 0;
+}
+```
+
+### Co należy zaobserwować?
+
+Wynik programu opisuje konkretną implementację, dla której został skompilowany. Jeżeli skompilujesz go innym kompilatorem lub dla innej architektury, część wyników może być inna.
+
+Nie traktuj wyniku z komputera jako dokumentacji każdego mikrokontrolera.
+
+---
+
+## 19. Pytania kontrolne
+
+Spróbuj odpowiedzieć bez zaglądania do wcześniejszych sekcji.
+
+1. Czym jest typ danych?
+2. Dlaczego C wymaga określenia typu obiektu?
+3. Czym różni się `char` od `signed char`?
+4. Czy zwykły `char` zawsze jest typem ze znakiem?
+5. Do czego służy `unsigned char`?
+6. Jakie są podstawowe typy całkowite w C?
+7. Czy `long` musi być większy od `int`?
+8. Czy `int` zawsze ma 32 bity?
+9. Co oznacza wariant `unsigned`?
+10. Czym różnią się `float`, `double` i `long double`?
+11. Jaki typ ma literał `3.14`?
+12. Co oznacza przyrostek `f` w literałach zmiennoprzecinkowych?
+13. Dlaczego `0.1 + 0.2` może nie dać dokładnie `0.3`?
+14. Czym jest `_Bool`?
+15. Skąd w standardach C17 i wcześniejszych bierze się wygodna nazwa `bool`?
+16. Co oznacza przypisanie wartości `25` do `_Bool`?
+17. Do czego służy `void` jako typ wyniku funkcji?
+18. Czy można utworzyć zwykły obiekt typu `void`?
+19. Jakie typy należą do typów arytmetycznych?
+20. Jakie typy należą do typów skalarnych?
+21. Czy `void` jest typem skalarnym?
+22. Co zwraca operator `sizeof`?
+23. Dlaczego `sizeof(char)` zawsze wynosi `1`?
+24. Czy bajt w C musi mieć dokładnie 8 bitów?
+25. Do czego służy `<limits.h>`?
+26. Do czego służy `<float.h>`?
+27. Dlaczego nie należy zakładać, że `long` ma 64 bity?
+28. Dlaczego rozmiary typów mogą różnić się między komputerem a targetem MCU?
+
+### Odpowiedzi kontrolne
+
+1. Typ określa interpretację wartości, zakres, dozwolone operacje i właściwości obiektu.
+2. Kompilator musi znać właściwości obiektu, aby sprawdzać operacje i generować kod.
+3. `char` ma znakowość zależną od implementacji, a `signed char` jest zawsze typem ze znakiem.
+4. Nie.
+5. Do przechowywania wartości bajtowych i nieujemnych wartości całkowitych; jest też typem używanym przy dostępie do reprezentacji obiektów.
+6. `_Bool`, typy `char`, `short`, `int`, `long` i `long long` wraz z odpowiednimi wariantami.
+7. Nie musi być większy; może mieć taki sam rozmiar, ale standard gwarantuje odpowiednie relacje zakresów.
+8. Nie.
+9. Typ nie reprezentuje wartości ujemnych, a jego arytmetyka jest wykonywana modulo.
+10. Zapewniają różne minimalne wymagania dotyczące precyzji i zakresu; szczegóły zależą od implementacji.
+11. `double`.
+12. Wskazuje literał typu `float`.
+13. Niektórych ułamków dziesiętnych nie da się dokładnie przedstawić w reprezentacji zmiennoprzecinkowej.
+14. Wbudowany typ logiczny przechowujący `0` lub `1`.
+15. W C99, C11 i C17 nazwa `bool` jest udostępniana przez `<stdbool.h>`.
+16. Wartość zostaje przekonwertowana na `1`, ponieważ jest niezerowa.
+17. Oznacza, że funkcja nie zwraca wartości.
+18. Nie.
+19. Typy całkowite i zmiennoprzecinkowe.
+20. Typy arytmetyczne i wskaźnikowe.
+21. Nie.
+22. Rozmiar typu lub obiektu w bajtach, jako wartość typu `size_t`.
+23. Ponieważ bajt jest jednostką adresowalnej pamięci w modelu C, a `sizeof` wyraża rozmiar w takich jednostkach.
+24. Nie; liczbę bitów w bajcie określa `CHAR_BIT`.
+25. Do poznawania zakresów typów całkowitych i liczby bitów w bajcie.
+26. Do poznawania zakresów i precyzji typów zmiennoprzecinkowych.
+27. Ponieważ rozmiar zależy od implementacji i ABI.
+28. Ponieważ używane są inne implementacje, ABI, architektury i toolchainy.
+
+---
+
+## 20. Najważniejsze pojęcia do zapamiętania
+
+| Pojęcie | Znaczenie |
+|---|---|
+| Typ danych | Określa interpretację wartości, zakres i dozwolone operacje |
+| Typ całkowity | Typ reprezentujący wartości całkowite |
+| Typ zmiennoprzecinkowy | Typ reprezentujący wartości z częścią ułamkową |
+| `char` | Podstawowy typ znakowy o znakowości zależnej od implementacji |
+| `signed char` | Typ znakowy ze znakiem |
+| `unsigned char` | Typ znakowy bez znaku, przydatny między innymi do danych bajtowych |
+| `short` | Podstawowy typ całkowity o wymaganym minimalnym zakresie |
+| `int` | Podstawowy typ całkowity |
+| `long` | Typ całkowity o zakresie co najmniej takim jak `int` |
+| `long long` | Typ całkowity o szerszym minimalnym zakresie |
+| `float` | Typ zmiennoprzecinkowy |
+| `double` | Typ zmiennoprzecinkowy o co najmniej precyzji `float` |
+| `long double` | Typ zmiennoprzecinkowy o co najmniej precyzji `double` |
+| `_Bool` | Wbudowany typ logiczny |
+| `bool` | Wygodna nazwa typu logicznego; w C17 udostępniana przez `<stdbool.h>` |
+| `void` | Typ oznaczający brak wartości |
+| Typ arytmetyczny | Typ całkowity lub zmiennoprzecinkowy |
+| Typ skalarny | Typ arytmetyczny lub wskaźnikowy |
+| `sizeof` | Operator zwracający rozmiar w bajtach |
+| `size_t` | Typ wyniku operatora `sizeof` |
+| `CHAR_BIT` | Liczba bitów w bajcie |
+| `<limits.h>` | Nagłówek z zakresami typów całkowitych |
+| `<float.h>` | Nagłówek z właściwościami typów zmiennoprzecinkowych |
+| ABI | Zestaw reguł określających między innymi reprezentację i przekazywanie danych na platformie |
+
+---
+
+## 21. Checklista ukończenia lekcji
+
+Przed przejściem dalej sprawdź, czy potrafisz:
+
+- [ ] Wyjaśnić, czym jest typ danych.
+- [ ] Rozróżnić typ całkowity od zmiennoprzecinkowego.
+- [ ] Wyjaśnić różnicę między `char`, `signed char` i `unsigned char`.
+- [ ] Wyjaśnić, dlaczego znakowość `char` zależy od implementacji.
+- [ ] Rozpoznać typy `short`, `int`, `long` i `long long`.
+- [ ] Wyjaśnić różnicę między typem ze znakiem i bez znaku.
+- [ ] Rozpoznać przyrostki literałów całkowitych.
+- [ ] Rozróżnić `float`, `double` i `long double`.
+- [ ] Wyjaśnić, dlaczego obliczenia zmiennoprzecinkowe mogą być niedokładne.
+- [ ] Użyć `_Bool` oraz `bool`.
+- [ ] Wyjaśnić, co oznacza `void`.
+- [ ] Wskazać typy arytmetyczne.
+- [ ] Wskazać typy skalarne.
+- [ ] Użyć `sizeof` i poprawnie wypisać jego wynik przez `%zu`.
+- [ ] Wyjaśnić, dlaczego `sizeof(char)` wynosi `1`.
+- [ ] Odczytać zakresy typów przez `<limits.h>`.
+- [ ] Odczytać właściwości typów zmiennoprzecinkowych przez `<float.h>`.
+- [ ] Wyjaśnić, dlaczego rozmiar typu zależy od implementacji.
+- [ ] Dobrać typ do prostej sytuacji embedded.
+- [ ] Skompilować i uruchomić program diagnostyczny.
+
+Jeżeli nie potrafisz jeszcze wykonać któregoś punktu, wróć do odpowiedniej sekcji i powtórz przykłady.
+
+---
+
+## 22. Co dalej?
+
+W tej lekcji poznałeś podstawowe typy wbudowane języka C i dowiedziałeś się, że ich rozmiary oraz zakresy nie zawsze są identyczne na wszystkich platformach.
+
+Następny temat to:
+
+**2.2. Modyfikatory typów i typy o określonej szerokości**
+
+W kolejnej lekcji rozwiniesz między innymi:
+
+- `signed` i `unsigned`;
+- `short` i `long` jako modyfikatory typów całkowitych;
+- typy `int8_t`, `uint8_t`, `int16_t`, `uint16_t`, `int32_t`, `uint32_t` i typy 64-bitowe;
+- typy `int_leastN_t` i `int_fastN_t`;
+- typy `intptr_t` i `uintptr_t`;
+- typy `size_t` i `ptrdiff_t`;
+- dobór typów do rejestrów, protokołów i formatów danych;
+- przenośność typów w projektach embedded.
+
+To naturalna kontynuacja: najpierw poznajesz podstawowe typy języka, a następnie uczysz się świadomie wybierać typ o wymaganej szerokości i zakresie.
+
+---
+
+## 23. Końcowe podsumowanie
+
+Podstawowe typy danych w C dzielą się na kilka grup. Typy całkowite służą do przechowywania wartości całkowitych, typy zmiennoprzecinkowe do przybliżonego reprezentowania wartości ułamkowych, `_Bool` do wartości logicznych, a `void` do oznaczania braku wartości.
+
+Najważniejsze zasady:
+
+1. `char`, `signed char` i `unsigned char` nie są zamiennymi nazwami tego samego typu.
+2. Znakowość zwykłego `char` zależy od implementacji.
+3. `short`, `int`, `long` i `long long` mają określone minimalne wymagania, ale nie jeden uniwersalny rozmiar.
+4. `float`, `double` i `long double` mogą różnić się zakresem i precyzją zależnie od implementacji.
+5. `bool` w kodzie C17 pochodzi z `<stdbool.h>`, a `_Bool` jest typem wbudowanym.
+6. `void` oznacza brak wartości i nie jest typem skalarnym.
+7. Typy arytmetyczne obejmują typy całkowite i zmiennoprzecinkowe.
+8. Typy skalarne obejmują typy arytmetyczne i wskaźnikowe.
+9. `sizeof` podaje rozmiar w bajtach, a `CHAR_BIT` określa liczbę bitów w bajcie.
+10. Właściwości typów sprawdzaj dla rzeczywistego toolchaina i targetu, na którym ma działać program.
+
+**Lekcja 2.1 jest ukończona, gdy potrafisz nie tylko wymienić podstawowe typy C, ale również wyjaśnić ich przeznaczenie, ograniczenia i zależność od konkretnej implementacji.**
