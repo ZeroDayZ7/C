@@ -146,7 +146,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Kiedy typ o konkretnej szerokości jest wymagany?
 - Typy do rejestrów i protokołów.
 
-### 2.4. Rozmiary i wyrównanie `[ISTNIEJE]`
+### 2.4. Rozmiary i wyrównanie
 
 - Operator `sizeof`.
 - `sizeof` typu i obiektu.
@@ -12999,3 +12999,3576 @@ Jeżeli któryś punkt nadal sprawia trudność, wróć do odpowiedniej sekcji i
 
 W kolejnej lekcji przejdziemy do **2.3. Stałe, literały i zapis wartości**. Poznasz dokładniej stałe całkowite i zmiennoprzecinkowe, znaki, sekwencje escape, sufiksy, makra stałych oraz zasady zapisu wartości w kodzie C.
 
+
+# 2.3. Typy o jawnej szerokości
+
+## Cel lekcji
+
+Po ukończeniu tej lekcji powinieneś umieć:
+
+- wyjaśnić, dlaczego podstawowe typy całkowite C nie gwarantują jednej szerokości na każdej platformie;
+- korzystać z nagłówka `<stdint.h>`;
+- rozróżniać typy dokładnej szerokości, typy co najmniej określonej szerokości i typy najszybsze;
+- poprawnie stosować `int8_t`, `uint8_t`, `int16_t`, `uint16_t`, `int32_t`, `uint32_t`, `int64_t` i `uint64_t`;
+- rozumieć, dlaczego typy dokładnej szerokości są opcjonalne;
+- korzystać z `intptr_t`, `uintptr_t`, `intmax_t` i `uintmax_t`;
+- dobrać typ do danych, protokołu, rejestru sprzętowego i ograniczeń MCU;
+- odróżniać szerokość typu od rozmiaru obiektu, zakresu wartości i kolejności bajtów;
+- unikać błędów związanych z promocjami całkowitoliczbowymi, konwersjami i przesunięciami bitowymi;
+- rozumieć, dlaczego typ o jawnej szerokości nie rozwiązuje automatycznie problemów endianowości, wyrównania, atomowości ani dostępu do sprzętu;
+- określać, które wymagania pochodzą ze standardu C, a które z ABI, kompilatora, MCU, SDK i dokumentacji płytki.
+
+W poprzedniej lekcji poznaliśmy modyfikatory `signed`, `unsigned`, `short` i `long`. Dowiedzieliśmy się również, że nazwy `int` i `long` nie oznaczają wszędzie tej samej liczby bitów. W tej lekcji przejdziemy do typów, których nazwy wyrażają wymagania dotyczące szerokości.
+
+W kodzie systemowym i embedded bardzo często nie wystarczy powiedzieć „potrzebuję liczby całkowitej”. Trzeba określić, czy pole ma mieć dokładnie 8, 16, 32 czy 64 bity. Ma to znaczenie przy komunikacji, zapisie danych, obsłudze rejestrów, obliczeniach na bitach i współpracy różnych urządzeń.
+
+---
+
+## 1. Dlaczego potrzebujemy typów o jawnej szerokości?
+
+Rozważmy deklarację:
+
+```c
+unsigned int packet_length;
+```
+
+Wiemy, że `packet_length` jest liczbą całkowitą bez znaku. Nie wiemy jednak, czy `unsigned int` ma 16, 32 czy więcej bitów na konkretnej implementacji.
+
+Podobny problem dotyczy `long`:
+
+```c
+unsigned long timestamp;
+```
+
+Na jednej platformie `unsigned long` może mieć 32 bity, a na innej 64 bity. Sama nazwa typu nie definiuje więc przenośnego formatu danych o określonej liczbie bitów.
+
+Wyobraź sobie, że tworzysz protokół komunikacyjny. Dokumentacja protokołu mówi:
+
+> Pole `sequence_number` ma dokładnie 16 bitów i jest zapisane jako liczba bez znaku.
+
+Deklaracja `unsigned int` nie wyraża tego wymagania wystarczająco precyzyjnie. Potrzebujesz typu, którego nazwa i gwarancje odpowiadają formatowi protokołu.
+
+Do tego służą typy z `<stdint.h>`.
+
+```c
+#include <stdint.h>
+
+uint16_t sequence_number;
+```
+
+Nazwa `uint16_t` oznacza typ całkowity bez znaku o dokładnie 16 bitach, jeśli implementacja udostępnia taki typ.
+
+### 1.1. Cztery właściwości, których nie należy mylić
+
+Przy pracy z typami o jawnej szerokości rozróżniaj:
+
+1. **Szerokość typu** – liczba bitów określona przez nazwę rodziny typu.
+2. **Zakres wartości** – wartości, które można reprezentować.
+3. **Rozmiar obiektu** – wynik operatora `sizeof`, wyrażony w bajtach C.
+4. **Kodowanie danych** – sposób rozmieszczenia bajtów w pamięci, pliku lub transmisji.
+
+Przykładowo `uint32_t` ma dokładnie 32 bity, jeżeli jest dostępny. Nie oznacza to jednak, że cztery bajty można bezwarunkowo wysłać wprost przez interfejs i otrzymać identyczny format na każdym urządzeniu. Nadal trzeba ustalić kolejność bajtów i sposób kodowania.
+
+### 1.2. Typ nie jest protokołem
+
+Typ C opisuje obiekt w programie. Protokół opisuje sekwencję bitów lub bajtów przesyłanych między systemami.
+
+Typ `uint16_t` jest dobrym sposobem reprezentowania wartości 16-bitowej w programie, ale nie określa sam z siebie:
+
+- czy najpierw przesyłany jest starszy, czy młodszy bajt;
+- czy wartość jest kodowana w big-endian, czy little-endian;
+- czy pole występuje w konkretnym miejscu ramki;
+- czy przed odczytem trzeba zweryfikować długość bufora;
+- czy wartość jest zwykłą liczbą, maską bitową czy zestawem flag.
+
+Te elementy musi określać format danych.
+
+---
+
+## 2. Nagłówek `<stdint.h>`
+
+Typy o jawnej szerokości są deklarowane w standardowym nagłówku:
+
+```c
+#include <stdint.h>
+```
+
+Nagłówek ten udostępnia kilka rodzin typów całkowitych:
+
+- typy dokładnej szerokości;
+- typy o co najmniej określonej szerokości;
+- typy najszybsze;
+- typy całkowite o maksymalnej szerokości;
+- typy całkowite przeznaczone do przechowywania konwersji wskaźników, jeśli implementacja je obsługuje;
+- makra do tworzenia stałych o odpowiednich typach;
+- makra opisujące maksymalne wartości dostępnych typów.
+
+Przykład:
+
+```c
+#include <stdint.h>
+
+int8_t signed_value = -10;
+uint8_t byte_value = 250U;
+
+int16_t temperature_delta = -120;
+uint16_t adc_result = 4095U;
+
+int32_t position = -100000;
+uint32_t packet_count = 100000U;
+
+int64_t timestamp = 1234567890123LL;
+uint64_t total_ticks = 9000000000000ULL;
+```
+
+Kod jasno pokazuje, jak szerokich typów oczekuje program.
+
+### 2.1. Czy `<stdint.h>` jest częścią standardowej biblioteki?
+
+Tak. `<stdint.h>` jest standardowym nagłówkiem języka C od C99. Współczesne kompilatory C zazwyczaj udostępniają go zarówno dla komputerów, jak i popularnych architektur mikrokontrolerów.
+
+Nie oznacza to jednak, że każda nazwa typu musi być zdefiniowana. Część typów jest opcjonalna, ponieważ nie każda architektura musi mieć odpowiedni typ całkowity.
+
+### 2.2. Nie twórz własnych odpowiedników bez potrzeby
+
+W starszych projektach można spotkać własne aliasy:
+
+```c
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+```
+
+Takie deklaracje nie gwarantują, że `u32` ma dokładnie 32 bity. Ich znaczenie zależy od rozmiarów typów podstawowych na danej platformie.
+
+Jeżeli standardowy typ jest dostępny, preferuj:
+
+```c
+#include <stdint.h>
+
+uint8_t value8;
+uint16_t value16;
+uint32_t value32;
+```
+
+Własne aliasy mogą być uzasadnione, gdy wymagają tego konwencje projektu lub API, ale ich definicje powinny opierać się na zweryfikowanych typach i jawnych wymaganiach platformy.
+
+---
+
+## 3. Typy dokładnej szerokości
+
+Typy dokładnej szerokości mają nazwy postaci:
+
+```text
+intN_t
+uintN_t
+```
+
+`N` oznacza liczbę bitów. Przykładowo `uint16_t` to typ całkowity bez znaku o dokładnie 16 bitach.
+
+### 3.1. Dostępne standardowe nazwy
+
+| Typ ze znakiem | Typ bez znaku | Szerokość |
+|---|---|---:|
+| `int8_t` | `uint8_t` | 8 bitów |
+| `int16_t` | `uint16_t` | 16 bitów |
+| `int32_t` | `uint32_t` | 32 bity |
+| `int64_t` | `uint64_t` | 64 bity |
+
+Ważne: nazwy te są opcjonalne. Implementacja definiuje dany typ, jeśli ma typ całkowity o wymaganej szerokości i bez bitów dopełniających.
+
+Nie zakładaj, że każdy możliwy kompilator C na każdej architekturze musi udostępnić wszystkie osiem nazw.
+
+### 3.2. `int8_t` i `uint8_t`
+
+`int8_t` jest typem całkowitym ze znakiem o dokładnie 8 bitach. Jego zakres wynosi:
+
+\[
+-128 \ldots 127
+\]
+
+`uint8_t` jest typem całkowitym bez znaku o dokładnie 8 bitach. Jego zakres wynosi:
+
+\[
+0 \ldots 255
+\]
+
+Przykład:
+
+```c
+#include <stdint.h>
+
+int8_t temperature_delta = -12;
+uint8_t status_byte = 0xA5U;
+```
+
+Typ `uint8_t` jest często używany do reprezentowania bajtu protokołu, pola danych, surowej wartości czujnika lub elementu bufora.
+
+**Uwaga dotycząca bajtu:** `uint8_t` oznacza dokładnie 8 bitów. Bajt C ma natomiast `CHAR_BIT` bitów. Na typowych platformach `CHAR_BIT` wynosi 8, ale standard nie wymaga tego dla każdej implementacji. Jeżeli istnieje `uint8_t`, implementacja ma odpowiedni typ 8-bitowy, ale nie należy z tego robić ogólnego założenia o wszystkich możliwych platformach i wszystkich typach obiektów.
+
+### 3.3. `int16_t` i `uint16_t`
+
+`int16_t` ma zakres:
+
+\[
+-32768 \ldots 32767
+\]
+
+`uint16_t` ma zakres:
+
+\[
+0 \ldots 65535
+\]
+
+Przykład:
+
+```c
+#include <stdint.h>
+
+int16_t temperature_centi_c = -125;
+uint16_t adc_sample = 4095U;
+```
+
+Typy 16-bitowe często pojawiają się w:
+
+- danych z czujników;
+- wartościach ADC;
+- licznikach timerów;
+- polach protokołów;
+- tablicach próbek;
+- formatach plików i pamięci trwałej.
+
+To, że dany peryferyjny ADC ma 12 bitów, nie oznacza, że w C musi być przechowywany w typie 12-bitowym. Typ `uint16_t` jest naturalnym kontenerem dla wartości z zakresu 0–4095, jeśli jest dostępny.
+
+### 3.4. `int32_t` i `uint32_t`
+
+`int32_t` ma zakres:
+
+\[
+-2147483648 \ldots 2147483647
+\]
+
+`uint32_t` ma zakres:
+
+\[
+0 \ldots 4294967295
+\]
+
+Przykład:
+
+```c
+#include <stdint.h>
+
+int32_t position_error = -250000;
+uint32_t elapsed_ms = 120000U;
+```
+
+Typy 32-bitowe są często stosowane w:
+
+- licznikach;
+- znacznikach czasu;
+- identyfikatorach;
+- polach nagłówków protokołów;
+- maskach bitowych;
+- rejestrach 32-bitowych;
+- obliczeniach, których zakres przekracza możliwości 16-bitowego typu.
+
+Nie należy zakładać, że `uint32_t` jest zawsze aliasem `unsigned int`. Na danej implementacji może być zdefiniowany jako inny typ podstawowy o odpowiednich właściwościach.
+
+### 3.5. `int64_t` i `uint64_t`
+
+`int64_t` ma zakres:
+
+\[
+-9223372036854775808 \ldots 9223372036854775807
+\]
+
+`uint64_t` ma zakres:
+
+\[
+0 \ldots 18446744073709551615
+\]
+
+Przykład:
+
+```c
+#include <stdint.h>
+
+int64_t time_offset = -5000000000LL;
+uint64_t total_bytes = 1000000000000ULL;
+```
+
+Typy 64-bitowe są przydatne dla:
+
+- dużych liczników;
+- czasu o dużym zakresie;
+- liczników energii lub impulsów;
+- dużych identyfikatorów;
+- obliczeń wymagających szerokiego zakresu;
+- formatów danych, które jawnie definiują pola 64-bitowe.
+
+Na małym MCU operacje 64-bitowe mogą być wolniejsze niż 8-, 16- lub 32-bitowe. Procesor może nie mieć natywnego 64-bitowego toru arytmetycznego, więc kompilator może realizować takie działania za pomocą kilku instrukcji lub funkcji pomocniczych.
+
+Nie jest to powód, aby unikać `int64_t` zawsze i wszędzie. Jeśli zakres danych tego wymaga, poprawność ma pierwszeństwo przed nieuzasadnioną optymalizacją.
+
+---
+
+## 4. Typy dokładnej szerokości są opcjonalne
+
+To jedna z najważniejszych zasad tej lekcji.
+
+Standard C nie wymaga, aby każda implementacja miała wszystkie typy `intN_t` i `uintN_t`. Typ dokładnej szerokości może zostać udostępniony, jeśli implementacja ma odpowiedni typ całkowity o dokładnie wymaganej szerokości i bez bitów dopełniających.
+
+Dlaczego taki warunek istnieje?
+
+C może działać na bardzo różnych architekturach. Nie każda architektura musi mieć naturalny typ 8-, 16-, 32- lub 64-bitowy o właściwościach wymaganych dla danego typu dokładnej szerokości.
+
+### 4.1. Co zrobić, gdy `uint32_t` nie istnieje?
+
+Najpierw odpowiedz na pytanie, czego naprawdę potrzebuje program.
+
+Jeśli wymagana jest **dokładnie 32-bitowa wartość**, brak `uint32_t` oznacza, że implementacja nie oferuje standardowego typu spełniającego to wymaganie. Projekt może wtedy:
+
+- wymagać innej platformy;
+- użyć rozszerzenia kompilatora, jeśli jest to świadoma decyzja;
+- zastosować własną reprezentację z tablicy bajtów;
+- zmienić format danych, jeśli specyfikacja na to pozwala.
+
+Jeśli wystarczy **co najmniej 32 bitów**, można rozważyć `uint_least32_t`.
+
+Nie zastępuj automatycznie `uint32_t` przez `unsigned long`. Taka zamiana może zmienić szerokość i format danych.
+
+### 4.2. Warunkowa kompilacja
+
+Makra takie jak `UINT32_MAX` są dostępne wtedy, gdy odpowiedni typ jest zdefiniowany.
+
+```c
+#include <stdint.h>
+
+#ifdef UINT32_MAX
+
+typedef uint32_t protocol_word_t;
+
+#else
+
+#error "Ta implementacja nie udostepnia uint32_t"
+
+#endif
+```
+
+Ten kod wyraża wymaganie projektu: bez `uint32_t` kompilacja ma się zakończyć błędem.
+
+To często lepsze niż ciche użycie typu o innej szerokości.
+
+### 4.3. Testowanie dostępności typów
+
+Możesz przygotować mały program diagnostyczny:
+
+```c
+#include <stdio.h>
+#include <stdint.h>
+
+int main(void)
+{
+#ifdef UINT8_MAX
+    puts("uint8_t: dostepny");
+#else
+    puts("uint8_t: niedostepny");
+#endif
+
+#ifdef UINT16_MAX
+    puts("uint16_t: dostepny");
+#else
+    puts("uint16_t: niedostepny");
+#endif
+
+#ifdef UINT32_MAX
+    puts("uint32_t: dostepny");
+#else
+    puts("uint32_t: niedostepny");
+#endif
+
+#ifdef UINT64_MAX
+    puts("uint64_t: dostepny");
+#else
+    puts("uint64_t: niedostepny");
+#endif
+
+    return 0;
+}
+```
+
+Nie sprawdzamy nazw typedef bezpośrednio za pomocą `#ifdef`, ponieważ nazwy typów nie są makrami preprocesora. Sprawdzamy odpowiednie makra limitów, które są definiowane razem z dostępnymi typami.
+
+---
+
+## 5. Typy `least` – co najmniej określona szerokość
+
+Czasami nie potrzebujesz dokładnie 16 bitów. Potrzebujesz typu, który na pewno pomieści zakres wymagany dla co najmniej 16 bitów.
+
+Do tego służą typy z rodziny `least`.
+
+Przykłady:
+
+```c
+#include <stdint.h>
+
+int_least8_t signed_value;
+uint_least8_t unsigned_value;
+
+int_least16_t sensor_value;
+uint_least16_t sample_count;
+
+int_least32_t position;
+uint_least32_t packet_count;
+
+int_least64_t timestamp;
+uint_least64_t total_ticks;
+```
+
+### 5.1. Co oznacza `least`?
+
+`uint_least16_t` oznacza typ bez znaku o szerokości co najmniej 16 bitów. Implementacja może wybrać typ szerszy, jeśli nie ma odpowiedniego typu dokładnie 16-bitowego.
+
+W przeciwieństwie do `uint16_t`, typ `uint_least16_t` nie obiecuje dokładnie 16 bitów.
+
+### 5.2. Kiedy stosować `least`?
+
+Używaj typów `least`, gdy:
+
+- potrzebujesz gwarantowanego minimalnego zakresu;
+- dokładna szerokość nie jest częścią formatu danych;
+- chcesz zwiększyć przenośność na nietypowe implementacje;
+- nie możesz polegać na dostępności typu dokładnej szerokości.
+
+Przykład:
+
+```c
+#include <stdint.h>
+
+uint_least16_t retry_count = 0U;
+```
+
+Jeżeli licznik ma tylko przechowywać wartości od 0 do co najmniej 65535, a jego fizyczny rozmiar nie jest częścią interfejsu, `uint_least16_t` może być właściwym wyborem.
+
+### 5.3. `least` nie oznacza „najmniej pamięci w każdej sytuacji”
+
+Nazwa wskazuje rodzinę typów o co najmniej wymaganej szerokości. Nie jest to gwarancja, że wybrany typ będzie zawsze zajmował najmniej bajtów w każdym kontekście ani że będzie najszybszy.
+
+Sprawdź rzeczywisty typ i jego właściwości na docelowej implementacji.
+
+---
+
+## 6. Typy `fast` – warianty wybierane z myślą o szybkości
+
+Rodzina `fast` obejmuje typy takie jak:
+
+```c
+#include <stdint.h>
+
+int_fast8_t signed_fast;
+uint_fast8_t unsigned_fast;
+
+int_fast16_t fast_counter;
+uint_fast16_t fast_sample;
+
+int_fast32_t fast_position;
+uint_fast32_t fast_ticks;
+
+int_fast64_t fast_total;
+uint_fast64_t fast_total_unsigned;
+```
+
+### 6.1. Co oznacza `fast`?
+
+Typ `uint_fast16_t` ma co najmniej 16 bitów, a jego rzeczywista definicja jest wybierana przez implementację jako wariant szybki dla typowych operacji.
+
+Na 32-bitowym MCU implementacja może wybrać typ 32-bitowy dla `uint_fast16_t`, ponieważ operacje na 32-bitowych rejestrach mogą być bardziej naturalne lub efektywne niż operacje na 16 bitach.
+
+To nie jest jednak gwarancja, że ten typ będzie najszybszy w każdym wyrażeniu, na każdym procesorze i przy każdej optymalizacji.
+
+### 6.2. Przykład
+
+```c
+#include <stdint.h>
+
+uint_fast16_t loop_counter = 0U;
+```
+
+Jeżeli `loop_counter` jest używany intensywnie w obliczeniach, a jego zakres wymaga co najmniej 16 bitów, typ `uint_fast16_t` pozostawia implementacji wybór odpowiedniego wariantu.
+
+Jeśli jednak obiekt jest elementem struktury przesyłanej przez sieć albo ma dokładnie zajmować dwa bajty, `uint_fast16_t` nie jest odpowiednim typem formatu.
+
+### 6.3. Czy `fast` zawsze jest lepszy?
+
+Nie.
+
+Większy typ może:
+
+- zwiększyć rozmiar struktury;
+- zwiększyć zużycie pamięci w tablicy;
+- zwiększyć ilość danych kopiowanych;
+- zmienić format interfejsu;
+- nie przynieść korzyści na danej architekturze.
+
+Wybór `fast` powinien wynikać z pomiarów i charakteru operacji, a nie z samej nazwy.
+
+### 6.4. Porównanie `exact`, `least` i `fast`
+
+| Rodzina | Przykład | Główna właściwość |
+|---|---|---|
+| Dokładna | `uint16_t` | dokładnie 16 bitów |
+| Co najmniej określona | `uint_least16_t` | co najmniej 16 bitów |
+| Szybka | `uint_fast16_t` | co najmniej 16 bitów, wariant wybrany jako szybki |
+
+Dobór:
+
+- format protokołu: zwykle typ dokładnej szerokości;
+- ogólny licznik o wymaganym zakresie: często `least`;
+- intensywne obliczenia, gdy szerokość jest minimalnym wymaganiem, a nie formatem: można rozważyć `fast`.
+
+---
+
+## 7. Typy `intptr_t` i `uintptr_t`
+
+Nagłówek `<stdint.h>` może udostępniać:
+
+- `intptr_t` – typ całkowity ze znakiem;
+- `uintptr_t` – typ całkowity bez znaku.
+
+Są to typy przeznaczone do przechowywania konwersji wskaźników do typów całkowitych i z powrotem, zgodnie z gwarancjami standardu dla implementacji, która je udostępnia.
+
+Są opcjonalne.
+
+### 7.1. Dlaczego istnieją?
+
+W niektórych zastosowaniach potrzebna jest reprezentacja wskaźnika w typie całkowitym, na przykład:
+
+- diagnostyka adresów;
+- interfejsy systemowe;
+- niskopoziomowe mechanizmy platformowe;
+- kod, który musi przechować wartość wskaźnika w obiekcie całkowitym.
+
+Przykład poglądowy:
+
+```c
+#include <stdint.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int value = 123;
+    int *pointer = &value;
+
+    uintptr_t address_value = (uintptr_t)pointer;
+
+    printf("Adres jako liczba: %ju\n", (uintmax_t)address_value);
+
+    return 0;
+}
+```
+
+Ten kod ma sens tylko na implementacji, która udostępnia `uintptr_t`. Specyfikator `%ju` jest przeznaczony dla `uintmax_t`; dlatego przykład jawnie konwertuje wartość do tego typu.
+
+### 7.2. Czy `uintptr_t` jest po prostu typem adresu?
+
+Nie należy tak upraszczać jego znaczenia.
+
+`uintptr_t` jest typem całkowitym, który – jeśli jest dostępny – spełnia wymagania związane z konwersją wskaźników. Nie jest uniwersalnym typem do dowolnej arytmetyki adresów.
+
+Nie oznacza to, że:
+
+- można bez ograniczeń dodawać dowolne liczby do adresu;
+- każda wartość całkowita jest prawidłowym adresem;
+- konwersja dowolnej liczby na wskaźnik daje poprawny obiekt;
+- wskaźniki na każdej architekturze są zwykłymi liczbami całkowitymi.
+
+### 7.3. Nie zastępuj wskaźników przez liczby
+
+Jeśli możesz przechowywać wskaźnik w typie wskaźnikowym, rób to:
+
+```c
+int value = 123;
+int *pointer = &value;
+```
+
+Nie ma potrzeby konwertowania wskaźnika na `uintptr_t` tylko po to, aby przechować go w zmiennej.
+
+Typy `intptr_t` i `uintptr_t` są przeznaczone do określonych niskopoziomowych zastosowań, a nie do zastępowania zwykłych wskaźników.
+
+### 7.4. `uintptr_t` a rejestry adresowe
+
+W embedded można spotkać kod, który manipuluje adresami rejestrów. Nie oznacza to, że `uintptr_t` automatycznie rozwiązuje wszystkie problemy.
+
+Adres rejestru musi pochodzić z dokumentacji MCU lub plików nagłówkowych producenta. Trzeba też znać:
+
+- wymagany rozmiar dostępu;
+- wyrównanie;
+- semantykę rejestru;
+- dostępność danego obszaru w mapie pamięci;
+- reguły kompilatora i architektury.
+
+Konwersja liczby na wskaźnik może być zależna od implementacji. Samo użycie `uintptr_t` nie czyni dowolnego adresu bezpiecznym.
+
+---
+
+## 8. Typy `intmax_t` i `uintmax_t`
+
+`<stdint.h>` udostępnia również:
+
+- `intmax_t`;
+- `uintmax_t`.
+
+Są to typy całkowite o maksymalnej szerokości odpowiednio ze znakiem i bez znaku. Ich zakres obejmuje wartości obsługiwanych typów całkowitych odpowiedniej kategorii w danej implementacji.
+
+### 8.1. Przykład
+
+```c
+#include <stdint.h>
+#include <inttypes.h>
+#include <stdio.h>
+
+int main(void)
+{
+    intmax_t signed_value = INTMAX_MAX;
+    uintmax_t unsigned_value = UINTMAX_MAX;
+
+    printf("intmax_t: %jd\n", signed_value);
+    printf("uintmax_t: %ju\n", unsigned_value);
+
+    return 0;
+}
+```
+
+Do wypisywania:
+
+- `intmax_t` używa się `%jd`;
+- `uintmax_t` używa się `%ju`.
+
+Makra `INTMAX_MAX`, `INTMAX_MIN` i `UINTMAX_MAX` opisują granice tych typów.
+
+### 8.2. Kiedy używać `intmax_t`?
+
+Może być przydatny w:
+
+- ogólnych narzędziach konwersji;
+- parserach liczb;
+- diagnostyce;
+- funkcjach, które muszą obsłużyć zakres różnych typów całkowitych;
+- kodzie bibliotecznym niezależnym od konkretnej szerokości `long`.
+
+Nie jest to jednak domyślny typ dla każdej zmiennej.
+
+W małym firmware przechowywanie wszystkich liczników jako `uintmax_t` może być niepotrzebne i kosztowne. Wybieraj typ odpowiadający rzeczywistemu zakresowi i wymaganiom interfejsu.
+
+---
+
+## 9. Makra limitów i stałych z `<stdint.h>`
+
+Nagłówek `<stdint.h>` udostępnia makra opisujące zakresy typów oraz tworzące stałe o odpowiednich właściwościach typowych.
+
+### 9.1. Makra maksymalnych wartości
+
+Przykłady:
+
+| Typ | Makro maksymalnej wartości |
+|---|---|
+| `int8_t` | `INT8_MAX` |
+| `uint8_t` | `UINT8_MAX` |
+| `int16_t` | `INT16_MAX` |
+| `uint16_t` | `UINT16_MAX` |
+| `int32_t` | `INT32_MAX` |
+| `uint32_t` | `UINT32_MAX` |
+| `int64_t` | `INT64_MAX` |
+| `uint64_t` | `UINT64_MAX` |
+| `intmax_t` | `INTMAX_MAX` |
+| `uintmax_t` | `UINTMAX_MAX` |
+
+Dla typów ze znakiem dostępne są również makra minimalnych wartości, np. `INT16_MIN`.
+
+Dla rodzin `least` i `fast` dostępne są odpowiednie makra limitów, jeśli typy są zdefiniowane.
+
+### 9.2. Makra stałych
+
+W nagłówku znajdują się także makra do tworzenia stałych o odpowiednim typie:
+
+```c
+#include <stdint.h>
+
+uint32_t mask = UINT32_C(0x80000000);
+int64_t offset = INT64_C(-5000000000);
+uint64_t capacity = UINT64_C(10000000000);
+```
+
+Ważne makra to między innymi:
+
+- `INT8_C(value)`, `UINT8_C(value)`;
+- `INT16_C(value)`, `UINT16_C(value)`;
+- `INT32_C(value)`, `UINT32_C(value)`;
+- `INT64_C(value)`, `UINT64_C(value)`;
+- `INTMAX_C(value)`, `UINTMAX_C(value)`.
+
+Makra te pomagają tworzyć literały odpowiednie dla typów o danej szerokości lub maksymalnej szerokości.
+
+Nie oznacza to, że typ wyrażenia po wszystkich promocjach musi pozostać identyczny z nazwą typu docelowego. Nadal obowiązują reguły promocji i konwersji języka C.
+
+---
+
+## 10. Formatowanie typów z `<inttypes.h>`
+
+W przypadku `printf` i `scanf` typy o jawnej szerokości wymagają szczególnej uwagi.
+
+Nie zakładaj, że `uint32_t` jest zawsze `unsigned int`. Może być aliasem innego typu podstawowego. W związku z tym nie zawsze można bezpiecznie użyć `%u`.
+
+Do formatowania typów z `<stdint.h>` służy nagłówek:
+
+```c
+#include <inttypes.h>
+```
+
+### 10.1. Makra formatów
+
+Przykład:
+
+```c
+#include <stdint.h>
+#include <inttypes.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int32_t signed_value = -123456;
+    uint32_t unsigned_value = 4000000000U;
+
+    printf("signed: %" PRId32 "\n", signed_value);
+    printf("unsigned: %" PRIu32 "\n", unsigned_value);
+
+    return 0;
+}
+```
+
+Makra `PRI...` wstawiają odpowiedni fragment specyfikatora formatu.
+
+### 10.2. Najczęściej używane rodziny
+
+| Rodzina makr | Znaczenie |
+|---|---|
+| `PRIdN` | dziesiętne ze znakiem |
+| `PRIiN` | dziesiętne ze znakiem, alternatywna konwersja |
+| `PRIoN` | ósemkowe bez znaku |
+| `PRIuN` | dziesiętne bez znaku |
+| `PRIxN` | szesnastkowe małymi literami |
+| `PRIXN` | szesnastkowe wielkimi literami |
+
+Analogiczne makra istnieją dla rodzin `SCN...`, używanych przy skanowaniu danych funkcjami z rodziny `scanf`.
+
+Przykładowo:
+
+```c
+#include <stdint.h>
+#include <inttypes.h>
+#include <stdio.h>
+
+int main(void)
+{
+    uint16_t value;
+
+    printf("Podaj liczbe: ");
+
+    if (scanf("%" SCNu16, &value) != 1) {
+        puts("Niepoprawne dane.");
+        return 1;
+    }
+
+    printf("Odczytano: %" PRIu16 "\n", value);
+
+    return 0;
+}
+```
+
+### 10.3. Dlaczego nie wystarczy `%u`?
+
+Ponieważ standard nie wymaga, aby `uint32_t` był dokładnie typem `unsigned int`. Makro `PRIu32` zapewnia specyfikator zgodny z typem zdefiniowanym przez implementację.
+
+W kodzie przenośnym używaj makr z `<inttypes.h>`.
+
+### 10.4. Uwaga na promocje małych typów
+
+Typy takie jak `uint8_t` mogą zostać promowane do `int` podczas przekazywania do funkcji wariadycznej. Makra `PRI...` są przeznaczone do poprawnego formatowania odpowiednich typów z `<stdint.h>`, z uwzględnieniem reguł implementacji.
+
+Nie twórz własnych specyfikatorów przez zgadywanie, jaki typ podstawowy kryje się za typedefem.
+
+---
+
+## 11. Typy o jawnej szerokości a promocje całkowitoliczbowe
+
+Typ o jawnej szerokości nie wyłącza reguł promocji całkowitoliczbowych.
+
+Przykład:
+
+```c
+#include <stdint.h>
+#include <stdio.h>
+
+int main(void)
+{
+    uint8_t a = 200U;
+    uint8_t b = 100U;
+
+    int result = a + b;
+
+    printf("%d\n", result);
+
+    return 0;
+}
+```
+
+Na implementacji z dostępnym `uint8_t` wartości `a` i `b` są promowane przed dodawaniem. Typowym wynikiem jest 300.
+
+Jeżeli wynik przypiszesz z powrotem do `uint8_t`, zostanie wykonana konwersja do typu bez znaku:
+
+```c
+uint8_t result8 = (uint8_t)(a + b);
+```
+
+Dla 8-bitowego typu bez znaku wynik wyniesie 44.
+
+### 11.1. Nie zakładaj szerokości obliczenia
+
+```c
+uint16_t a = 60000U;
+uint16_t b = 10000U;
+
+uint16_t result = (uint16_t)(a + b);
+```
+
+Wartości `a` i `b` mogą zostać promowane do `int` lub `unsigned int`, zależnie od możliwości reprezentacji i reguł promocji. Dopiero później wynik jest konwertowany do `uint16_t`.
+
+Nie należy zakładać, że dodawanie odbywa się dokładnie w 16 bitach tylko dlatego, że oba obiekty mają typ `uint16_t`.
+
+### 11.2. Gdy potrzebujesz szerszego obliczenia
+
+Jawnie użyj odpowiedniego typu pośredniego:
+
+```c
+#include <stdint.h>
+
+uint16_t a = 60000U;
+uint16_t b = 10000U;
+
+uint32_t sum = (uint32_t)a + (uint32_t)b;
+```
+
+To pokazuje intencję i pozwala zachować wynik większy niż zakres `uint16_t`, o ile mieści się w `uint32_t`.
+
+Wciąż trzeba sprawdzić zakres, jeśli wartości wejściowe mogą być większe albo operacja jest bardziej złożona.
+
+---
+
+## 12. Przesunięcia bitowe i tworzenie masek
+
+Typy o jawnej szerokości są szczególnie przydatne w operacjach bitowych.
+
+Przykład:
+
+```c
+#include <stdint.h>
+
+uint32_t flags = 0U;
+
+#define FLAG_READY  (UINT32_C(1) << 0)
+#define FLAG_ERROR  (UINT32_C(1) << 1)
+#define FLAG_ACTIVE (UINT32_C(1) << 2)
+
+void set_ready(void)
+{
+    flags |= FLAG_READY;
+}
+```
+
+`UINT32_C(1)` tworzy stałą o typie odpowiednim dla 32-bitowej rodziny bez znaku. Następnie wykonywane jest przesunięcie.
+
+### 12.1. Warunki poprawnego przesunięcia
+
+Dla operatorów `<<` i `>>` liczba przesunięć musi być:
+
+- nieujemna;
+- mniejsza od szerokości promowanego lewego operandu.
+
+Jeśli przesunięcie jest równe szerokości typu albo większe, zachowanie jest niezdefiniowane.
+
+### 12.2. Maska najwyższego bitu
+
+```c
+#include <stdint.h>
+
+uint32_t highest_bit = UINT32_C(1) << 31;
+```
+
+Ten przykład wymaga dostępnego `uint32_t`. Ponieważ lewy operand ma typ odpowiedni dla 32-bitowej stałej bez znaku, przesunięcie jest wykonywane zgodnie z regułami tego typu i jego promocji.
+
+### 12.3. Maska bitu z parametru
+
+Nie wykonuj przesunięcia bez sprawdzenia indeksu:
+
+```c
+#include <stdbool.h>
+#include <stdint.h>
+
+bool make_mask32(unsigned int bit, uint32_t *mask)
+{
+    if (mask == 0 || bit >= 32U) {
+        return false;
+    }
+
+    *mask = UINT32_C(1) << bit;
+    return true;
+}
+```
+
+Funkcja sprawdza zakres przed przesunięciem. W prawdziwym kodzie można dodatkowo określić, czy wskaźnik `mask` może być pusty, i jakie zachowanie ma obowiązywać w takim przypadku.
+
+### 12.4. Uwaga na typy ze znakiem
+
+Do masek i operacji bitowych zwykle wybieraj typy bez znaku. Przesuwanie wartości ze znakiem, zwłaszcza ujemnych, może prowadzić do zachowań zależnych od reguł standardu i implementacji.
+
+---
+
+## 13. Typy o jawnej szerokości w protokołach
+
+Protokół komunikacyjny musi definiować format danych niezależnie od platformy, na której działa program.
+
+Załóżmy, że nagłówek wiadomości ma pola:
+
+| Pole | Szerokość | Znaczenie |
+|---|---:|---|
+| `message_type` | 8 bitów | typ wiadomości |
+| `sequence` | 16 bitów | numer sekwencyjny |
+| `payload_length` | 32 bity | długość danych |
+| `flags` | 8 bitów | flagi |
+
+W kodzie można odwzorować te wartości:
+
+```c
+#include <stdint.h>
+
+typedef struct
+{
+    uint8_t message_type;
+    uint16_t sequence;
+    uint32_t payload_length;
+    uint8_t flags;
+} MessageHeader;
+```
+
+To czytelny model logiczny, ale nie oznacza, że cała struktura ma automatycznie format zgodny z protokołem.
+
+### 13.1. Padding w strukturach
+
+Kompilator może wstawić bajty dopełniające między polami albo na końcu struktury, aby spełnić wymagania wyrównania.
+
+Dlatego:
+
+```c
+sizeof(MessageHeader)
+```
+
+nie musi być równe sumie szerokości pól podzielonej przez 8.
+
+Nie zakładaj, że struktura jest gotową ramką transmisyjną.
+
+### 13.2. Endianowość
+
+Jeśli protokół wymaga big-endian, a procesor przechowuje wartości w little-endian, surowe wysłanie pamięci obiektu może dać niewłaściwą kolejność bajtów.
+
+Format protokołu powinien definiować kolejność bajtów jawnie.
+
+### 13.3. Jawne kodowanie pola 16-bitowego
+
+```c
+#include <stdint.h>
+
+void write_u16_be(uint8_t output[2], uint16_t value)
+{
+    output[0] = (uint8_t)(value >> 8);
+    output[1] = (uint8_t)(value & UINT16_C(0x00FF));
+}
+
+uint16_t read_u16_be(const uint8_t input[2])
+{
+    return (uint16_t)(
+        ((uint16_t)input[0] << 8) |
+        (uint16_t)input[1]
+    );
+}
+```
+
+Kod:
+
+- zapisuje najpierw starszy bajt;
+- zapisuje potem młodszy bajt;
+- odtwarza wartość przez przesunięcie i połączenie bitów;
+- nie zależy od endianowości CPU.
+
+Funkcje zakładają, że tablice mają odpowiednią długość. W parserze danych wejściowych długość bufora musi być sprawdzona przed wywołaniem funkcji.
+
+### 13.4. Kodowanie pola 32-bitowego
+
+```c
+#include <stdint.h>
+
+void write_u32_be(uint8_t output[4], uint32_t value)
+{
+    output[0] = (uint8_t)(value >> 24);
+    output[1] = (uint8_t)(value >> 16);
+    output[2] = (uint8_t)(value >> 8);
+    output[3] = (uint8_t)(value & UINT32_C(0x000000FF));
+}
+
+uint32_t read_u32_be(const uint8_t input[4])
+{
+    return ((uint32_t)input[0] << 24) |
+           ((uint32_t)input[1] << 16) |
+           ((uint32_t)input[2] << 8) |
+           (uint32_t)input[3];
+}
+```
+
+Zwróć uwagę na jawne rzutowania do `uint32_t` przed przesunięciami. Dzięki temu nie polegamy na przypadkowych typach po promocji.
+
+### 13.5. Walidacja danych wejściowych
+
+Typ o jawnej szerokości nie gwarantuje, że dane z sieci są poprawne.
+
+Parser powinien sprawdzać:
+
+- czy bufor ma wymaganą długość;
+- czy wartość pola mieści się w dozwolonym zakresie logicznym;
+- czy długość payloadu nie przekracza pojemności bufora;
+- czy typ wiadomości jest obsługiwany;
+- czy flagi nie zawierają niedozwolonych bitów;
+- czy suma długości nie powoduje przepełnienia.
+
+W firmware błędne dane wejściowe mogą prowadzić do odczytu poza buforem, uszkodzenia pamięci albo nieprawidłowego działania urządzenia.
+
+---
+
+## 14. Typy o jawnej szerokości a rejestry MCU
+
+W dokumentacji mikrokontrolera rejestry peryferiów są często opisane jako 8-, 16- lub 32-bitowe.
+
+Typy z `<stdint.h>` pomagają wyrazić szerokość danych, ale sam typ nie wystarcza do poprawnej obsługi rejestru.
+
+### 14.1. Przykład poglądowy
+
+```c
+#include <stdint.h>
+
+/*
+ * Adres jest wyłącznie przykładowy.
+ * Nie wolno używać go jako uniwersalnego adresu rejestru.
+ */
+#define EXAMPLE_CONTROL_REGISTER \
+    (*(volatile uint32_t *)0x40000000U)
+
+void enable_example_peripheral(void)
+{
+    EXAMPLE_CONTROL_REGISTER |= UINT32_C(1);
+}
+```
+
+Ten fragment ilustruje składnię spotykaną w niskopoziomowym firmware. Nie jest gotowym sterownikiem.
+
+### 14.2. Co trzeba sprawdzić w dokumentacji MCU?
+
+Przed napisaniem dostępu do rejestru sprawdź:
+
+1. adres bazowy peryferium;
+2. przesunięcie rejestru względem adresu bazowego;
+3. szerokość rejestru;
+4. dozwoloną szerokość dostępu;
+5. wymagania wyrównania;
+6. znaczenie poszczególnych bitów;
+7. czy zapis wymaga określonej sekwencji;
+8. czy odczyt ma skutki uboczne;
+9. czy niektóre bity są typu write-one-to-clear;
+10. czy dostęp jest dozwolony w aktualnym trybie pracy CPU.
+
+### 14.3. Dlaczego `volatile`?
+
+Obiekty reprezentujące rejestry sprzętowe są często deklarowane jako `volatile`, ponieważ ich wartość może zmieniać się niezależnie od przepływu sterowania programu, a odczyty i zapisy mają znaczenie dla sprzętu.
+
+`volatile` nie gwarantuje jednak:
+
+- atomowości operacji;
+- bezpieczeństwa współbieżnego dostępu;
+- bariery pamięci dla każdego wymagania sprzętowego;
+- poprawności adresu;
+- poprawnej szerokości dostępu;
+- prawidłowej kolejności operacji wymaganej przez peryferium.
+
+Szczegóły zależą od architektury, kompilatora, modelu pamięci i dokumentacji producenta.
+
+### 14.4. Nie każdy rejestr należy obsługiwać przez `|=`
+
+Operacja:
+
+```c
+REGISTER |= MASK;
+```
+
+zwykle oznacza odczyt rejestru, modyfikację wartości i zapis wyniku. Nie każdy rejestr pozwala na taki schemat.
+
+Przykładowe problemy:
+
+- rejestr może zawierać bity zmieniane sprzętowo;
+- odczyt może kasować flagę;
+- zapis jedynki może kasować bit;
+- zapis zera może mieć specjalne znaczenie;
+- między odczytem a zapisem może wystąpić zmiana wartości przez sprzęt lub inny kontekst.
+
+Dlatego sposób modyfikacji rejestru musi wynikać z reference manual danego MCU.
+
+### 14.5. Nagłówki producenta
+
+W praktycznym firmware zwykle lepiej korzystać z oficjalnych nagłówków CMSIS lub SDK producenta niż ręcznie wpisywać adresy.
+
+Nagłówki mogą zapewniać:
+
+- struktury rejestrów;
+- definicje masek;
+- nazwy pól;
+- kwalifikatory `volatile`;
+- funkcje i makra zgodne z rodziną MCU.
+
+Nie oznacza to, że SDK jest automatycznie wolne od błędów. Nadal trzeba rozumieć, co robi używany kod.
+
+---
+
+## 15. Typy a pamięć trwała i format pliku
+
+Typy o jawnej szerokości są często używane przy zapisie danych do:
+
+- Flash;
+- EEPROM;
+- FRAM;
+- pamięci zewnętrznej;
+- plików;
+- obszarów wymiany danych między wersjami firmware.
+
+Przykład modelu danych:
+
+```c
+#include <stdint.h>
+
+typedef struct
+{
+    uint32_t magic;
+    uint16_t version;
+    int16_t temperature_offset;
+    uint32_t boot_count;
+} DeviceSettings;
+```
+
+To dobry początek opisu danych, ale nie wystarczy do zdefiniowania stabilnego formatu zapisu.
+
+### 15.1. Co trzeba określić?
+
+Format pamięci trwałej powinien jasno definiować:
+
+- szerokość każdego pola;
+- kolejność bajtów;
+- kolejność pól;
+- wersję formatu;
+- sposób wykrywania uszkodzenia;
+- wartości zarezerwowane;
+- zasady migracji między wersjami;
+- zachowanie przy niekompletnym zapisie;
+- sposób walidacji odczytanych danych.
+
+### 15.2. Nie zapisuj bezrefleksyjnie całej struktury
+
+Bezpośredni zapis:
+
+```c
+/* Nie traktuj tego jako uniwersalnego formatu pliku. */
+/* write(storage, &settings, sizeof settings); */
+```
+
+może uzależnić format od:
+
+- paddingu;
+- wyrównania;
+- endianowości;
+- ABI;
+- wersji kompilatora;
+- zmian w definicji struktury.
+
+W prostych projektach na jednej platformie takie podejście może być świadomą decyzją, ale wymaga jawnego określenia ograniczeń. Jeśli format ma przetrwać zmianę platformy lub wersji firmware, lepiej zastosować jawne kodowanie pól.
+
+---
+
+## 16. Typy o jawnej szerokości a przenośność
+
+Typy o jawnej szerokości zwiększają precyzję kodu, ale nie czynią automatycznie całego programu przenośnym.
+
+### 16.1. Co poprawiają?
+
+Pozwalają precyzyjnie określić:
+
+- szerokość wartości;
+- zakres liczbowy;
+- szerokość pól logicznych;
+- wymagania formatu danych;
+- typy używane do operacji bitowych.
+
+### 16.2. Czego nie rozwiązują?
+
+Nie definiują automatycznie:
+
+- endianowości;
+- paddingu struktur;
+- wyrównania;
+- atomowości;
+- sposobu dostępu do rejestrów;
+- czasu wykonania operacji;
+- zgodności ABI;
+- prawidłowości adresów;
+- semantyki protokołu.
+
+### 16.3. Przykład różnicy
+
+Dwa urządzenia mogą używać `uint32_t`, ale jedno może zapisywać wartość w pamięci jako:
+
+```text
+78 56 34 12
+```
+
+a drugie jako:
+
+```text
+12 34 56 78
+```
+
+To różnica kolejności bajtów wynikająca z endianowości, a nie różnica szerokości typu.
+
+Jeżeli protokół wymaga konkretnej kolejności, trzeba ją zakodować jawnie.
+
+---
+
+## 17. Wydajność i zużycie pamięci na MCU
+
+Dobór typu może wpływać na wydajność i rozmiar firmware.
+
+### 17.1. Typ zgodny z naturalną szerokością CPU
+
+Na niektórych MCU operacje na 32-bitowych wartościach są naturalne i efektywne. Na innych procesorach operacje 8- lub 16-bitowe mogą być równie szybkie albo szybsze.
+
+Nie istnieje jedna reguła dla wszystkich architektur.
+
+### 17.2. Tablice i struktury
+
+Różnica między typem 16-bitowym a 32-bitowym może być istotna, gdy przechowujesz tysiące elementów.
+
+```c
+#include <stdint.h>
+
+uint16_t samples[1000];
+```
+
+Tablica wymaga miejsca na 1000 elementów typu `uint16_t`. Jeżeli implementacja udostępnia ten typ, każdy element ma dokładnie 16 bitów wartości i reprezentacji zgodnej z wymaganiami typu. Rozmiar obiektu sprawdzisz przez `sizeof samples`.
+
+W praktyce pamiętaj również o:
+
+- wyrównaniu;
+- ewentualnych ograniczeniach pamięci DMA;
+- wymaganiach sterownika;
+- położeniu tablicy w RAM lub Flash;
+- dostępności pamięci w danym banku.
+
+### 17.3. Nie optymalizuj bez pomiaru
+
+Nie zakładaj, że `uint_fast16_t` zawsze będzie szybszy od `uint16_t`. Zmierz działanie na docelowym MCU i sprawdź kod wynikowy, jeśli wydajność jest istotna.
+
+Przy wyborze typu najpierw zapewnij poprawny zakres i format danych. Dopiero potem analizuj koszt wykonania.
+
+---
+
+## 18. Najczęstsze błędy
+
+### 18.1. Założenie, że wszystkie typy z `<stdint.h>` są obowiązkowe
+
+Typy dokładnej szerokości są opcjonalne. Nie każdy target musi je udostępniać.
+
+### 18.2. Używanie `uint32_t` bez dołączenia `<stdint.h>`
+
+Nazwy te nie są wbudowanymi słowami kluczowymi języka. Musisz dołączyć odpowiedni nagłówek.
+
+### 18.3. Używanie `%u` dla każdego typu bez znaku
+
+`uint32_t` nie musi być aliasem `unsigned int`. Używaj makr formatów z `<inttypes.h>`.
+
+### 18.4. Mylenie szerokości z endianowością
+
+`uint32_t` mówi o szerokości typu, a nie o kolejności bajtów w transmisji.
+
+### 18.5. Wysyłanie struktury bez kodowania
+
+Struktura może zawierać padding i zależy od ABI. Zdefiniuj format protokołu jawnie.
+
+### 18.6. Używanie `uintptr_t` do dowolnej arytmetyki adresów
+
+Typ ten nie czyni wszystkich operacji na adresach poprawnymi ani przenośnymi.
+
+### 18.7. Używanie `fast` jako automatycznej optymalizacji
+
+Typ `fast` jest wybierany przez implementację, ale nie gwarantuje najlepszego wyniku dla całego programu.
+
+### 18.8. Zakładanie, że operacja na `uint8_t` odbywa się w 8 bitach
+
+Promocje całkowitoliczbowe mogą zmienić typ operandów przed wykonaniem operacji.
+
+### 18.9. Niebezpieczne przesunięcia
+
+Przesunięcie o liczbę bitów równą szerokości typu lub większą prowadzi do niezdefiniowanego zachowania.
+
+### 18.10. Używanie niewłaściwego typu dla rozmiaru bufora
+
+Jeśli reprezentujesz rozmiar obiektu w C, zwykle użyj `size_t`, a nie arbitralnego `uint32_t`.
+
+### 18.11. Zakładanie, że `volatile` wystarcza do obsługi rejestru
+
+`volatile` nie zapewnia atomowości, synchronizacji ani poprawności operacji dla konkretnego peryferium.
+
+### 18.12. Zbyt szeroki typ bez uzasadnienia
+
+`uint64_t` może zwiększyć zużycie pamięci i koszt obliczeń na małym MCU. Wybierz go wtedy, gdy wymagany zakres lub format danych rzeczywiście tego potrzebuje.
+
+---
+
+## 19. Kompletny przykład – diagnostyka typów z `<stdint.h>`
+
+Program wypisuje dostępność typów, ich zakresy oraz wybrane rozmiary.
+
+```c
+#include <stdio.h>
+#include <stdint.h>
+#include <inttypes.h>
+#include <limits.h>
+
+int main(void)
+{
+    puts("=== Wlasciwosci bajtu C ===");
+    printf("CHAR_BIT = %d\n", CHAR_BIT);
+
+#ifdef INT8_MAX
+    puts("\n=== Typy 8-bitowe ===");
+    printf("int8_t: %d .. %d\n", INT8_MIN, INT8_MAX);
+    printf("uint8_t: 0 .. %u\n", (unsigned)UINT8_MAX);
+    printf("sizeof(int8_t) = %zu\n", sizeof(int8_t));
+#endif
+
+#ifdef INT16_MAX
+    puts("\n=== Typy 16-bitowe ===");
+    printf("int16_t: %" PRId16 " .. %" PRId16 "\n",
+           INT16_MIN, INT16_MAX);
+    printf("uint16_t: 0 .. %" PRIu16 "\n", UINT16_MAX);
+    printf("sizeof(uint16_t) = %zu\n", sizeof(uint16_t));
+#endif
+
+#ifdef INT32_MAX
+    puts("\n=== Typy 32-bitowe ===");
+    printf("int32_t: %" PRId32 " .. %" PRId32 "\n",
+           INT32_MIN, INT32_MAX);
+    printf("uint32_t: 0 .. %" PRIu32 "\n", UINT32_MAX);
+    printf("sizeof(uint32_t) = %zu\n", sizeof(uint32_t));
+#endif
+
+#ifdef INT64_MAX
+    puts("\n=== Typy 64-bitowe ===");
+    printf("int64_t: %" PRId64 " .. %" PRId64 "\n",
+           INT64_MIN, INT64_MAX);
+    printf("uint64_t: 0 .. %" PRIu64 "\n", UINT64_MAX);
+    printf("sizeof(uint64_t) = %zu\n", sizeof(uint64_t));
+#endif
+
+    puts("\n=== Typy maksymalnej szerokosci ===");
+    printf("intmax_t max: %jd\n", INTMAX_MAX);
+    printf("uintmax_t max: %ju\n", UINTMAX_MAX);
+
+    return 0;
+}
+```
+
+### 19.1. Co robi program?
+
+- dołącza `<stdint.h>` dla typów i makr limitów;
+- dołącza `<inttypes.h>` dla przenośnych specyfikatorów formatów;
+- dołącza `<limits.h>` dla `CHAR_BIT`;
+- sprawdza dostępność typów dokładnej szerokości przez odpowiadające im makra;
+- wypisuje zakresy typów;
+- wypisuje rozmiary wybranych typów;
+- pokazuje zakresy `intmax_t` i `uintmax_t`.
+
+### 19.2. Dlaczego używamy warunków `#ifdef`?
+
+Nie każda implementacja musi udostępniać każdy typ dokładnej szerokości. Warunki pozwalają skompilować program także wtedy, gdy część nazw nie istnieje.
+
+W projekcie, który wymaga konkretnego typu, lepszym rozwiązaniem może być jawne przerwanie kompilacji, gdy wymaganie nie jest spełnione.
+
+### 19.3. Kompilacja
+
+GCC:
+
+```bash
+gcc -std=c17 -Wall -Wextra -Wpedantic -Wconversion \
+    type_diagnostics.c -o type_diagnostics
+```
+
+Clang:
+
+```bash
+clang -std=c17 -Wall -Wextra -Wpedantic -Wconversion \
+      type_diagnostics.c -o type_diagnostics
+```
+
+Dla kompilatora MCU należy użyć odpowiedniego toolchaina i opcji targetu. Wynik uruchomiony na komputerze nie opisuje automatycznie właściwości docelowego MCU.
+
+---
+
+## 20. Przykład praktyczny – kodowanie ramki protokołu
+
+W tym przykładzie zbudujemy prosty nagłówek wiadomości i zakodujemy go do tablicy bajtów. Przyjmujemy następujący format:
+
+| Pole | Szerokość | Kodowanie |
+|---|---:|---|
+| typ wiadomości | 8 bitów | jeden bajt |
+| numer sekwencyjny | 16 bitów | big-endian |
+| długość payloadu | 32 bity | big-endian |
+
+### 20.1. Kod
+
+```c
+#include <stdint.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+#define HEADER_SIZE 7U
+
+typedef struct
+{
+    uint8_t message_type;
+    uint16_t sequence;
+    uint32_t payload_length;
+} MessageHeader;
+
+bool encode_header(uint8_t *output,
+                   size_t output_size,
+                   const MessageHeader *header)
+{
+    if (output == 0 || header == 0) {
+        return false;
+    }
+
+    if (output_size < HEADER_SIZE) {
+        return false;
+    }
+
+    output[0] = header->message_type;
+
+    output[1] = (uint8_t)(header->sequence >> 8);
+    output[2] = (uint8_t)(header->sequence & UINT16_C(0x00FF));
+
+    output[3] = (uint8_t)(header->payload_length >> 24);
+    output[4] = (uint8_t)(header->payload_length >> 16);
+    output[5] = (uint8_t)(header->payload_length >> 8);
+    output[6] = (uint8_t)(header->payload_length & UINT32_C(0x000000FF));
+
+    return true;
+}
+
+bool decode_header(const uint8_t *input,
+                   size_t input_size,
+                   MessageHeader *header)
+{
+    if (input == 0 || header == 0) {
+        return false;
+    }
+
+    if (input_size < HEADER_SIZE) {
+        return false;
+    }
+
+    header->message_type = input[0];
+
+    header->sequence =
+        (uint16_t)(((uint16_t)input[1] << 8) |
+                   (uint16_t)input[2]);
+
+    header->payload_length =
+        ((uint32_t)input[3] << 24) |
+        ((uint32_t)input[4] << 16) |
+        ((uint32_t)input[5] << 8) |
+        (uint32_t)input[6];
+
+    return true;
+}
+```
+
+### 20.2. Omówienie
+
+`HEADER_SIZE` określa liczbę bajtów formatu. Nie jest obliczany przez `sizeof(MessageHeader)`, ponieważ format protokołu nie zależy od paddingu struktury C.
+
+`encode_header`:
+
+1. sprawdza wskaźniki;
+2. sprawdza długość bufora;
+3. zapisuje typ wiadomości;
+4. zapisuje numer sekwencyjny w kolejności big-endian;
+5. zapisuje długość payloadu w kolejności big-endian.
+
+`decode_header` wykonuje operację odwrotną i sprawdza, czy wejściowy bufor zawiera pełny nagłówek.
+
+### 20.3. Co należałoby dodać w prawdziwym protokole?
+
+W rzeczywistym projekcie warto dodać:
+
+- walidację typu wiadomości;
+- limit długości payloadu;
+- sprawdzenie, czy długość nie przekracza dostępnego bufora;
+- wersję protokołu;
+- sumę kontrolną lub mechanizm integralności, jeśli wymaga tego projekt;
+- obsługę nieznanych wartości;
+- testy dla niepoprawnych i skróconych ramek.
+
+Typy o jawnej szerokości są tutaj podstawą, ale nie zastępują walidacji wejścia.
+
+---
+
+## 21. Ćwiczenia
+
+### Ćwiczenie 1 – rozpoznawanie typów
+
+Dla każdej nazwy określ, czy jest to typ ze znakiem, bez znaku, dokładnej szerokości, co najmniej określonej szerokości czy najszybszy:
+
+```c
+int16_t
+uint32_t
+int_least8_t
+uint_fast32_t
+uintmax_t
+intptr_t
+```
+
+### Ćwiczenie 2 – zakresy
+
+Podaj zakres wartości dla:
+
+- `int8_t`;
+- `uint8_t`;
+- `int16_t`;
+- `uint16_t`;
+- `int32_t`;
+- `uint32_t`.
+
+Następnie wyjaśnij, dlaczego dostępność tych typów jest opcjonalna.
+
+### Ćwiczenie 3 – sprawdzenie dostępności
+
+Napisz program, który sprawdza przez `#ifdef`, czy dostępne są `uint8_t`, `uint16_t`, `uint32_t` i `uint64_t`. Program ma wypisać informację o każdym typie.
+
+### Ćwiczenie 4 – dobór typu
+
+Dobierz typ dla poniższych danych:
+
+- surowy wynik 12-bitowego ADC;
+- temperatura w setnych częściach stopnia, także ujemna;
+- licznik pakietów o maksymalnej wartości 3 miliardów;
+- pole protokołu dokładnie 16-bitowe;
+- rozmiar obiektu w pamięci;
+- liczba elementów tablicy, która nie może być ujemna.
+
+Uzasadnij wybór, uwzględniając zakres i rolę danych.
+
+### Ćwiczenie 5 – formatowanie
+
+Popraw poniższy program, aby używał przenośnych specyfikatorów formatu:
+
+```c
+#include <stdint.h>
+#include <stdio.h>
+
+int main(void)
+{
+    uint32_t value = 4000000000U;
+    printf("%u\n", value);
+    return 0;
+}
+```
+
+### Ćwiczenie 6 – promocje
+
+Przewidź wynik:
+
+```c
+#include <stdint.h>
+#include <stdio.h>
+
+int main(void)
+{
+    uint8_t a = 250U;
+    uint8_t b = 10U;
+
+    printf("%d\n", a + b);
+
+    return 0;
+}
+```
+
+Wyjaśnij, dlaczego wynik nie musi być obliczany jako 8-bitowa suma.
+
+### Ćwiczenie 7 – endianowość
+
+Napisz funkcje kodujące i dekodujące `uint32_t` w kolejności little-endian. Nie używaj rzutowania wskaźnika na `uint32_t *`. Operuj na pojedynczych bajtach.
+
+### Ćwiczenie 8 – bezpieczna maska
+
+Napisz funkcję, która przyjmuje indeks bitu od 0 do 31 i zwraca maskę w `uint32_t`. Funkcja ma odrzucać wartości spoza zakresu.
+
+### Ćwiczenie 9 – audyt struktury
+
+Rozważ:
+
+```c
+typedef struct
+{
+    uint8_t type;
+    uint32_t length;
+    uint16_t sequence;
+} PacketHeader;
+```
+
+Wyjaśnij, dlaczego `sizeof(PacketHeader)` nie musi być równe 7. Opisz, jak zaprojektować niezależny od ABI format transmisji.
+
+### Ćwiczenie 10 – `uintptr_t`
+
+Wyjaśnij, kiedy `uintptr_t` może być przydatny. Następnie podaj dwa powody, dla których nie powinno się zastępować zwykłych wskaźników liczbami całkowitymi.
+
+### Ćwiczenie 11 – rejestr sprzętowy
+
+Otrzymujesz dokumentację MCU, w której rejestr kontrolny ma 32 bity. Wypisz listę informacji, które musisz sprawdzić przed napisaniem wskaźnika `volatile uint32_t` na ten rejestr.
+
+### Ćwiczenie 12 – mini-audyt przenośności
+
+Wyszukaj w przykładowym projekcie:
+
+- własne aliasy `u8`, `u16`, `u32`;
+- założenia o rozmiarze `long`;
+- użycie `%u` dla typów `uintN_t`;
+- bezpośredni zapis struktur do transmisji;
+- przesunięcia bitowe bez sprawdzenia indeksu.
+
+Zapisz, które miejsca można poprawić za pomocą `<stdint.h>` i `<inttypes.h>`, a które wymagają zmiany projektu formatu danych.
+
+---
+
+## 22. Mini-projekt – przenośny serializer nagłówka
+
+Celem projektu jest przygotowanie modułu, który koduje i dekoduje nagłówek prostej wiadomości komunikacyjnej.
+
+### 22.1. Specyfikacja
+
+Nagłówek zawiera:
+
+| Pole | Typ logiczny | Szerokość | Kolejność |
+|---|---|---:|---|
+| `message_type` | bez znaku | 8 bitów | pojedynczy bajt |
+| `sequence` | bez znaku | 16 bitów | big-endian |
+| `payload_length` | bez znaku | 32 bity | big-endian |
+
+Cały nagłówek zajmuje 7 bajtów w formacie transmisji.
+
+### 22.2. Wymagania
+
+Moduł powinien:
+
+1. korzystać z `<stdint.h>`;
+2. korzystać z `size_t` do opisu długości bufora;
+3. nie wysyłać struktury przez bezpośrednie kopiowanie jej pamięci;
+4. jawnie kodować kolejność bajtów;
+5. sprawdzać wskaźniki;
+6. sprawdzać długość bufora przed odczytem i zapisem;
+7. zwracać informację o powodzeniu lub błędzie;
+8. mieć testy round-trip: encode, a następnie decode;
+9. mieć testy dla zbyt krótkiego bufora;
+10. zawierać testy wartości granicznych.
+
+### 22.3. Proponowana struktura projektu
+
+```text
+header-serializer/
+├── include/
+│   └── header_serializer.h
+├── src/
+│   └── header_serializer.c
+├── tests/
+│   └── test_header_serializer.c
+└── README.md
+```
+
+### 22.4. Rozszerzenia
+
+Po ukończeniu podstawowej wersji:
+
+- dodaj wariant little-endian;
+- dodaj pole wersji protokołu;
+- dodaj walidację maksymalnej długości payloadu;
+- dodaj testy dla wszystkich wartości granicznych;
+- sprawdź działanie na dwóch różnych kompilatorach;
+- skompiluj moduł również dla docelowego toolchaina MCU.
+
+---
+
+## 23. Pytania kontrolne
+
+1. Do czego służy nagłówek `<stdint.h>`?
+2. Co oznacza nazwa `uint16_t`?
+3. Jaki jest zakres `int8_t`?
+4. Jaki jest zakres `uint8_t`?
+5. Jaki jest zakres `int16_t`?
+6. Jaki jest zakres `uint16_t`?
+7. Jaki jest zakres `int32_t`?
+8. Jaki jest zakres `uint32_t`?
+9. Czy wszystkie typy dokładnej szerokości muszą istnieć na każdej implementacji C?
+10. Dlaczego typy `intN_t` i `uintN_t` są opcjonalne?
+11. Czym różni się `uint16_t` od `uint_least16_t`?
+12. Co oznacza rodzina `fast`?
+13. Czy `uint_fast16_t` zawsze ma 16 bitów?
+14. Czy typ `fast` zawsze będzie szybszy w każdym programie?
+15. Do czego służą `intptr_t` i `uintptr_t`?
+16. Czy `uintptr_t` jest obowiązkowy?
+17. Czy można bez ograniczeń wykonywać arytmetykę na `uintptr_t`?
+18. Do czego służą `intmax_t` i `uintmax_t`?
+19. Do czego służą makra `UINT32_MAX` i `INT32_MIN`?
+20. Po co istnieją makra `UINT32_C` i `INT64_C`?
+21. Do czego służy nagłówek `<inttypes.h>`?
+22. Dlaczego `PRIu32` jest bezpieczniejszym wyborem niż zgadywanie `%u`?
+23. Czy typ `uint32_t` określa endianowość?
+24. Dlaczego struktura zawierająca `uint8_t`, `uint16_t` i `uint32_t` może mieć padding?
+25. Czy można bezrefleksyjnie wysłać strukturę C jako ramkę protokołu?
+26. Dlaczego typ o jawnej szerokości nie gwarantuje poprawnego dostępu do rejestru MCU?
+27. Co zapewnia `volatile`, a czego nie zapewnia?
+28. Dlaczego `uint8_t + uint8_t` może być obliczane po promocji do `int`?
+29. Dlaczego należy sprawdzać indeks przed wykonaniem przesunięcia bitowego?
+30. Kiedy lepiej użyć `size_t` zamiast `uint32_t`?
+31. Dlaczego format pamięci trwałej powinien być zdefiniowany niezależnie od układu struktury?
+32. Co należy sprawdzić w reference manual przed użyciem wskaźnika do rejestru?
+
+---
+
+## 24. Odpowiedzi do pytań kontrolnych
+
+1. Do deklarowania typów całkowitych o określonej, minimalnej, szybkiej lub maksymalnej szerokości oraz związanych z nimi makr.
+2. Jest to typ całkowity bez znaku o dokładnie 16 bitach.
+3. Od -128 do 127.
+4. Od 0 do 255.
+5. Od -32768 do 32767.
+6. Od 0 do 65535.
+7. Od -2147483648 do 2147483647.
+8. Od 0 do 4294967295.
+9. Nie.
+10. Ponieważ nie każda implementacja musi mieć typ o dokładnie wymaganej szerokości i bez bitów dopełniających.
+11. `uint16_t` ma dokładnie 16 bitów, a `uint_least16_t` ma co najmniej 16 bitów.
+12. Typ wybrany przez implementację jako szybki spośród typów spełniających minimalną szerokość.
+13. Nie. Może być szerszy.
+14. Nie. To wybór implementacji, a rzeczywistą wydajność należy ocenić dla konkretnego kodu i targetu.
+15. Do określonych konwersji wskaźników do typów całkowitych i z powrotem, jeśli implementacja je udostępnia.
+16. Nie.
+17. Nie. Typ nie daje ogólnej gwarancji poprawności dowolnych operacji na adresach.
+18. Do reprezentowania maksymalnych zakresów odpowiednio typów całkowitych ze znakiem i bez znaku w implementacji.
+19. Do sprawdzania granic wartości odpowiednich typów.
+20. Do tworzenia stałych o typach odpowiednich dla określonych rodzin szerokości.
+21. Do udostępniania makr formatów i skanowania typów z `<stdint.h>`.
+22. Ponieważ typ `uint32_t` nie musi być aliasem `unsigned int`, a `PRIu32` dobiera właściwy fragment formatu.
+23. Nie. Endianowość określa kolejność bajtów, a nie szerokość typu.
+24. Ze względu na wymagania wyrównania i ABI.
+25. Nie. Trzeba uwzględnić padding, endianowość i format protokołu.
+26. Ponieważ dostęp do rejestru zależy również od adresu, wyrównania, szerokości dostępu i semantyki peryferium.
+27. `volatile` informuje kompilator o istotności określonych dostępów do obiektu, ale nie zapewnia automatycznie atomowości ani synchronizacji.
+28. Ponieważ małe typy całkowite podlegają promocjom całkowitoliczbowym.
+29. Ponieważ przesunięcie o liczbę bitów równą szerokości operandu lub większą jest niezdefiniowanym zachowaniem.
+30. Gdy reprezentujemy rozmiar obiektu lub długość w bajtach C.
+31. Aby format nie zależał przypadkowo od paddingu, wyrównania, endianowości i ABI.
+32. Adres, przesunięcie, szerokość dostępu, wyrównanie, znaczenie bitów, skutki odczytu i zapisu oraz wymagane sekwencje operacji.
+
+---
+
+## 25. Najważniejsze wnioski
+
+- `<stdint.h>` udostępnia standardowe typy całkowite o jawnych wymaganiach dotyczących szerokości.
+- `int8_t`, `int16_t`, `int32_t` i `int64_t` są typami ze znakiem o dokładnej szerokości, jeśli implementacja je udostępnia.
+- `uint8_t`, `uint16_t`, `uint32_t` i `uint64_t` są ich odpowiednikami bez znaku.
+- Typy dokładnej szerokości są opcjonalne.
+- `least` oznacza co najmniej wymaganą szerokość.
+- `fast` oznacza typ wybrany przez implementację jako szybki spośród typów spełniających minimalną szerokość.
+- `intptr_t` i `uintptr_t` są opcjonalnymi typami związanymi z konwersją wskaźników.
+- `intmax_t` i `uintmax_t` obejmują maksymalne zakresy odpowiednich typów całkowitych implementacji.
+- `<inttypes.h>` udostępnia przenośne makra formatów `printf` i `scanf`.
+- Typ o jawnej szerokości nie określa endianowości, paddingu struktury ani formatu protokołu.
+- Rejestry MCU wymagają przestrzegania dokumentacji konkretnego układu.
+- `volatile` nie gwarantuje atomowości ani poprawności wszystkich operacji sprzętowych.
+- Promocje całkowitoliczbowe nadal obowiązują dla typów z `<stdint.h>`.
+- Wybór typu powinien wynikać z zakresu danych, formatu interfejsu i wymagań platformy.
+
+---
+
+## 26. Lista kontrolna przed przejściem dalej
+
+Powinieneś umieć:
+
+- [ ] wyjaśnić rolę `<stdint.h>`;
+- [ ] rozpoznać typy dokładnej szerokości;
+- [ ] podać zakresy typów 8-, 16-, 32- i 64-bitowych;
+- [ ] wyjaśnić, dlaczego typy dokładnej szerokości są opcjonalne;
+- [ ] odróżnić rodziny `exact`, `least` i `fast`;
+- [ ] wyjaśnić zastosowanie `intptr_t` i `uintptr_t`;
+- [ ] wyjaśnić zastosowanie `intmax_t` i `uintmax_t`;
+- [ ] korzystać z makr limitów i stałych;
+- [ ] używać makr formatów z `<inttypes.h>`;
+- [ ] rozpoznawać promocje typów o małej szerokości;
+- [ ] tworzyć bezpieczne maski bitowe;
+- [ ] kodować liczby w kolejności big-endian i little-endian;
+- [ ] wyjaśnić, dlaczego struktura C nie jest automatycznie formatem protokołu;
+- [ ] wskazać wymagania dotyczące dostępu do rejestrów MCU;
+- [ ] odróżnić gwarancje standardu C od właściwości konkretnej platformy.
+
+Jeżeli potrafisz wykonać mini-projekt i wyjaśnić, dlaczego kodowanie pól odbywa się jawnie, rozumiesz najważniejsze zastosowania typów o jawnej szerokości.
+
+---
+
+## Co dalej?
+
+W kolejnej lekcji przejdziemy do **2.4. Stałe, literały i zapis wartości**. Zajmiemy się sposobami zapisu liczb i znaków, typami literałów, sufiksami, stałymi symbolicznymi oraz zasadami bezpiecznego definiowania wartości w kodzie C.
+
+
+# 2.4. Rozmiary i wyrównanie
+
+## Cel rozdziału
+
+W tym rozdziale nauczysz się odczytywać rzeczywisty rozmiar typów i obiektów w języku C oraz rozumieć, dlaczego sam zapis typu nie wystarcza do przewidzenia liczby zajętych bajtów. Poznasz operator `sizeof`, makro `CHAR_BIT`, nagłówki `<limits.h>` i `<float.h>`, wymagania dotyczące wyrównania, padding w strukturach oraz wpływ ABI na układ danych.
+
+To jeden z najważniejszych rozdziałów dla programisty embedded. Gdy tworzysz strukturę opisującą ramkę komunikacyjną, mapujesz rejestr sprzętowy, zapisujesz dane w pamięci Flash albo przekazujesz strukturę pomiędzy modułami skompilowanymi różnymi narzędziami, rozmiar i układ obiektu przestają być ciekawostką. Stają się częścią poprawności programu.
+
+Po lekturze powinieneś umieć odpowiedzieć między innymi na pytania:
+
+- Czy `sizeof(char)` zawsze wynosi 1?
+- Czy 1 bajt w C zawsze ma 8 bitów?
+- Czy `sizeof(int)` musi wynosić 4?
+- Dlaczego struktura złożona z trzech pól może zajmować więcej pamięci, niż wynika z sumy rozmiarów pól?
+- Czy dwa kompilatory mogą nadać tej samej strukturze inny układ?
+- Czy `sizeof` zawsze jest obliczane podczas kompilacji?
+- Czy wyrównanie obiektu jest tym samym co jego rozmiar?
+
+---
+
+## 1. Bajt w języku C nie musi mieć ośmiu bitów
+
+W codziennym języku słowo „bajt” zwykle oznacza osiem bitów. W języku C termin ten ma jednak precyzyjniejsze znaczenie: bajt jest jednostką pamięci adresowaną przez implementację C. Liczbę bitów w bajcie określa makro `CHAR_BIT`.
+
+Makro znajduje się w nagłówku:
+
+```c
+#include <limits.h>
+```
+
+Przykład:
+
+```c
+#include <limits.h>
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Liczba bitow w bajcie C: %d\n", CHAR_BIT);
+    return 0;
+}
+```
+
+Na typowym komputerze wynik będzie następujący:
+
+```text
+Liczba bitow w bajcie C: 8
+```
+
+Nie należy jednak traktować wartości 8 jako bezwarunkowej gwarancji języka. Standard C wymaga, aby `CHAR_BIT` wynosiło co najmniej 8. Implementacja może używać bajtów szerszych niż osiem bitów.
+
+### 1.1. Bajt C a ośmiobitowy oktet
+
+Warto rozróżniać dwa pojęcia:
+
+- **bajt C** – jednostka pamięci, której rozmiar w bitach określa `CHAR_BIT`;
+- **oktet** – dokładnie osiem bitów.
+
+Na większości współczesnych platform te jednostki mają tę samą szerokość. W dokumentacji protokołów sieciowych i formatów plików często używa się pojęcia oktetu, ponieważ opisuje ono dokładnie osiem bitów niezależnie od modelu bajtu przyjętego przez język C.
+
+Jeżeli program zakłada, że jeden bajt ma osiem bitów, powinien jawnie sprawdzić to założenie:
+
+```c
+#include <limits.h>
+
+#if CHAR_BIT != 8
+#error "Ten program wymaga 8-bitowych bajtow."
+#endif
+```
+
+Takie sprawdzenie może być uzasadnione na przykład w kodzie, który bezpośrednio przetwarza format pliku zdefiniowany jako ciąg ośmiobitowych oktetów.
+
+### 1.2. Co właściwie oznacza `sizeof`?
+
+Operator `sizeof` zwraca rozmiar obiektu lub typu wyrażony w bajtach C. Nie zwraca liczby bitów.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("sizeof(char) = %zu\n", sizeof(char));
+    return 0;
+}
+```
+
+Wynik:
+
+```text
+sizeof(char) = 1
+```
+
+To gwarancja języka: `sizeof(char)` zawsze wynosi 1. Nie oznacza to jednak, że `char` zawsze ma osiem bitów. Oznacza, że `char` zajmuje dokładnie jeden bajt C.
+
+Dlatego do obliczenia liczby bitów zajmowanych przez obiekt można użyć:
+
+```c
+sizeof(object) * CHAR_BIT
+```
+
+Przykładowo:
+
+```c
+#include <limits.h>
+#include <stdio.h>
+
+int main(void)
+{
+    unsigned int value = 0;
+
+    printf("Rozmiar: %zu bajtow C\n", sizeof value);
+    printf("Liczba bitow: %zu\n", sizeof value * CHAR_BIT);
+
+    return 0;
+}
+```
+
+Warto pamiętać, że wynik opisuje rozmiar obiektu w modelu pamięci C. Nie musi odpowiadać liczbie bitów informacji, które program faktycznie wykorzystuje.
+
+---
+
+## 2. Operator `sizeof`
+
+`sizeof` jest operatorem języka C, a nie funkcją biblioteczną. Nie trzeba dołączać żadnego nagłówka, aby z niego korzystać.
+
+Operator przyjmuje:
+
+1. nazwę typu ujętą w nawiasy;
+2. wyrażenie opisujące obiekt lub wartość.
+
+Przykłady:
+
+```c
+sizeof(int)
+sizeof(double)
+sizeof(char[20])
+
+int counter = 0;
+sizeof counter
+sizeof(counter + 1)
+```
+
+Wynikiem operatora jest wartość typu `size_t`, zdefiniowanego w `<stddef.h>` i udostępnianego również przez wiele innych nagłówków standardowych.
+
+### 2.1. Dlaczego wynik ma typ `size_t`?
+
+Rozmiar obiektu nie jest liczbą ujemną. Typ `size_t` jest bez znaku i został przeznaczony do reprezentowania rozmiarów obiektów.
+
+Dlatego do wyświetlania wyniku `sizeof` należy używać specyfikatora `%zu`:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Rozmiar int: %zu\n", sizeof(int));
+    return 0;
+}
+```
+
+Nie należy bezmyślnie zastępować `%zu` przez `%d`:
+
+```c
+/* Niepoprawny sposób formatowania wyniku sizeof. */
+printf("%d\n", sizeof(int));
+```
+
+`%d` oczekuje argumentu typu `int`, natomiast `sizeof` daje `size_t`. Niezgodność typu argumentu z formatem funkcji `printf` powoduje niezdefiniowane zachowanie.
+
+### 2.2. `sizeof` typu
+
+Gdy chcemy poznać rozmiar typu, umieszczamy jego nazwę w nawiasach:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("char:        %zu\n", sizeof(char));
+    printf("short:       %zu\n", sizeof(short));
+    printf("int:         %zu\n", sizeof(int));
+    printf("long:        %zu\n", sizeof(long));
+    printf("long long:   %zu\n", sizeof(long long));
+    printf("float:       %zu\n", sizeof(float));
+    printf("double:      %zu\n", sizeof(double));
+
+    return 0;
+}
+```
+
+Program jest przenośny, ponieważ nie zakłada konkretnych rozmiarów. Odczytuje je z aktualnej implementacji.
+
+Ważne: wynik `sizeof(int)` mówi, ile bajtów zajmuje obiekt typu `int` na danej implementacji. Nie mówi samodzielnie, ile bitów ma wartość `int`, ponieważ do tego potrzebna jest również wartość `CHAR_BIT`.
+
+### 2.3. `sizeof` obiektu
+
+Można również przekazać istniejący obiekt:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    unsigned long sequence = 123UL;
+
+    printf("Rozmiar typu:   %zu\n", sizeof(unsigned long));
+    printf("Rozmiar obiektu: %zu\n", sizeof sequence);
+
+    return 0;
+}
+```
+
+W tym przypadku oba wyniki będą takie same, ponieważ obiekt `sequence` ma typ `unsigned long`.
+
+Zapis bez nawiasów jest poprawny, gdy argumentem jest wyrażenie:
+
+```c
+sizeof sequence
+```
+
+Nawiasy są jednak często stosowane dla czytelności:
+
+```c
+sizeof(sequence)
+```
+
+### 2.4. `sizeof` nie oblicza zwykłego wyrażenia
+
+W przypadku zwykłych, niezmiennowymiarowych typów `sizeof` nie wykonuje wyrażenia przekazanego jako operand. Oblicza jego typ i rozmiar.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int value = 10;
+    int result = sizeof(value++);
+
+    printf("result = %d\n", result);
+    printf("value = %d\n", value);
+
+    return 0;
+}
+```
+
+`value` nadal będzie równe 10. Operator `value++` nie zostanie wykonany, ponieważ jego wartość nie jest potrzebna do ustalenia rozmiaru typu `int`.
+
+To zachowanie jest istotne, ponieważ zapis:
+
+```c
+sizeof(expression)
+```
+
+nie powinien być traktowany jak wywołanie funkcji, która najpierw wykonuje `expression`, a następnie zwraca rozmiar wyniku.
+
+Istnieje jednak ważny wyjątek dotyczący tablic o zmiennej długości, omówiony niżej.
+
+### 2.5. Rozmiar tablicy
+
+Dla zwykłej tablicy `sizeof` zwraca rozmiar całej tablicy, a nie rozmiar wskaźnika do jej pierwszego elementu.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int values[10];
+
+    printf("Rozmiar jednego elementu: %zu\n", sizeof values[0]);
+    printf("Rozmiar calej tablicy:    %zu\n", sizeof values);
+
+    return 0;
+}
+```
+
+Liczbę elementów tablicy można obliczyć w miejscu, w którym nadal jest ona tablicą:
+
+```c
+size_t count = sizeof values / sizeof values[0];
+```
+
+Jest to klasyczny idiom języka C.
+
+Można go zapisać jako makro:
+
+```c
+#define ARRAY_COUNT(array) (sizeof(array) / sizeof((array)[0]))
+```
+
+Przykład:
+
+```c
+#include <stdio.h>
+
+#define ARRAY_COUNT(array) (sizeof(array) / sizeof((array)[0]))
+
+int main(void)
+{
+    int temperatures[] = { 18, 21, 19, 23, 20 };
+
+    printf("Liczba pomiarow: %zu\n", ARRAY_COUNT(temperatures));
+
+    return 0;
+}
+```
+
+Makro działa poprawnie dla rzeczywistej tablicy, ale nie dla wskaźnika. Nie należy używać go bezrefleksyjnie w funkcji, do której tablica została przekazana jako parametr.
+
+### 2.6. Tablica przekazana do funkcji
+
+W deklaracji parametru funkcji zapis:
+
+```c
+void process(int values[10]);
+```
+
+jest dostosowywany do parametru wskaźnikowego. Wewnątrz funkcji `values` jest parametrem typu `int *`, a nie tablicą dziesięciu elementów.
+
+```c
+#include <stdio.h>
+
+void process(int values[10])
+{
+    printf("sizeof values = %zu\n", sizeof values);
+}
+
+int main(void)
+{
+    int data[10];
+
+    printf("sizeof data = %zu\n", sizeof data);
+    process(data);
+
+    return 0;
+}
+```
+
+W `main` operator obejmuje całą tablicę. W `process` obejmuje wskaźnik. Dlatego wyniki mogą być różne.
+
+W praktyce kompilator może również ostrzec, że `sizeof` zastosowano do parametru tablicowego, który w rzeczywistości jest wskaźnikiem.
+
+Jeśli funkcja potrzebuje liczby elementów, przekaż ją jawnie:
+
+```c
+#include <stddef.h>
+#include <stdio.h>
+
+void process(const int *values, size_t count)
+{
+    for (size_t i = 0; i < count; ++i) {
+        printf("%d\n", values[i]);
+    }
+}
+
+int main(void)
+{
+    int data[] = { 4, 8, 15, 16, 23, 42 };
+    size_t count = sizeof data / sizeof data[0];
+
+    process(data, count);
+
+    return 0;
+}
+```
+
+To rozwiązanie jest czytelne i nie zależy od rozmiaru wskaźnika.
+
+### 2.7. `sizeof` a wskaźniki
+
+Rozmiar wskaźnika nie jest rozmiarem obiektu, na który wskazuje.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int value = 100;
+    int *pointer = &value;
+
+    printf("Rozmiar int:      %zu\n", sizeof value);
+    printf("Rozmiar wskaznika: %zu\n", sizeof pointer);
+    printf("Rozmiar *pointer:  %zu\n", sizeof *pointer);
+
+    return 0;
+}
+```
+
+- `sizeof pointer` zwraca rozmiar samego wskaźnika.
+- `sizeof *pointer` zwraca rozmiar obiektu typu `int`, na który wskazuje wyrażenie `*pointer`.
+
+Nie ma gwarancji, że wskaźnik ma cztery albo osiem bajtów. Jego rozmiar zależy od implementacji, architektury, modelu pamięci i ABI.
+
+Nie należy też zakładać, że wszystkie rodzaje wskaźników muszą mieć identyczny rozmiar. Standard C nie daje uniwersalnej gwarancji, że wskaźnik do funkcji i wskaźnik do obiektu mają ten sam rozmiar lub reprezentację.
+
+### 2.8. `sizeof` struktur i unii
+
+Dla struktury wynik obejmuje nie tylko rozmiary pól, ale również ewentualne bajty dopełniające.
+
+```c
+#include <stdio.h>
+
+struct Sample {
+    char code;
+    int value;
+    char status;
+};
+
+int main(void)
+{
+    printf("sizeof(struct Sample) = %zu\n", sizeof(struct Sample));
+    return 0;
+}
+```
+
+Nie wolno obliczać rozmiaru struktury wyłącznie przez dodanie rozmiarów pól. Kompilator może wstawić padding między polami oraz na końcu struktury.
+
+Dla unii rozmiar musi wystarczyć na przechowanie każdego z jej elementów członkowskich. Może również wystąpić dopełnienie wynikające z wymagań wyrównania.
+
+### 2.9. Tablice o zmiennej długości
+
+W implementacjach obsługujących tablice o zmiennej długości (VLA), zgodnych z odpowiednimi wersjami standardu C, rozmiar tablicy może być ustalany podczas wykonywania programu.
+
+```c
+#include <stddef.h>
+#include <stdio.h>
+
+void show_array_size(size_t count)
+{
+    int values[count];
+
+    printf("Liczba elementow: %zu\n", count);
+    printf("Rozmiar tablicy: %zu bajtow\n", sizeof values);
+}
+
+int main(void)
+{
+    show_array_size(12);
+    return 0;
+}
+```
+
+W tym przypadku rozmiar `values` zależy od wartości `count`. `sizeof values` jest więc obliczane podczas wykonywania programu.
+
+To wyjaśnia wyjątek od reguły, że operand `sizeof` nie jest wykonywany. Dla typu o zmiennej długości wyrażenie określające rozmiar musi zostać uwzględnione.
+
+Obsługa VLA zależy od wersji standardu i implementacji. C11 i C17 pozwalają implementacji nie obsługiwać VLA jako funkcji opcjonalnej. C23 zmienił status niektórych elementów związanych z VLA. W projektach embedded warto sprawdzić dokumentację kompilatora i ustawiony standard języka, zamiast zakładać, że VLA są dostępne.
+
+VLA mogą też powodować problemy, gdy rozmiar jest duży lub pochodzi z niezaufanych danych, ponieważ automatyczna tablica może zużyć znaczną część stosu.
+
+### 2.10. Niekompletne typy
+
+Nie można zastosować `sizeof` do typu niekompletnego, którego rozmiar nie jest jeszcze znany.
+
+```c
+struct Node;
+
+int main(void)
+{
+    /* Błąd: struct Node jest tutaj typem niekompletnym. */
+    /* size_t size = sizeof(struct Node); */
+
+    return 0;
+}
+```
+
+Po zdefiniowaniu struktury jej rozmiar staje się znany:
+
+```c
+struct Node {
+    int value;
+    struct Node *next;
+};
+
+size_t node_size = sizeof(struct Node);
+```
+
+Wyjątkiem od ogólnej zasady jest `sizeof` zastosowane do typu tablicowego o nieznanym rozmiarze — taki operand również nie daje poprawnego wyniku i nie jest dozwolony.
+
+---
+
+## 3. `<limits.h>` – granice typów całkowitych
+
+Nagłówek `<limits.h>` udostępnia makra opisujące zakresy i właściwości typów całkowitych.
+
+```c
+#include <limits.h>
+```
+
+Przykładowy program:
+
+```c
+#include <limits.h>
+#include <stdio.h>
+
+int main(void)
+{
+    printf("CHAR_BIT  = %d\n", CHAR_BIT);
+    printf("CHAR_MIN  = %d\n", CHAR_MIN);
+    printf("CHAR_MAX  = %d\n", CHAR_MAX);
+    printf("SCHAR_MIN = %d\n", SCHAR_MIN);
+    printf("SCHAR_MAX = %d\n", SCHAR_MAX);
+    printf("UCHAR_MAX = %u\n", UCHAR_MAX);
+    printf("SHRT_MIN  = %d\n", SHRT_MIN);
+    printf("SHRT_MAX  = %d\n", SHRT_MAX);
+    printf("USHRT_MAX = %u\n", USHRT_MAX);
+    printf("INT_MIN   = %d\n", INT_MIN);
+    printf("INT_MAX   = %d\n", INT_MAX);
+    printf("UINT_MAX  = %u\n", UINT_MAX);
+    printf("LONG_MIN  = %ld\n", LONG_MIN);
+    printf("LONG_MAX  = %ld\n", LONG_MAX);
+    printf("ULONG_MAX = %lu\n", ULONG_MAX);
+
+    return 0;
+}
+```
+
+Makra te są lepsze niż wpisywanie zakresów na sztywno, ponieważ opisują właściwości aktualnej implementacji.
+
+### 3.1. Najważniejsze makra
+
+| Makro | Znaczenie |
+|---|---|
+| `CHAR_BIT` | Liczba bitów w bajcie C |
+| `CHAR_MIN` | Minimalna wartość typu `char` |
+| `CHAR_MAX` | Maksymalna wartość typu `char` |
+| `SCHAR_MIN` | Minimalna wartość `signed char` |
+| `SCHAR_MAX` | Maksymalna wartość `signed char` |
+| `UCHAR_MAX` | Maksymalna wartość `unsigned char` |
+| `SHRT_MIN` | Minimalna wartość `short` |
+| `SHRT_MAX` | Maksymalna wartość `short` |
+| `USHRT_MAX` | Maksymalna wartość `unsigned short` |
+| `INT_MIN` | Minimalna wartość `int` |
+| `INT_MAX` | Maksymalna wartość `int` |
+| `UINT_MAX` | Maksymalna wartość `unsigned int` |
+| `LONG_MIN` | Minimalna wartość `long` |
+| `LONG_MAX` | Maksymalna wartość `long` |
+| `ULONG_MAX` | Maksymalna wartość `unsigned long` |
+| `LLONG_MIN` | Minimalna wartość `long long` |
+| `LLONG_MAX` | Maksymalna wartość `long long` |
+| `ULLONG_MAX` | Maksymalna wartość `unsigned long long` |
+
+### 3.2. Typ `char` i jego znak
+
+Typ `char` jest odrębnym typem, którego zachowanie pod względem znaku zależy od implementacji. Może mieć zakres odpowiadający `signed char` albo `unsigned char`.
+
+Nie należy zakładać, że zwykły `char` jest zawsze ze znakiem.
+
+```c
+#include <limits.h>
+#include <stdio.h>
+
+int main(void)
+{
+    printf("CHAR_MIN = %d\n", CHAR_MIN);
+    printf("CHAR_MAX = %d\n", CHAR_MAX);
+    return 0;
+}
+```
+
+Jeśli potrzebujesz jednoznacznie określonego zachowania dla wartości ujemnych, użyj `signed char`. Jeśli potrzebujesz typu bez znaku, użyj `unsigned char`.
+
+### 3.3. Zakresy nie są tym samym co rozmiar
+
+Makra z `<limits.h>` opisują wartości, które można reprezentować. `sizeof` opisuje rozmiar obiektu w bajtach C.
+
+Te informacje są powiązane, ale nie są identyczne.
+
+Nie wyciągaj wniosku, że `int` ma dokładnie 32 bity tylko dlatego, że na twoim komputerze `INT_MAX` wynosi 2147483647. To wynik właściwości konkretnej implementacji.
+
+Dla typu bez znaku standard definiuje reprezentowany zakres od zera do wartości maksymalnej. Dla typów ze znakiem standard określa wymagane relacje zakresów, ale nie należy zastępować sprawdzania makr zgadywaniem reprezentacji.
+
+### 3.4. Dlaczego nie obliczać granic ręcznie?
+
+Popularny wzór dla typu bez znaku o `N` bitach to:
+
+\[
+2^N - 1
+\]
+
+Dla typu ze znakiem w typowym systemie reprezentacji z uzupełnieniem do dwóch często spotyka się zakres:
+
+\[
+-2^{N-1} \ldots 2^{N-1}-1
+\]
+
+Jednak kod przenośny powinien korzystać z makr standardowych, zamiast zakładać konkretną szerokość i reprezentację.
+
+Przykładowo:
+
+```c
+#include <limits.h>
+
+int is_safe_increment(int value)
+{
+    if (value == INT_MAX) {
+        return 0;
+    }
+
+    return 1;
+}
+```
+
+Takie sprawdzenie jest poprawniejsze niż porównywanie wartości z wpisaną na stałe liczbą.
+
+---
+
+## 4. `<float.h>` – właściwości typów zmiennoprzecinkowych
+
+Typy `float`, `double` i `long double` mają właściwości opisane przez implementację. Nagłówek `<float.h>` udostępnia makra określające między innymi precyzję, zakres wykładnika i wartości graniczne.
+
+```c
+#include <float.h>
+```
+
+Przykład:
+
+```c
+#include <float.h>
+#include <stdio.h>
+
+int main(void)
+{
+    printf("FLT_RADIX   = %d\n", FLT_RADIX);
+    printf("FLT_MANT_DIG = %d\n", FLT_MANT_DIG);
+    printf("DBL_MANT_DIG = %d\n", DBL_MANT_DIG);
+    printf("FLT_MIN     = %e\n", FLT_MIN);
+    printf("FLT_MAX     = %e\n", FLT_MAX);
+    printf("DBL_MIN     = %e\n", DBL_MIN);
+    printf("DBL_MAX     = %e\n", DBL_MAX);
+    printf("FLT_EPSILON = %e\n", FLT_EPSILON);
+    printf("DBL_EPSILON = %e\n", DBL_EPSILON);
+
+    return 0;
+}
+```
+
+### 4.1. Najważniejsze makra
+
+| Makro | Znaczenie |
+|---|---|
+| `FLT_RADIX` | Podstawa reprezentacji wykładniczej |
+| `FLT_MANT_DIG` | Liczba cyfr podstawy `FLT_RADIX` w mantysie `float` |
+| `DBL_MANT_DIG` | Precyzja mantysy typu `double` |
+| `LDBL_MANT_DIG` | Precyzja mantysy typu `long double` |
+| `FLT_MIN` | Najmniejsza dodatnia znormalizowana wartość `float` |
+| `FLT_MAX` | Największa skończona wartość `float` |
+| `DBL_MIN` | Najmniejsza dodatnia znormalizowana wartość `double` |
+| `DBL_MAX` | Największa skończona wartość `double` |
+| `FLT_EPSILON` | Odległość od 1 do następnej większej reprezentowalnej wartości `float` |
+| `DBL_EPSILON` | Analogiczna wartość dla `double` |
+| `FLT_MIN_EXP` | Minimalny ujemny zakres wykładnika `float` |
+| `FLT_MAX_EXP` | Maksymalny zakres wykładnika `float` |
+
+Uwaga: `FLT_MIN` nie oznacza najmniejszej dodatniej wartości, jaką da się przechować w dowolnej sytuacji. W standardowym zestawie makr opisuje najmniejszą dodatnią wartość znormalizowaną. Implementacje obsługujące liczby subnormalne mogą reprezentować dodatnie wartości mniejsze od `FLT_MIN`.
+
+### 4.2. Rozmiar a precyzja
+
+Nie należy utożsamiać liczby bajtów zajmowanych przez `double` z gwarantowaną precyzją dziesiętną.
+
+```c
+printf("sizeof(double) = %zu\n", sizeof(double));
+printf("DBL_MANT_DIG   = %d\n", DBL_MANT_DIG);
+```
+
+Pierwsza informacja dotyczy rozmiaru obiektu. Druga opisuje precyzję mantysy w podstawie `FLT_RADIX`.
+
+Na wielu współczesnych komputerach `double` zajmuje osiem bajtów i odpowiada formatowi binarnemu o precyzji około 15–16 cyfr dziesiętnych. Nie wolno jednak przenosić tego założenia na każdą możliwą implementację C.
+
+### 4.3. `FLT_EPSILON` nie jest uniwersalną tolerancją
+
+Częsty błąd polega na używaniu `FLT_EPSILON` jako tolerancji dla każdego porównania liczb zmiennoprzecinkowych.
+
+`FLT_EPSILON` opisuje odstęp między 1 a następną większą liczbą typu `float`. Nie jest automatycznie odpowiednią tolerancją dla wartości o dowolnej skali.
+
+Przykładowo, porównanie wyników pomiarów wymaga tolerancji dobranej do jednostki, zakresu pomiarowego i wymagań aplikacji. Samo użycie `FLT_EPSILON` nie rozwiązuje tego problemu.
+
+### 4.4. Zastosowanie w embedded
+
+W systemach mikrokontrolerowych właściwości typów zmiennoprzecinkowych mają praktyczne znaczenie:
+
+- niektóre rdzenie nie mają sprzętowej jednostki FPU;
+- operacje `float` mogą być realizowane programowo;
+- `double` może mieć inną reprezentację lub koszt obliczeniowy niż oczekiwany;
+- biblioteka matematyczna może istotnie zwiększać rozmiar firmware;
+- wynik obliczeń może zależeć od ustawień kompilatora i sprzętu.
+
+Nie wybieraj typu tylko na podstawie liczby bajtów. Uwzględnij wymaganą precyzję, zakres, czas obliczeń, zużycie pamięci oraz możliwości konkretnego MCU.
+
+---
+
+## 5. Wyrównanie obiektów
+
+Wyrównanie (alignment) określa wymaganie dotyczące adresu, pod którym obiekt może być przechowywany.
+
+Niektóre typy mogą być umieszczane pod dowolnym adresem bajtowym. Inne wymagają adresów spełniających określone ograniczenie.
+
+Przykładowo, na pewnej platformie obiekt typu `int` może wymagać adresu podzielnego przez 4. Oznaczałoby to, że adres obiektu musi być wielokrotnością czterech bajtów C.
+
+To jedynie przykład. Standard C nie nakazuje, aby wyrównanie `int` wynosiło 4. Wartość zależy od implementacji.
+
+### 5.1. Dlaczego wyrównanie istnieje?
+
+Wyrównanie może wynikać z organizacji procesora i systemu pamięci.
+
+Potencjalne powody to:
+
+- łatwiejszy dostęp do danych przez jednostkę wykonawczą;
+- ograniczenia instrukcji odczytu i zapisu;
+- wydajniejszy dostęp do pamięci;
+- wymagania magistrali lub kontrolera pamięci;
+- organizacja stosu i ABI;
+- sposób przekazywania argumentów i zwracania wartości.
+
+Na jednej architekturze nieprawidłowo wyrównany dostęp może być obsługiwany wolniej. Na innej może powodować wyjątek sprzętowy. Jeszcze inna może obsługiwać go przez kilka operacji.
+
+Nie wolno zakładać, że zachowanie nieprawidłowo wyrównanego dostępu będzie takie samo na wszystkich platformach.
+
+### 5.2. Rozmiar i wyrównanie to dwie różne rzeczy
+
+Rozmiar obiektu odpowiada na pytanie: ile bajtów C zajmuje obiekt?
+
+Wyrównanie odpowiada na pytanie: jakie ograniczenie musi spełniać adres obiektu?
+
+Przykładowo typ może mieć:
+
+- rozmiar 4 bajtów;
+- wymagane wyrównanie 4 bajtów.
+
+Ale nie ma ogólnej zasady, że wyrównanie musi być równe rozmiarowi.
+
+Możliwa jest również sytuacja, w której obiekt ma rozmiar 16 bajtów, ale wymagane wyrównanie wynosi 8 bajtów.
+
+### 5.3. Operator `_Alignof`
+
+Od C11 język C udostępnia operator `_Alignof`, który pozwala zapytać o wymaganie wyrównania typu.
+
+```c
+#include <stdalign.h>
+#include <stdio.h>
+
+int main(void)
+{
+    printf("alignof(char)   = %zu\n", _Alignof(char));
+    printf("alignof(int)    = %zu\n", _Alignof(int));
+    printf("alignof(double) = %zu\n", _Alignof(double));
+
+    return 0;
+}
+```
+
+Operator `_Alignof` przyjmuje nazwę typu, a wynik ma typ `size_t`.
+
+W kodzie C11 i C17 można używać makra `alignof` z `<stdalign.h>`, które jest wygodną nazwą dla `_Alignof`:
+
+```c
+#include <stdalign.h>
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Wyrównanie int: %zu\n", alignof(int));
+    return 0;
+}
+```
+
+W C23 `alignof` jest słowem kluczowym języka. Przy pisaniu kodu przeznaczonego dla różnych wersji standardu warto zwracać uwagę na tryb kompilacji i dostępność nagłówka.
+
+### 5.4. Wyrównanie typu a wyrównanie obiektu
+
+Wyrównanie typu określa wymaganie dla obiektów tego typu. W C11 i nowszym można również zadeklarować obiekt z silniejszym wymaganiem wyrównania za pomocą `_Alignas`.
+
+Przykład:
+
+```c
+#include <stdalign.h>
+
+_Alignas(16) unsigned char dma_buffer[64];
+```
+
+Deklaracja wymaga, aby obiekt `dma_buffer` miał wyrównanie co najmniej takie, jak określone przez argument `_Alignas`, o ile żądanie jest poprawne dla implementacji.
+
+W praktyce można spotkać również zapis:
+
+```c
+alignas(16) unsigned char dma_buffer[64];
+```
+
+W kodzie wieloplatformowym trzeba sprawdzić, czy kompilator i docelowy standard obsługują używaną postać.
+
+Nie należy mylić `_Alignas` z `_Alignof`:
+
+- `_Alignas` wpływa na wymaganie wyrównania deklarowanego obiektu;
+- `_Alignof` odczytuje wymaganie wyrównania typu.
+
+### 5.5. Wyrównanie a DMA
+
+W systemach embedded wyrównanie może mieć znaczenie dla buforów używanych przez DMA.
+
+Kontroler DMA może wymagać, aby bufor:
+
+- zaczynał się pod adresem wyrównanym do określonej granicy;
+- znajdował się w odpowiednim obszarze pamięci;
+- miał rozmiar będący wielokrotnością określonej jednostki;
+- nie przekraczał granicy strony lub obszaru;
+- spełniał dodatkowe wymagania cache.
+
+Samo `_Alignas(32)` nie gwarantuje, że bufor będzie dostępny dla danego kontrolera DMA. Nie gwarantuje również spójności cache, odpowiedniej sekcji linkera ani poprawnego adresu fizycznego.
+
+To, czy DMA może używać danego obiektu, wynika z dokumentacji MCU, kontrolera DMA, pamięci i toolchaina.
+
+---
+
+## 6. Padding – bajty dopełniające
+
+Kompilator może wstawiać do obiektów bajty dopełniające (padding), aby spełnić wymagania wyrównania.
+
+Padding nie jest dodatkowym polem zadeklarowanym przez programistę. Jest elementem układu obiektu wynikającym z reguł języka i implementacji.
+
+Najłatwiej zobaczyć to na strukturach.
+
+### 6.1. Przykład struktury
+
+```c
+struct Record {
+    char code;
+    int value;
+    char state;
+};
+```
+
+Na typowej platformie, na której:
+
+- `char` zajmuje 1 bajt;
+- `int` zajmuje 4 bajty;
+- wyrównanie `int` wynosi 4 bajty;
+
+układ może wyglądać następująco:
+
+```text
+Offset  Rozmiar  Zawartość
+0       1        code
+1       3        padding
+4       4        value
+8       1        state
+9       3        padding końcowy
+-------------------------
+Razem: 12 bajtów
+```
+
+Suma rozmiarów pól wynosi 6 bajtów, ale struktura zajmuje 12 bajtów.
+
+To nie jest błąd kompilatora. Układ pozwala umieścić `value` pod adresem spełniającym jego wymagania wyrównania. Dopełnienie na końcu może z kolei sprawić, że kolejne elementy tablicy struktur również będą prawidłowo wyrównane.
+
+### 6.2. Sprawdź rzeczywisty układ
+
+Nie należy zgadywać paddingu. Można sprawdzić rozmiar i przesunięcia pól za pomocą `sizeof` oraz `offsetof`.
+
+```c
+#include <stddef.h>
+#include <stdio.h>
+
+struct Record {
+    char code;
+    int value;
+    char state;
+};
+
+int main(void)
+{
+    printf("sizeof(struct Record) = %zu\n", sizeof(struct Record));
+    printf("code offset  = %zu\n", offsetof(struct Record, code));
+    printf("value offset = %zu\n", offsetof(struct Record, value));
+    printf("state offset = %zu\n", offsetof(struct Record, state));
+
+    return 0;
+}
+```
+
+Makro `offsetof` jest zdefiniowane w `<stddef.h>`. Zwraca przesunięcie pola względem początku obiektu struktury.
+
+To narzędzie jest przydatne przy analizowaniu ABI, ale wynik opisuje konkretną implementację i konfigurację kompilacji.
+
+### 6.3. Padding końcowy
+
+Padding może wystąpić nie tylko między polami, lecz także na końcu struktury.
+
+Dlaczego?
+
+Wyobraź sobie tablicę:
+
+```c
+struct Record records[10];
+```
+
+Każdy element tablicy zaczyna się po poprzednim. Jeśli rozmiar struktury nie uwzględniałby wymaganego dopełnienia końcowego, początek kolejnego elementu mógłby nie spełniać wymagań wyrównania jego pól.
+
+Dlatego `sizeof(struct Record)` musi uwzględniać taki rozmiar, aby elementy tablicy mogły być rozmieszczone prawidłowo.
+
+### 6.4. Kolejność pól ma znaczenie
+
+Zmiana kolejności pól może zmienić ilość paddingu.
+
+```c
+struct First {
+    char a;
+    int b;
+    char c;
+};
+
+struct Second {
+    int b;
+    char a;
+    char c;
+};
+```
+
+Na wielu typowych platformach `Second` może zajmować mniej pamięci niż `First`, ponieważ pola o większych wymaganiach wyrównania znajdują się na początku.
+
+Nie jest to jednak uniwersalna gwarancja konkretnej oszczędności. Ostateczny układ zależy od ABI i kompilatora.
+
+### 6.5. Praktyczny eksperyment
+
+```c
+#include <stddef.h>
+#include <stdio.h>
+
+struct First {
+    char a;
+    int b;
+    char c;
+};
+
+struct Second {
+    int b;
+    char a;
+    char c;
+};
+
+int main(void)
+{
+    printf("First:  %zu bajtow\n", sizeof(struct First));
+    printf("Second: %zu bajtow\n", sizeof(struct Second));
+
+    printf("\nFirst offsets:\n");
+    printf("a = %zu\n", offsetof(struct First, a));
+    printf("b = %zu\n", offsetof(struct First, b));
+    printf("c = %zu\n", offsetof(struct First, c));
+
+    printf("\nSecond offsets:\n");
+    printf("b = %zu\n", offsetof(struct Second, b));
+    printf("a = %zu\n", offsetof(struct Second, a));
+    printf("c = %zu\n", offsetof(struct Second, c));
+
+    return 0;
+}
+```
+
+Uruchom program na kilku platformach lub z różnymi kompilatorami. Zapisz wyniki i porównaj je z wymaganiami wyrównania typów.
+
+### 6.6. Czy padding można odczytywać?
+
+Bajty paddingu nie są zwykłymi polami struktury. Ich wartości mogą być nieokreślone lub nie mieć stabilnego znaczenia dla programu.
+
+Nie należy traktować ich jako danych aplikacji.
+
+Szczególnie niebezpieczny jest kod, który porównuje całe struktury przez `memcmp`:
+
+```c
+#include <string.h>
+
+struct User {
+    char role;
+    int id;
+};
+
+int same_user(const struct User *a, const struct User *b)
+{
+    return memcmp(a, b, sizeof *a) == 0;
+}
+```
+
+To nie jest ogólnie poprawny sposób porównywania wartości struktur. Nawet jeśli wszystkie pola mają takie same wartości, bajty paddingu mogą być różne.
+
+Porównuj pola jawnie:
+
+```c
+int same_user(const struct User *a, const struct User *b)
+{
+    return a->role == b->role && a->id == b->id;
+}
+```
+
+Analogiczny problem dotyczy haszowania i wysyłania surowej reprezentacji struktury.
+
+### 6.7. Padding a bezpieczeństwo
+
+Padding może ujawnić dane, których programista nie zamierzał przekazać.
+
+Jeśli program wyśle całą strukturę przez sieć lub zapisze ją do pliku, może przesłać również bajty dopełniające. W zależności od sposobu inicjalizacji i implementacji mogą one zawierać nieprzewidywalną zawartość.
+
+Dlatego nie należy bezpośrednio serializować struktur przez:
+
+```c
+send(socket, &message, sizeof message, 0);
+```
+
+jeżeli format protokołu nie został specjalnie zdefiniowany jako zgodny z konkretnym ABI i reprezentacją.
+
+Bezpieczniejszym podejściem jest jawne kodowanie każdego pola do bufora o określonym formacie.
+
+---
+
+## 7. Układ struktur, unii i bit-fields
+
+### 7.1. Struktura
+
+W strukturze każdy element członkowski ma własne miejsce w obiekcie. Pola są rozmieszczane w kolejności deklaracji, ale pomiędzy nimi mogą pojawić się obszary paddingu.
+
+Standard gwarantuje określone właściwości kolejności pól, lecz nie definiuje jednego uniwersalnego układu bajtowego dla wszystkich implementacji.
+
+### 7.2. Unia
+
+W unii wszystkie pola współdzielą ten sam obszar pamięci.
+
+```c
+union Value {
+    unsigned int integer;
+    float real;
+    unsigned char bytes[8];
+};
+```
+
+Rozmiar unii jest wystarczający do przechowania największego z jej elementów członkowskich, z uwzględnieniem wymagań wyrównania i ewentualnego dopełnienia.
+
+Nie oznacza to, że wszystkie pola są przechowywane jednocześnie. W danym momencie program zwykle interpretuje wspólny obszar pamięci przez jeden z członków unii, z uwzględnieniem reguł języka dotyczących odczytu i reprezentacji.
+
+### 7.3. Pola bitowe
+
+Pola bitowe pozwalają określić szerokość pola w bitach:
+
+```c
+struct Flags {
+    unsigned int ready : 1;
+    unsigned int error : 1;
+    unsigned int mode  : 3;
+};
+```
+
+Nie oznacza to jednak, że standard gwarantuje identyczny układ bitów na wszystkich platformach.
+
+Między implementacjami mogą różnić się między innymi:
+
+- kolejność przydzielania pól bitowych w jednostce pamięci;
+- sposób rozmieszczania pól w jednostkach alokacji;
+- zachowanie przy przekraczaniu granicy jednostki;
+- wyrównanie i rozmiar jednostki używanej do przechowywania pól.
+
+Pola bitowe mogą być przydatne do reprezentowania flag w lokalnym kodzie, ale nie są automatycznie przenośnym formatem rejestru sprzętowego ani protokołu.
+
+Jeśli dokumentacja MCU definiuje dokładne pozycje bitów rejestru, często bezpieczniej jest użyć maskowania i przesunięć na typie o jawnie dobranej szerokości, z uwzględnieniem wymagań dostępu do rejestru.
+
+---
+
+## 8. ABI – dlaczego dwa programy mogą widzieć inny układ danych?
+
+ABI (Application Binary Interface) opisuje reguły współpracy skompilowanych modułów na poziomie binarnym. Obejmuje między innymi:
+
+- konwencję wywoływania funkcji;
+- sposób przekazywania argumentów;
+- sposób zwracania wartości;
+- rozmiary i wyrównania typów;
+- układ struktur i unii;
+- reprezentację niektórych typów;
+- nazewnictwo symboli i reguły linkowania;
+- wykorzystanie rejestrów i stosu.
+
+ABI nie jest tym samym co standard języka C.
+
+Standard C opisuje abstrakcyjne reguły języka. ABI określa wiele szczegółów potrzebnych do tego, aby pliki obiektowe i biblioteki mogły współpracować na konkretnej platformie.
+
+### 8.1. Ten sam kod, różne ABI
+
+Rozważmy:
+
+```c
+struct PacketInfo {
+    unsigned char type;
+    unsigned int length;
+    unsigned short checksum;
+};
+```
+
+Kompilator musi ustalić:
+
+- rozmiar `unsigned int`;
+- rozmiar i wyrównanie `unsigned short`;
+- przesunięcia pól;
+- padding pomiędzy polami;
+- końcowe dopełnienie struktury.
+
+Różne ABI mogą przyjąć inne reguły. W konsekwencji `sizeof(struct PacketInfo)` i wartości `offsetof` mogą się różnić.
+
+### 8.2. Dlaczego ma to znaczenie przy bibliotekach?
+
+Wyobraź sobie, że moduł A został skompilowany z jedną konfiguracją ABI, a moduł B z inną. Oba używają deklaracji tej samej struktury, ale inaczej interpretują jej układ.
+
+Moduł A może zapisać `length` pod jednym przesunięciem, podczas gdy moduł B odczyta pod innym. Program może się skompilować, a nawet poprawnie zlinkować, ale działać błędnie.
+
+Dlatego wszystkie moduły, które współdzielą struktury i funkcje na poziomie binarnym, muszą być zgodne pod względem ABI.
+
+### 8.3. ABI a rozmiar `long`
+
+Klasyczny przykład różnic ABI dotyczy typu `long`.
+
+Na wielu systemach spotyka się modele:
+
+| Model | `int` | `long` | wskaźnik |
+|---|---:|---:|---:|
+| ILP32 | 32 bity | 32 bity | 32 bity |
+| LP64 | 32 bity | 64 bity | 64 bity |
+| LLP64 | 32 bity | 32 bity | 64 bity |
+
+Tabela przedstawia popularne modele danych, a nie wymagania standardu C.
+
+Przykładowo systemy uniksowe 64-bitowe często używają LP64, a 64-bitowy Windows używa modelu LLP64.
+
+To oznacza, że przejście z jednej platformy na drugą nie musi zmieniać rozmiaru `int`, ale może zmienić rozmiar `long`.
+
+### 8.4. Nie mieszaj plików obiektowych z różnych konfiguracji
+
+W praktyce trzeba zachować zgodność:
+
+- architektury docelowej;
+- ABI;
+- opcji kompilatora wpływających na układ danych;
+- ustawień pakowania struktur;
+- wersji i konfiguracji bibliotek;
+- deklaracji widocznych dla wszystkich modułów.
+
+Opcje takie jak pakowanie struktur mogą zmienić układ danych. Jeśli jedna część programu używa ustawień domyślnych, a druga wymusza inne pakowanie, wspólna struktura może być interpretowana niezgodnie.
+
+---
+
+## 9. Dlaczego `int` nie zawsze ma 32 bity?
+
+To pytanie warto zapamiętać, ponieważ jest źródłem wielu błędów w kodzie przenośnym.
+
+Standard C nie definiuje `int` jako typu o stałej szerokości 32 bitów. Definiuje minimalne wymagania dotyczące jego zakresu i relacje z innymi typami całkowitymi.
+
+`int` ma być typem naturalnym dla danej implementacji, a jego rozmiar zależy od platformy i ABI.
+
+Na wielu współczesnych komputerach `int` ma 32 bity, ale nie jest to uniwersalna gwarancja.
+
+### 9.1. Historyczne i współczesne platformy
+
+W przeszłości spotykano implementacje, na których `int` miał 16 bitów. W systemach embedded nadal można spotkać architektury i kompilatory z nietypowymi rozmiarami typów.
+
+Na typowym komputerze PC:
+
+```c
+sizeof(int) * CHAR_BIT
+```
+
+często zwróci 32.
+
+Na innej platformie wynik może być inny.
+
+### 9.2. `int` nie jest synonimem `int32_t`
+
+To dwa różne pojęcia:
+
+- `int` – podstawowy typ całkowity, którego rozmiar i zakres zależą od implementacji;
+- `int32_t` – opcjonalny typ z `<stdint.h>`, który istnieje wtedy, gdy implementacja udostępnia dokładnie 32-bitowy typ całkowity ze znakiem bez bitów dopełniających.
+
+Jeśli interfejs wymaga dokładnie 32-bitowej wartości, `int32_t` może być właściwym wyborem, o ile typ jest dostępny.
+
+Jeśli potrzebujesz ogólnego typu całkowitego o co najmniej wymaganym zakresie, typy standardowe lub rodziny `int_leastN_t` mogą być lepsze.
+
+### 9.3. Nie zakładaj rozmiaru przez nazwę
+
+Nazwa `long` nie oznacza „zawsze 64 bity”. Nazwa `short` nie oznacza „zawsze 16 bitów”. Nazwa `int` nie oznacza „zawsze 32 bity”.
+
+Właściwości należy sprawdzać:
+
+```c
+#include <limits.h>
+#include <stdio.h>
+
+int main(void)
+{
+    printf("char:      %zu bajtow, zakres %d..%d\n",
+           sizeof(char), CHAR_MIN, CHAR_MAX);
+
+    printf("short:     %zu bajtow, zakres %d..%d\n",
+           sizeof(short), SHRT_MIN, SHRT_MAX);
+
+    printf("int:       %zu bajtow, zakres %d..%d\n",
+           sizeof(int), INT_MIN, INT_MAX);
+
+    printf("long:      %zu bajtow, zakres %ld..%ld\n",
+           sizeof(long), LONG_MIN, LONG_MAX);
+
+    printf("long long: %zu bajtow, zakres %lld..%lld\n",
+           sizeof(long long), LLONG_MIN, LLONG_MAX);
+
+    return 0;
+}
+```
+
+W ten sposób program opisuje rzeczywistą implementację, zamiast powielać założenia dotyczące innej platformy.
+
+---
+
+## 10. Układ danych a systemy embedded
+
+Rozmiar i wyrównanie mają szczególne znaczenie w oprogramowaniu mikrokontrolerów.
+
+### 10.1. Ograniczona pamięć RAM
+
+Jeśli mikrokontroler ma niewielką ilość RAM, padding może mieć zauważalny wpływ na zużycie pamięci.
+
+Przykładowo tablica tysiąca struktur, z których każda ma kilka bajtów paddingu, może zużywać znacznie więcej RAM niż wynikałoby z prostego dodania rozmiarów pól.
+
+Warto analizować:
+
+- rozmiar pojedynczej struktury;
+- liczbę elementów tablicy;
+- wyrównanie;
+- padding;
+- wymagania DMA;
+- koszty dostępu do danych.
+
+### 10.2. Rejestry sprzętowe
+
+W kodzie MCU często spotyka się wskaźniki do rejestrów:
+
+```c
+#include <stdint.h>
+
+#define GPIO_STATUS (*(volatile uint32_t *)0x40020010u)
+```
+
+Ten przykład jest ilustracyjny. Adres i typ rejestru muszą pochodzić z dokumentacji konkretnego układu.
+
+Przy rejestrach sprzętowych ważne są:
+
+- szerokość rejestru;
+- wymagane wyrównanie adresu;
+- dozwolona szerokość dostępu;
+- semantyka odczytu i zapisu;
+- bity tylko do odczytu lub tylko do zapisu;
+- skutki uboczne odczytu;
+- wymagania dotyczące `volatile` i barier pamięci.
+
+Samo użycie `uint32_t` nie gwarantuje, że każdy dostęp będzie poprawny dla konkretnego rejestru. Typ musi być zgodny z dokumentacją sprzętu i wymaganiami kompilatora.
+
+### 10.3. Struktury mapujące rejestry
+
+Czasami biblioteki producenta opisują blok rejestrów za pomocą struktur. Takie rozwiązanie wymaga kontroli układu danych.
+
+```c
+#include <stddef.h>
+#include <stdint.h>
+
+typedef struct {
+    volatile uint32_t CONTROL;
+    volatile uint32_t STATUS;
+    volatile uint32_t DATA;
+} DeviceRegisters;
+```
+
+Jeżeli dokumentacja producenta mówi, że rejestry znajdują się pod określonymi przesunięciami, należy zweryfikować je przez `offsetof`:
+
+```c
+_Static_assert(offsetof(DeviceRegisters, CONTROL) == 0,
+               "Nieprawidlowe przesuniecie CONTROL");
+
+_Static_assert(offsetof(DeviceRegisters, STATUS) == 4,
+               "Nieprawidlowe przesuniecie STATUS");
+
+_Static_assert(offsetof(DeviceRegisters, DATA) == 8,
+               "Nieprawidlowe przesuniecie DATA");
+```
+
+`_Static_assert` jest dostępny od C11. Pozwala przerwać kompilację, jeśli założenie dotyczące układu nie jest spełnione.
+
+W prawdziwym projekcie trzeba dodatkowo uwzględnić:
+
+- bazowy adres bloku rejestrów;
+- wymagane wyrównanie;
+- zarezerwowane obszary;
+- szerokość dostępu;
+- specyfikę kompilatora;
+- dokumentację producenta.
+
+Nie należy tworzyć mapowania rejestrów wyłącznie na podstawie przypuszczeń.
+
+### 10.4. Pamięć trwała i format pliku
+
+Zapisanie struktury bezpośrednio do Flash lub pliku:
+
+```c
+fwrite(&record, sizeof record, 1, file);
+```
+
+zapisuje reprezentację obiektu danej implementacji, a nie automatycznie przenośny format danych.
+
+Problemem mogą być:
+
+- padding;
+- kolejność bajtów;
+- rozmiary typów;
+- reprezentacja liczb zmiennoprzecinkowych;
+- zmiany układu po aktualizacji firmware;
+- zmiany ABI między wersjami;
+- różnice kompilatorów.
+
+Dla trwałego formatu danych lepiej zdefiniować jawny układ bajtów, wersję formatu i sposób kodowania każdego pola.
+
+### 10.5. Bufory i wyrównanie
+
+Przykład bufora:
+
+```c
+#include <stdalign.h>
+#include <stdint.h>
+
+alignas(16) uint8_t receive_buffer[128];
+```
+
+Wyrównanie może być przydatne, jeśli wymagają go instrukcje procesora, kontroler DMA lub biblioteka kryptograficzna.
+
+Nie zakładaj jednak, że `alignas(16)` rozwiązuje wszystkie wymagania platformy. Może być konieczne umieszczenie obiektu w określonej sekcji pamięci za pomocą rozszerzenia kompilatora lub skryptu linkera.
+
+---
+
+## 11. Jak diagnozować rozmiary i wyrównanie?
+
+Zamiast zgadywać, przygotuj mały program diagnostyczny.
+
+```c
+#include <limits.h>
+#include <stddef.h>
+#include <stdalign.h>
+#include <stdio.h>
+
+struct Diagnostic {
+    char tag;
+    int counter;
+    double measurement;
+    char state;
+};
+
+int main(void)
+{
+    printf("CHAR_BIT = %d\n", CHAR_BIT);
+
+    printf("\nRozmiary:\n");
+    printf("char   = %zu\n", sizeof(char));
+    printf("short  = %zu\n", sizeof(short));
+    printf("int    = %zu\n", sizeof(int));
+    printf("long   = %zu\n", sizeof(long));
+    printf("float  = %zu\n", sizeof(float));
+    printf("double = %zu\n", sizeof(double));
+
+    printf("\nWyrownania:\n");
+    printf("char   = %zu\n", alignof(char));
+    printf("int    = %zu\n", alignof(int));
+    printf("double = %zu\n", alignof(double));
+
+    printf("\nStruktura Diagnostic:\n");
+    printf("sizeof = %zu\n", sizeof(struct Diagnostic));
+    printf("tag offset         = %zu\n",
+           offsetof(struct Diagnostic, tag));
+    printf("counter offset     = %zu\n",
+           offsetof(struct Diagnostic, counter));
+    printf("measurement offset = %zu\n",
+           offsetof(struct Diagnostic, measurement));
+    printf("state offset       = %zu\n",
+           offsetof(struct Diagnostic, state));
+
+    return 0;
+}
+```
+
+Program wykorzystuje `alignof` z `<stdalign.h>`. Dla C11/C17 można też zapisać `_Alignof`.
+
+Uruchom go z różnymi kompilatorami i dla różnych architektur docelowych. Porównuj wyniki, ale nie traktuj wyniku z komputera PC jako specyfikacji mikrokontrolera.
+
+### 11.1. Przydatne opcje kompilatora
+
+Warto włączyć ostrzeżenia:
+
+```sh
+gcc -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow diagnostic.c -o diagnostic
+```
+
+Dla Clang można użyć podobnego zestawu:
+
+```sh
+clang -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow diagnostic.c -o diagnostic
+```
+
+Dostępność i znaczenie poszczególnych opcji zależą od kompilatora.
+
+W projektach embedded sprawdzaj również dokumentację toolchaina i opcje określające architekturę oraz ABI. Samo uruchomienie programu na komputerze hosta nie opisuje automatycznie układu danych na MCU.
+
+---
+
+## 12. Najczęstsze błędy
+
+### Błąd 1: założenie, że `sizeof(char)` wynosi osiem bitów
+
+`sizeof(char)` wynosi 1 bajt C. Liczbę bitów w tym bajcie opisuje `CHAR_BIT`.
+
+### Błąd 2: założenie, że `sizeof(int)` zawsze wynosi 4
+
+Rozmiar `int` zależy od implementacji. Sprawdzaj `sizeof(int)` i `INT_MAX`.
+
+### Błąd 3: używanie `%d` do wyświetlania `sizeof`
+
+Wynik `sizeof` ma typ `size_t`. Używaj `%zu`.
+
+### Błąd 4: liczenie rozmiaru struktury jako sumy pól
+
+Struktura może zawierać padding pomiędzy polami i na końcu.
+
+### Błąd 5: używanie `sizeof` na parametrze tablicowym
+
+Parametr zadeklarowany jako tablica jest dostosowywany do wskaźnika. Przekazuj liczbę elementów osobno.
+
+### Błąd 6: porównywanie struktur przez `memcmp`
+
+Padding może mieć różną zawartość. Porównuj pola, a nie surową reprezentację całej struktury.
+
+### Błąd 7: wysyłanie struktury jako protokołu
+
+Układ struktury może zależeć od ABI, paddingu, kolejności bajtów i reprezentacji typów. Serializuj pola jawnie.
+
+### Błąd 8: utożsamianie rozmiaru z wyrównaniem
+
+To różne właściwości. `sizeof` odpowiada na pytanie o rozmiar, `_Alignof` o wymaganie wyrównania typu.
+
+### Błąd 9: zakładanie, że wyrównanie 16 bajtów gwarantuje poprawność DMA
+
+DMA może mieć dodatkowe wymagania dotyczące obszaru pamięci, cache, granic transferu i dostępności adresu.
+
+### Błąd 10: traktowanie wyniku z jednej platformy jako reguły C
+
+Wynik `sizeof` i układ struktur należy interpretować w kontekście konkretnej implementacji, ABI i opcji kompilacji.
+
+---
+
+## 13. Dobre praktyki
+
+1. Używaj `sizeof` zamiast wpisywać na sztywno rozmiary obiektów.
+2. Do wyświetlania `size_t` stosuj `%zu`.
+3. Używaj `CHAR_BIT`, gdy liczba bitów w bajcie ma znaczenie.
+4. Korzystaj z `<limits.h>` i `<float.h>` zamiast wpisywać granice typów na stałe.
+5. Sprawdzaj układ struktur za pomocą `offsetof`.
+6. Używaj `_Alignof` lub `alignof`, gdy wymagane jest poznanie wyrównania.
+7. Stosuj `_Static_assert` do sprawdzania krytycznych założeń kompilacyjnych.
+8. Nie serializuj struktur przez kopiowanie ich surowej pamięci, jeśli format nie jest ściśle związany z konkretnym ABI.
+9. Nie porównuj całych struktur przez `memcmp`, jeśli mogą zawierać padding.
+10. W kodzie embedded sprawdzaj wymagania DMA i rejestrów w dokumentacji konkretnego MCU.
+11. Nie zakładaj, że host i target mają ten sam model danych.
+12. Traktuj opcje pakowania struktur jako część kontraktu ABI.
+
+---
+
+## 14. Ćwiczenia
+
+### Ćwiczenie 1 – rozmiary typów
+
+Napisz program, który wyświetli rozmiary:
+
+- `char`;
+- `short`;
+- `int`;
+- `long`;
+- `long long`;
+- `float`;
+- `double`;
+- `long double`.
+
+Nie wpisuj oczekiwanych rozmiarów na sztywno.
+
+### Ćwiczenie 2 – liczba bitów w bajcie
+
+Wyświetl `CHAR_BIT`. Następnie oblicz liczbę bitów zajmowanych przez obiekt typu `unsigned long`.
+
+### Ćwiczenie 3 – tablica
+
+Zadeklaruj tablicę 25 elementów typu `int`. Oblicz:
+
+- rozmiar jednego elementu;
+- rozmiar całej tablicy;
+- liczbę elementów na podstawie `sizeof`.
+
+### Ćwiczenie 4 – pułapka wskaźnika
+
+Przekaż tablicę do funkcji. Wyświetl `sizeof` tablicy w `main` oraz `sizeof` parametru w funkcji. Wyjaśnij różnicę.
+
+### Ćwiczenie 5 – granice typów
+
+Wyświetl minimalne i maksymalne wartości `short`, `int`, `long` oraz `long long`, korzystając z `<limits.h>`.
+
+### Ćwiczenie 6 – właściwości `double`
+
+Wyświetl `sizeof(double)`, `DBL_MANT_DIG`, `DBL_MIN`, `DBL_MAX` i `DBL_EPSILON`. Wyjaśnij, dlaczego te wartości opisują różne właściwości.
+
+### Ćwiczenie 7 – padding
+
+Zdefiniuj trzy struktury zawierające pola `char`, `int` i `short`, ale w innej kolejności. Porównaj ich rozmiary i przesunięcia pól.
+
+### Ćwiczenie 8 – `offsetof`
+
+Dla wybranej struktury wypisz przesunięcie każdego pola. Spróbuj przewidzieć układ przed uruchomieniem programu, a następnie porównaj przewidywania z wynikiem.
+
+### Ćwiczenie 9 – wyrównanie
+
+Wyświetl `_Alignof` dla podstawowych typów. Porównaj wartości z ich rozmiarami. Czy zawsze są równe?
+
+### Ćwiczenie 10 – kontrola ABI
+
+Skompiluj program diagnostyczny dla dwóch dostępnych konfiguracji, na przykład 32-bitowej i 64-bitowej, jeśli twój toolchain je obsługuje. Porównaj `sizeof`, `alignof` i `offsetof`.
+
+### Ćwiczenie 11 – błąd `memcmp`
+
+Napisz funkcję porównującą dwie struktury przez `memcmp`, a następnie zastąp ją porównaniem pól. Wyjaśnij, dlaczego druga wersja jest właściwsza.
+
+### Ćwiczenie 12 – format protokołu
+
+Zdefiniuj strukturę zawierającą identyfikator, długość i flagi. Nie wysyłaj jej bezpośrednio. Zapisz każde pole do tablicy bajtów według jawnie ustalonego formatu.
+
+---
+
+## 15. Mini-projekt: diagnostyka układu pamięci
+
+Celem projektu jest przygotowanie programu, który raportuje właściwości typów i wybranych struktur. Program ma być możliwy do uruchomienia na komputerze hosta oraz, po dostosowaniu środowiska wejścia/wyjścia, na platformie embedded.
+
+### Wymagania
+
+Program powinien:
+
+1. wypisać `CHAR_BIT`;
+2. wypisać rozmiary podstawowych typów;
+3. wypisać wyrównania wybranych typów;
+4. wypisać zakresy typów całkowitych;
+5. wypisać wybrane właściwości `float` i `double`;
+6. zdefiniować co najmniej dwie struktury o różnej kolejności pól;
+7. wypisać rozmiary tych struktur;
+8. wypisać przesunięcia pól za pomocą `offsetof`;
+9. sprawdzić wybrane założenia przez `_Static_assert`.
+
+### Przykładowy kod
+
+```c
+#include <float.h>
+#include <limits.h>
+#include <stddef.h>
+#include <stdalign.h>
+#include <stdio.h>
+
+struct LayoutA {
+    char kind;
+    int value;
+    short status;
+};
+
+struct LayoutB {
+    int value;
+    short status;
+    char kind;
+};
+
+_Static_assert(sizeof(char) == 1,
+               "sizeof(char) musi wynosic 1");
+
+int main(void)
+{
+    printf("=== Model pamieci ===\n");
+    printf("CHAR_BIT: %d\n", CHAR_BIT);
+
+    printf("\n=== Typy calkowite ===\n");
+    printf("char:      size=%zu align=%zu\n",
+           sizeof(char), alignof(char));
+    printf("short:     size=%zu align=%zu\n",
+           sizeof(short), alignof(short));
+    printf("int:       size=%zu align=%zu\n",
+           sizeof(int), alignof(int));
+    printf("long:      size=%zu align=%zu\n",
+           sizeof(long), alignof(long));
+    printf("long long: size=%zu align=%zu\n",
+           sizeof(long long), alignof(long long));
+
+    printf("\n=== Typy zmiennoprzecinkowe ===\n");
+    printf("float:  size=%zu mantissa=%d\n",
+           sizeof(float), FLT_MANT_DIG);
+    printf("double: size=%zu mantissa=%d\n",
+           sizeof(double), DBL_MANT_DIG);
+
+    printf("\n=== Zakres int ===\n");
+    printf("INT_MIN = %d\n", INT_MIN);
+    printf("INT_MAX = %d\n", INT_MAX);
+
+    printf("\n=== LayoutA ===\n");
+    printf("size   = %zu\n", sizeof(struct LayoutA));
+    printf("kind   = %zu\n", offsetof(struct LayoutA, kind));
+    printf("value  = %zu\n", offsetof(struct LayoutA, value));
+    printf("status = %zu\n", offsetof(struct LayoutA, status));
+
+    printf("\n=== LayoutB ===\n");
+    printf("size   = %zu\n", sizeof(struct LayoutB));
+    printf("value  = %zu\n", offsetof(struct LayoutB, value));
+    printf("status = %zu\n", offsetof(struct LayoutB, status));
+    printf("kind   = %zu\n", offsetof(struct LayoutB, kind));
+
+    return 0;
+}
+```
+
+### Rozszerzenia
+
+- Dodaj kolejne struktury i porównaj ich rozmiary.
+- Dodaj strukturę z tablicą elementów i oblicz całkowity rozmiar.
+- Dodaj `_Alignas` do wybranego obiektu.
+- Zbuduj program dla innego ABI.
+- Zapisz wyniki w raporcie i opisz, które właściwości są gwarantowane przez C, a które zależą od implementacji.
+
+---
+
+## 16. Pytania kontrolne
+
+1. Co zwraca operator `sizeof`?
+2. Jaki typ ma wynik operatora `sizeof`?
+3. Jakiego specyfikatora formatu należy użyć do wyświetlania `size_t`?
+4. Czy `sizeof(char)` może być większe niż 1?
+5. Czy jeden bajt C musi mieć osiem bitów?
+6. Do czego służy `CHAR_BIT`?
+7. W jakim nagłówku znajdują się makra `INT_MAX` i `LONG_MIN`?
+8. Do czego służy `<float.h>`?
+9. Czy `sizeof` zwykłego wyrażenia musi wykonać to wyrażenie?
+10. Jaki jest wyjątek związany z tablicami o zmiennej długości?
+11. Dlaczego `sizeof` tablicy i `sizeof` wskaźnika mogą dawać różne wyniki?
+12. Co się dzieje z parametrem tablicowym funkcji?
+13. Co oznacza wyrównanie obiektu?
+14. Czym różni się rozmiar od wyrównania?
+15. Do czego służy `_Alignof`?
+16. Do czego służy `_Alignas`?
+17. Czym jest padding?
+18. Dlaczego padding może występować na końcu struktury?
+19. Do czego służy `offsetof`?
+20. Dlaczego `memcmp` nie jest ogólnie bezpiecznym sposobem porównywania struktur?
+21. Dlaczego nie należy bezrefleksyjnie wysyłać całej struktury przez sieć?
+22. Czym jest ABI?
+23. Jakie elementy ABI mogą wpływać na układ danych?
+24. Czym różnią się modele ILP32, LP64 i LLP64?
+25. Dlaczego `long` może mieć 32 bity na jednej platformie, a 64 na innej?
+26. Czy `int` musi mieć 32 bity?
+27. Czym różni się `int` od `int32_t`?
+28. Czy `_Alignas(16)` gwarantuje, że bufor może być używany przez DMA?
+29. Dlaczego struktura mapująca rejestry powinna być kontrolowana przez `offsetof` i `_Static_assert`?
+30. Dlaczego wyniki programu diagnostycznego z komputera hosta nie muszą opisywać mikrokontrolera?
+
+### Odpowiedzi
+
+1. Rozmiar obiektu lub typu wyrażony w bajtach C.
+2. `size_t`.
+3. `%zu`.
+4. Nie. `sizeof(char)` zawsze wynosi 1.
+5. Nie. Liczbę bitów w bajcie określa `CHAR_BIT`.
+6. Do określenia liczby bitów w bajcie C.
+7. W `<limits.h>`.
+8. Do udostępniania właściwości typów zmiennoprzecinkowych.
+9. Nie, z wyjątkiem szczególnych reguł dotyczących VLA.
+10. Rozmiar VLA może być obliczany w czasie wykonywania programu, a wyrażenie określające jego długość jest wtedy istotne.
+11. Tablica obejmuje wszystkie elementy, a wskaźnik jest osobnym obiektem przechowującym adres.
+12. Parametr zadeklarowany jako tablica jest dostosowywany do typu wskaźnikowego.
+13. Jest to wymaganie dotyczące adresu, pod którym obiekt może być przechowywany.
+14. Rozmiar określa zajętą przestrzeń, wyrównanie ogranicza dopuszczalny adres.
+15. Do odczytania wymaganego wyrównania typu.
+16. Do określenia wymaganego wyrównania deklarowanego obiektu.
+17. To bajty dopełniające wstawiane w układzie obiektu.
+18. Aby kolejne elementy tablicy struktur mogły spełniać wymagania wyrównania.
+19. Do odczytania przesunięcia pola względem początku struktury.
+20. Padding może mieć różne wartości mimo identycznych wartościach pól.
+21. Ponieważ układ struktury, padding, kolejność bajtów i reprezentacje mogą zależeć od implementacji.
+22. To interfejs binarny określający reguły współpracy skompilowanych modułów.
+23. Między innymi rozmiary, wyrównania, układ struktur, wywoływanie funkcji i przekazywanie argumentów.
+24. Różnią się szerokością typów `int`, `long` i wskaźników.
+25. Rozmiar `long` jest określany przez implementację i ABI.
+26. Nie.
+27. `int` ma rozmiar zależny od implementacji, a `int32_t` oznacza dokładnie 32-bitowy typ ze znakiem, jeśli implementacja go udostępnia.
+28. Nie. DMA może wymagać także określonego obszaru pamięci, obsługi cache i dodatkowych warunków.
+29. Aby wykryć niezgodność układu z wymaganiami sprzętu już podczas kompilacji.
+30. Host i MCU mogą używać innych architektur, ABI, rozmiarów typów i reguł wyrównania.
+
+---
+
+## 17. Podsumowanie
+
+Najważniejsze wnioski z rozdziału:
+
+- `sizeof` zwraca rozmiar w bajtach C, a nie bezpośrednio w bitach.
+- `sizeof(char)` zawsze wynosi 1, ale `CHAR_BIT` określa liczbę bitów w tym bajcie.
+- Wynik `sizeof` ma typ `size_t`; do `printf` używaj `%zu`.
+- `sizeof` tablicy obejmuje całą tablicę, ale parametr tablicowy funkcji jest w praktyce wskaźnikiem.
+- `<limits.h>` opisuje zakresy typów całkowitych.
+- `<float.h>` opisuje właściwości typów zmiennoprzecinkowych.
+- Wyrównanie określa wymagania dotyczące adresu obiektu.
+- `_Alignof` odczytuje wymagane wyrównanie typu, a `_Alignas` pozwala zażądać określonego wyrównania obiektu.
+- Padding może występować pomiędzy polami i na końcu struktury.
+- `offsetof` pomaga sprawdzać rzeczywiste przesunięcia pól.
+- Surowa reprezentacja struktury nie jest automatycznie przenośnym formatem danych.
+- ABI wpływa na rozmiary, wyrównania i układ danych.
+- `int` nie musi mieć 32 bitów. Właściwości typów trzeba sprawdzać na docelowej implementacji.
+
+W programowaniu embedded nie wystarczy wiedzieć, że zmienna ma typ `int`. Trzeba wiedzieć, jak ten typ jest reprezentowany na konkretnej platformie, jakie ma wymagania wyrównania i jak jego obiekt zostanie rozmieszczony w pamięci.
+
+To właśnie odróżnia kod, który przypadkiem działa na jednym komputerze, od kodu świadomie zaprojektowanego z myślą o konkretnej architekturze i wymaganiach przenośności.
