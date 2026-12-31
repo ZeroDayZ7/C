@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111411">
+  <meta name="description" content="Bezpłatna książka techniczna o języku C — od pierwszego programu do programowania systemów wbudowanych.">
+  <title>C / THE LANGUAGE — Nauka C od podstaw do Embedded</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="C / The Language — strona główna">
+        <span class="brand-mark" aria-hidden="true">C<span>.</span></span>
+        <span class="brand-name">THE LANGUAGE</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Otwórz menu">
+        <span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Nawigacja główna">
+        <a href="#ksiazka">O książce</a>
+        <a href="#podglad">Podgląd</a>
+        <a href="#plan">Plan nauki</a>
+        <a class="nav-cta" href="#pobierz">Pobierz PDF <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid container">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="status-dot"></span> Otwarta książka techniczna <span class="eyebrow-line"></span></p>
+          <p class="hero-kicker">C / THE LANGUAGE</p>
+          <h1 id="hero-title">Nauka C.<br><span>Od podstaw</span><br>do Embedded.</h1>
+          <p class="hero-description">Zrozum język, pamięć i sprzęt. Praktyczna ścieżka od pierwszego programu w C do fundamentów programowania systemów wbudowanych.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="../c-embedded.pdf" download>
+              <span class="button-icon" aria-hidden="true">↓</span> Pobierz książkę <span class="button-meta">PDF · bezpłatnie</span>
+            </a>
+            <a class="text-link" href="#ksiazka">Poznaj zawartość <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-facts" aria-label="Informacje o książce">
+            <div><span class="fact-label">JĘZYK</span><strong>Polski</strong></div>
+            <div><span class="fact-label">FORMAT</span><strong>PDF</strong></div>
+            <div><span class="fact-label">TEMAT</span><strong>C · Embedded</strong></div>
+          </div>
+        </div>
+
+        <div class="hero-art reveal" aria-label="Okładka książki Programowanie w C">
+          <div class="hero-code" aria-hidden="true"><span>01</span> #include &lt;stdint.h&gt;<br><span>02</span> int main(void) {<br><span>03</span> &nbsp;&nbsp;return 0;<br><span>04</span> }</div>
+          <div class="cover-frame"><img src="../cover.png" alt="Okładka książki Programowanie w C — od podstaw do zaawansowanego programowania systemowego" fetchpriority="high"></div>
+          <div class="cover-caption"><span class="caption-mark" aria-hidden="true"></span><span>OD PODSTAW DO PROGRAMOWANIA SYSTEMÓW WBUDOWANYCH</span></div>
+        </div>
+      </div>
+      <div class="hero-bottom container" aria-hidden="true"><span>FUNDAMENTY</span><span class="hero-bottom-line"></span><span>ARCHITEKTURA</span><span class="hero-bottom-line"></span><span>PRAKTYKA</span></div>
+    </section>
+
+    <section class="intro section" id="ksiazka" aria-labelledby="intro-title">
+      <div class="container intro-layout">
+        <div class="section-heading reveal">
+          <p class="eyebrow">01 / O KSIĄŻCE</p>
+          <h2 id="intro-title">Nie tylko naucz się pisać C.<br><span>Zrozum, co robi komputer.</span></h2>
+        </div>
+        <div class="intro-body reveal">
+          <p class="lead">C daje bezpośredni kontakt z tym, jak program współpracuje z pamięcią i procesorem. Ta książka prowadzi przez te zagadnienia krok po kroku — bez zakładania, że znasz już embedded.</p>
+          <p>Zaczynamy od narzędzi i składni. Potem zaglądamy do reprezentacji danych, wskaźników, kompilacji oraz architektury mikrokontrolera. Po drodze uczysz się odróżniać reguły standardu C od szczegółów konkretnej platformy.</p>
+          <a class="underlined-link" href="#plan">Zobacz ścieżkę nauki <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="container feature-grid">
+        <article class="feature reveal"><span class="feature-index">A</span><h3>Solidne podstawy</h3><p>Typy, operatory, funkcje, wskaźniki i praca z pamięcią — wyjaśnione od podstaw.</p></article>
+        <article class="feature reveal"><span class="feature-index">B</span><h3>Blisko sprzętu</h3><p>Kompilacja, CPU, rejestry i peryferia. Nauka z perspektywą programowania firmware.</p></article>
+        <article class="feature reveal"><span class="feature-index">C</span><h3>Świadoma praktyka</h3><p>Przykłady, pułapki i ćwiczenia pomagają rozumieć, dlaczego kod działa — albo nie.</p></article>
+      </div>
+    </section>
+
+    <section class="preview section" id="podglad" aria-labelledby="preview-title">
+      <div class="container">
+        <div class="section-heading preview-heading reveal">
+          <div><p class="eyebrow">02 / ZAJRZYJ DO ŚRODKA</p><h2 id="preview-title">Teoria, kod<br><span>i perspektywa sprzętu.</span></h2></div>
+          <p class="heading-note">Kilka tematów z materiałów — od pierwszego programu, przez kompilację, po typy używane w kodzie systemowym.</p>
+        </div>
+        <div class="preview-grid">
+          <article class="preview-card code-card reveal">
+            <div class="card-topline"><span>01 — PIERWSZY PROGRAM</span><span class="card-dot"></span></div>
+            <div class="code-window" aria-label="Przykładowy kod C">
+              <div class="window-bar"><i></i><i></i><i></i><span>hello.c</span></div>
+              <pre><code><span class="code-purple">#include</span> <span class="code-yellow">&lt;stdio.h&gt;</span>
+
+<span class="code-blue">int</span> main(<span class="code-blue">void</span>)
+{
+    printf(<span class="code-green">"Witaj, świecie!\n"</span>);
+    <span class="code-purple">return</span> <span class="code-number">0</span>;
+}</code></pre>
+            </div>
+            <div class="preview-card-footer"><div><h3>Od pliku do programu</h3><p>Poznaj strukturę programu i kolejne etapy kompilacji.</p></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+          </article>
+
+          <article class="preview-card diagram-card reveal">
+            <div class="card-topline"><span>02 — TOOLCHAIN</span><span class="card-dot"></span></div>
+            <a class="diagram-link" href="../Schemat%20kompilacji%20programu%20w%20C.png" target="_blank" rel="noreferrer" aria-label="Otwórz schemat kompilacji w pełnym rozmiarze">
+              <img src="../Schemat%20kompilacji%20programu%20w%20C.png" alt="Schemat etapów kompilacji programu w języku C" loading="lazy">
+              <span class="zoom-hint">Otwórz schemat <span aria-hidden="true">↗</span></span>
+            </a>
+            <div class="preview-card-footer"><div><h3>Jak powstaje program?</h3><p>Preprocessing, kompilacja, asemblacja i linkowanie.</p></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+          </article>
+
+          <article class="preview-card types-card reveal">
+            <div class="card-topline"><span>03 — REPREZENTACJA DANYCH</span><span class="card-dot"></span></div>
+            <div class="type-sample" aria-label="Przykładowe typy o jawnej szerokości">
+              <div class="type-row type-head"><span>TYP</span><span>BITÓW</span><span>ZASTOSOWANIE</span></div>
+              <div class="type-row"><code>uint8_t</code><span>08</span><span>pojedynczy bajt</span></div>
+              <div class="type-row"><code>uint16_t</code><span>16</span><span>wartość pomiaru</span></div>
+              <div class="type-row"><code>uint32_t</code><span>32</span><span>licznik / rejestr</span></div>
+              <div class="type-note"><span aria-hidden="true">↳</span> Typ opisuje wartość. Format protokołu wymaga jeszcze określenia kolejności bajtów.</div>
+            </div>
+            <div class="preview-card-footer"><div><h3>Precyzja ma znaczenie</h3><p>Typy o jawnej szerokości i ich rola w systemach.</p></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="roadmap section" id="plan" aria-labelledby="roadmap-title">
+      <div class="container roadmap-layout">
+        <div class="roadmap-intro reveal">
+          <p class="eyebrow">03 / PLAN NAUKI</p>
+          <h2 id="roadmap-title">Od pierwszej<br>funkcji do <span>firmware.</span></h2>
+          <p>Materiał układa się w kolejne etapy. Najpierw budujesz fundamenty C, a następnie wykorzystujesz je do zrozumienia sprzętu, architektury i pracy nad kompletnym firmware.</p>
+          <div class="roadmap-total"><strong>12</strong><span>etapów nauki<br>w docelowej mapie</span></div>
+        </div>
+        <div class="roadmap-list">
+          <article class="roadmap-step reveal"><span class="step-number">01</span><div><h3>Fundamenty języka C</h3><p>Składnia, typy, zmienne, operatory i funkcje.</p></div><span class="step-range">01—10</span></article>
+          <article class="roadmap-step reveal"><span class="step-number">02</span><div><h3>Program i narzędzia</h3><p>Kompilacja, linker, biblioteki, testy i zaawansowane C.</p></div><span class="step-range">11—15</span></article>
+          <article class="roadmap-step reveal"><span class="step-number">03</span><div><h3>Od CPU do mikrokontrolera</h3><p>Reprezentacja danych, elektronika, CPU, bare-metal i peryferia.</p></div><span class="step-range">16—29</span></article>
+          <article class="roadmap-step reveal"><span class="step-number">04</span><div><h3>Komunikacja i architektura</h3><p>Interfejsy sprzętowe, architektura firmware, pamięć i bootloader.</p></div><span class="step-range">30—39</span></article>
+          <article class="roadmap-step reveal"><span class="step-number">05</span><div><h3>Systemy i jakość</h3><p>RTOS, platformy, sieci, bezpieczeństwo, optymalizacja i CI/CD.</p></div><span class="step-range">40—56</span></article>
+          <article class="roadmap-step reveal"><span class="step-number">06</span><div><h3>Projekty i specjalizacje</h3><p>Laboratoria, projekty praktyczne, słownik i materiały referencyjne.</p></div><span class="step-range">57—69</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="download section" id="pobierz" aria-labelledby="download-title">
+      <div class="container download-panel reveal">
+        <div class="download-decoration" aria-hidden="true">C</div>
+        <div class="download-content">
+          <p class="eyebrow"><span class="status-dot"></span> TWOJA DROGA DO EMBEDDED ZACZYNA SIĘ TUTAJ</p>
+          <h2 id="download-title">Zacznij od<br><span>pierwszej linijki.</span></h2>
+          <p>Bezpłatna książka w języku polskim. Pobierz PDF i ucz się we własnym tempie.</p>
+          <a class="button button-primary" href="../c-embedded.pdf" download><span class="button-icon" aria-hidden="true">↓</span> Pobierz książkę <span class="button-meta">PDF · bezpłatnie</span></a>
+          <span class="download-note">Plik PDF znajduje się w głównym katalogu repozytorium.</span>
+        </div>
+        <div class="download-side" aria-hidden="true"><span>int main(void)</span><span>{</span><span class="indent">return 0;</span><span>}</span><span class="side-cursor"></span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#top" aria-label="Wróć na górę strony"><span class="brand-mark">C<span>.</span></span><span class="brand-name">THE LANGUAGE</span></a>
+      <p>Materiały do nauki języka C i programowania systemów wbudowanych.</p>
+      <a class="footer-top" href="#top">Wróć na górę <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year">2026</span> · C / THE LANGUAGE</span><span>WIEDZA, KTÓRA DZIAŁA BLISKO SPRZĘTU.</span></div>
+  </footer>
+</body>
+</html>
