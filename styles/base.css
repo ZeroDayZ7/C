@@ -1,0 +1,50 @@
+/* CMDR shared publication base. */
+* { box-sizing: border-box; }
+html { background: #eef2f4; }
+body {
+  max-width: 900px;
+  margin: 32px auto;
+  padding: 64px 78px;
+  background: #fff;
+  color: var(--book-ink, #20252b);
+  font-family: var(--book-body-font, Georgia, serif);
+  font-size: var(--book-body-size, 11pt);
+  line-height: var(--book-line-height, 1.62);
+  text-align: var(--book-text-align, justify);
+  hyphens: var(--book-hyphens, auto);
+}
+.title-page {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  page-break-after: always;
+  text-align: left;
+}
+.title-page h1 { max-width: 15ch; margin: 0; }
+.subtitle { color: var(--book-muted, #68727d); }
+.author { margin-top: 3em; }
+.toc { page-break-after: always; text-align: left; }
+.toc ul { list-style: none; padding: 0; }
+.toc li { margin: .35em 0; }
+.toc-level-1 { font-weight: 700; }
+.toc-level-3, .toc-level-4, .toc-level-5, .toc-level-6 { margin-left: 1.5em; }
+.toc a { color: inherit; text-decoration: none; }
+.chapter { break-before: page; }
+.chapter:first-child { break-before: auto; }
+.chapter-title { break-before: avoid-page; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; text-align: left; }
+p, li { orphans: var(--book-orphans, 3); widows: var(--book-widows, 3); }
+pre, blockquote, table, figure, img { break-inside: avoid; }
+pre { overflow-wrap: anywhere; white-space: pre-wrap; }
+blockquote { margin: 1.4em 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .45em .6em; }
+img { display: block; max-width: 100%; height: auto; margin: 1.5em auto; }
+a { color: var(--book-accent, #176b87); }
+@media screen { .chapter { padding-top: 1em; } }
+@media print {
+  html { background: #fff; }
+  body { max-width: none; margin: 0; padding: 0; }
+  a { color: inherit; }
+}

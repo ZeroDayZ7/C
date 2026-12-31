@@ -1,0 +1,28 @@
+/* Minimal theme. Customize this file independently from the technical theme. */
+html { color: #252525; background: #fff; }
+body {
+	max-width: 760px;
+	margin: 40px auto;
+	padding: 48px 64px;
+	font-family: "Noto Serif", Georgia, serif;
+	font-size: 11pt;
+	line-height: 1.7;
+	color: #252525;
+}
+.title-page { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; page-break-after: always; }
+.title-page h1 { font-size: 34pt; line-height: 1.1; }
+.subtitle, .toc-pagination-note { color: #666; }
+.toc { page-break-after: always; }
+.toc ul { list-style: none; padding: 0; }
+.toc-level-3, .toc-level-4, .toc-level-5, .toc-level-6 { margin-left: 1.5em; }
+.chapter { break-before: page; }
+.chapter:first-child { break-before: auto; }
+.chapter-title { border-bottom: 1px solid #aaa; padding-bottom: .4em; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; }
+p, li { orphans: 3; widows: 3; }
+pre, blockquote, table, img { break-inside: avoid; }
+img { display: block; max-width: 100%; height: auto; margin: 1em auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .4em; border: 1px solid #ccc; }
+@page { size: A4 portrait; margin: 22mm; }
+@media print { body { max-width: none; margin: 0; padding: 0; } }

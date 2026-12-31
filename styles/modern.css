@@ -1,0 +1,21 @@
+/* Modern publication profile. */
+:root {
+  --book-ink: #17191c;
+  --book-muted: #6d747b;
+  --book-accent: #087f8c;
+  --book-rule: #dce2e5;
+  --book-body-font: "Segoe UI", "Inter", "Noto Sans", Arial, sans-serif;
+  --book-body-size: 10.5pt;
+  --book-line-height: 1.55;
+  --book-text-align: left;
+}
+.title-page { border-left: 6px solid var(--book-accent); padding-left: 1.2em; }
+.title-page h1 { font-size: 42pt; line-height: 1.0; }
+.eyebrow { color: var(--book-accent); font: 800 8pt/1.4 Arial, sans-serif; letter-spacing: .18em; }
+.chapter-title { padding: .15em 0 .25em; border-bottom: 4px solid var(--book-accent); font-size: 28pt; }
+h1, h2, h3, h4, h5, h6 { font-family: "Segoe UI", "Inter", Arial, sans-serif; line-height: 1.12; }
+blockquote { padding: .8em 1em; border-left: 4px solid var(--book-accent); background: #f4f7f8; }
+table { font-size: 9pt; }
+th, td { border: 1px solid var(--book-rule); }
+th { background: #edf3f5; }
+pre, code, kbd, samp { font-family: "Cascadia Code", "DejaVu Sans Mono", monospace; }

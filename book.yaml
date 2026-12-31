@@ -1,12 +1,39 @@
+# CMDR Book manifest
+# All paths below are relative to this project's directory.
+# Profile: technical, academic, history, classic, modern
+# Compatibility alias: minimal -> modern
+# Change theme to use a different publication profile.
 title: "C"
-language: pl-PL
-theme: technical
+subtitle: ""
+author: ""
+language: "pl-PL"
+theme: "technical"
+
+# Add project-local stylesheets in styles/. code.css is included by default.
 styles:
   - styles/code.css
+
+# Page defaults. Remove or change these values to use your own layout.
+page:
+  size: A4
+  orientation: portrait
+  mirrorMargins: true
+  binding: 0mm
+  margins:
+    top: 22mm
+    bottom: 22mm
+    inside: 25mm
+    outside: 18mm
+
+# Markdown sources. Directory files are sorted naturally when names start with numbers.
+# Alternative: replace directory with an explicit files list.
 source:
   chapters:
     - title: "C"
       directory: "chapters"
+
+
+# Relative output directory and PDF filename.
 output:
   directory: output
   filename: "c.pdf"

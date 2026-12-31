@@ -1,0 +1,20 @@
+/* History publication profile. */
+:root {
+  --book-ink: #332d26;
+  --book-muted: #766e62;
+  --book-accent: #8b4b35;
+  --book-rule: #c7bba6;
+  --book-body-font: "Crimson Text", "EB Garamond", "Noto Serif", Georgia, serif;
+  --book-body-size: 11.5pt;
+  --book-line-height: 1.58;
+}
+.title-page { border-top: 6px double var(--book-rule); border-bottom: 1px solid var(--book-rule); }
+.title-page h1 { font-size: 40pt; line-height: 1.02; }
+.eyebrow { color: var(--book-accent); font: 700 9pt/1.4 Georgia, serif; letter-spacing: .16em; }
+.chapter-title { padding-bottom: .45em; border-bottom: 1px solid var(--book-rule); color: var(--book-accent); font-size: 27pt; }
+h1, h2, h3, h4, h5, h6 { font-family: Georgia, serif; line-height: 1.18; }
+blockquote { padding: .3em 1.2em; border-left: 4px double var(--book-accent); color: var(--book-muted); font-style: italic; }
+table { font-size: 9.5pt; }
+th, td { border: 1px solid var(--book-rule); }
+th { background: #efe8dc; }
+pre, code, kbd, samp { font-family: "Courier New", monospace; }
