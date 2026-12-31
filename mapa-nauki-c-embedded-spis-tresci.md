@@ -122,7 +122,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - `void`.
 - Typy arytmetyczne i typy skalarne.
 
-### 2.2. Modyfikatory typów `[ISTNIEJE]`
+### 2.2. Modyfikatory typów
 
 - `signed`.
 - `unsigned`.
@@ -133,7 +133,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Różnice między platformami.
 - Typy zależne od implementacji.
 
-### 2.3. Typy o jawnej szerokości `[ISTNIEJE]`
+### 2.3. Typy o jawnej szerokości
 
 - `<stdint.h>`.
 - `int8_t`, `uint8_t`.
@@ -11158,3 +11158,1844 @@ Najważniejsze zasady:
 10. Właściwości typów sprawdzaj dla rzeczywistego toolchaina i targetu, na którym ma działać program.
 
 **Lekcja 2.1 jest ukończona, gdy potrafisz nie tylko wymienić podstawowe typy C, ale również wyjaśnić ich przeznaczenie, ograniczenia i zależność od konkretnej implementacji.**
+
+# 2.2. Modyfikatory typów i typy o określonej szerokości
+
+## Cel lekcji
+
+Po ukończeniu tej lekcji powinieneś umieć:
+
+- wyjaśnić, jaką rolę pełnią słowa kluczowe `signed`, `unsigned`, `short` i `long`;
+- rozpoznawać poprawne kombinacje specyfikatorów typów całkowitych;
+- rozumieć różnicę między typem, jego rozmiarem, zakresem i rangą konwersji;
+- odczytywać gwarancje standardu C dotyczące minimalnych zakresów typów;
+- sprawdzać rzeczywiste właściwości typów za pomocą `<limits.h>`;
+- rozumieć, dlaczego `int` nie musi mieć 32 bitów, a `long` może mieć różną szerokość na różnych platformach;
+- stosować typy o określonej szerokości, takie jak `uint8_t`, `int16_t` i `uint32_t`;
+- odróżniać typy dokładnej szerokości od typów co najmniej określonej szerokości oraz typów najszybszych;
+- poprawnie dobierać typy do liczników, rozmiarów, masek bitowych, rejestrów i protokołów;
+- rozpoznawać pułapki promocji całkowitoliczbowych i konwersji między typami ze znakiem oraz bez znaku;
+- unikać przepełnień, błędnych porównań i nieprzenośnych założeń w kodzie embedded;
+- odróżniać gwarancje standardu C od właściwości kompilatora, ABI, CPU, MCU, SDK i płytki.
+
+Modyfikatory typów pozwalają precyzyjniej określać właściwości typów całkowitych. Dzięki nim można zdecydować, czy obiekt ma reprezentować wartości ujemne, jaki minimalny zakres jest potrzebny oraz czy używany typ ma być krótki, zwykły czy długi. W programowaniu systemowym i embedded te decyzje mają znaczenie dla pamięci, wydajności, komunikacji i poprawnej obsługi sprzętu.
+
+---
+
+## 1. Po co istnieją modyfikatory typów?
+
+W poprzedniej lekcji poznaliśmy podstawowe typy całkowite: `char`, `short`, `int`, `long` i `long long`. Same nazwy nie mówią jednak, jaki dokładnie zakres wartości będzie dostępny na każdej platformie.
+
+Modyfikatory pozwalają doprecyzować deklarację.
+
+```c
+int temperature = -12;
+unsigned int packet_count = 500U;
+short int offset = -120;
+long int file_size = 5000000L;
+long long int total_ticks = 9000000000LL;
+```
+
+W powyższym kodzie:
+
+- `signed` i `unsigned` określają, czy typ całkowity jest ze znakiem, czy bez znaku;
+- `short` i `long` wybierają wariant typu całkowitego o określonej relacji rang i minimalnych zakresach;
+- `int` może występować jawnie albo być pominięty w dozwolonych kombinacjach;
+- sufiksy `U`, `L` i `LL` określają typ literału całkowitego, a nie typ zmiennej.
+
+Nie należy zakładać, że modyfikator oznacza prostą, uniwersalną liczbę bitów. Na przykład `short` nie oznacza w standardzie „zawsze 16 bitów”, a `long` nie oznacza „zawsze 64 bity”.
+
+### 1.1. Cztery różne pojęcia
+
+Warto od początku odróżniać cztery właściwości:
+
+1. **Rozmiar obiektu** – wynik `sizeof`, wyrażony w bajtach C.
+2. **Szerokość reprezentacji** – liczba bitów używanych przez reprezentację typu; nie zawsze można ją utożsamiać z `sizeof(type) * CHAR_BIT`, ponieważ implementacja może mieć bity dopełniające.
+3. **Zakres wartości** – najmniejsza i największa wartość, którą typ może reprezentować.
+4. **Ranga konwersji całkowitoliczbowej** – właściwość określająca kolejność typów w regułach promocji i konwersji arytmetycznych.
+
+Dwa typy mogą mieć ten sam rozmiar, a mimo to różnić się rangą lub zakresem. Nie wolno wyciągać wszystkich wniosków wyłącznie z `sizeof`.
+
+### 1.2. Typy całkowite a typy arytmetyczne
+
+Modyfikatory `signed`, `unsigned`, `short` i `long` dotyczą typów całkowitych. Nie służą do modyfikowania `float` ani `double` w taki sam sposób.
+
+Przykładowo:
+
+```c
+unsigned int count = 10U;
+long long int ticks = 123456789LL;
+long double precise_value = 1.25L;
+```
+
+`long double` jest osobnym wariantem typu zmiennoprzecinkowego. Nie jest tym samym mechanizmem co `long int`.
+
+---
+
+## 2. Modyfikator `signed`
+
+Modyfikator `signed` wskazuje, że typ całkowity jest typem ze znakiem. Taki typ może reprezentować wartości ujemne, zero i dodatnie.
+
+```c
+signed int temperature = -15;
+signed short int correction = -200;
+signed long int offset = -100000L;
+```
+
+W przypadku `int` słowo `signed` można pominąć:
+
+```c
+int temperature = -15;
+signed int same_temperature = -15;
+```
+
+Obie deklaracje oznaczają ten sam typ.
+
+### 2.1. `signed char` a `char`
+
+To ważny wyjątek, który często powoduje nieporozumienia.
+
+```c
+char a = 'A';
+signed char b = -10;
+unsigned char c = 250U;
+```
+
+Standard C rozróżnia trzy typy:
+
+- `char`;
+- `signed char`;
+- `unsigned char`.
+
+`char` jest osobnym typem, a jego zachowanie pod względem znaku zależy od implementacji. Może zachowywać się jak typ ze znakiem albo bez znaku. Natomiast `signed char` zawsze jest typem ze znakiem, a `unsigned char` zawsze jest typem bez znaku.
+
+Nie oznacza to, że `char` jest aliasem `signed char`. Są to odrębne typy, nawet jeśli na danej platformie mają ten sam zakres i reprezentację.
+
+**Praktyczna reguła:**
+
+- używaj `char` przede wszystkim do przechowywania znaków tekstu;
+- używaj `signed char`, jeśli naprawdę potrzebujesz małej liczby ze znakiem;
+- używaj `unsigned char` do pracy z bajtami i surową reprezentacją danych.
+
+### 2.2. Gdzie `signed` ma sens?
+
+Typy ze znakiem są naturalnym wyborem, gdy wartość może być ujemna.
+
+```c
+int16_t temperature_correction = -25;
+int32_t position_error = -1200;
+```
+
+Przykładowe zastosowania:
+
+- różnica między wartością zadaną a zmierzoną;
+- przesunięcie względem punktu odniesienia;
+- temperatura, jeśli zakres obejmuje wartości poniżej zera;
+- wynik odejmowania, który może być ujemny;
+- współrzędne lub błędy regulacji.
+
+W embedded nie należy automatycznie wybierać typu bez znaku tylko dlatego, że „mikrokontroler operuje na bitach”. Jeżeli znaczenie wielkości dopuszcza wartości ujemne, typ ze znakiem często lepiej opisuje model danych.
+
+### 2.3. Reprezentacja liczb ze znakiem
+
+W standardzie C17 dopuszczone były różne reprezentacje liczb całkowitych ze znakiem, między innymi uzupełnienie do dwóch, uzupełnienie do jedności i znak-moduł. C23 wymaga reprezentacji w kodzie uzupełnień do dwóch dla typów całkowitych ze znakiem.
+
+Nie należy jednak przenosić właściwości konkretnej reprezentacji na wszystkie starsze implementacje C. Projekt może być kompilowany starszym kompilatorem lub w trybie starszego standardu.
+
+W praktyce współczesne procesory ogólnego przeznaczenia i typowe MCU wykorzystują reprezentację uzupełnień do dwóch, ale w dokumentacji przenośnego kodu warto wskazywać, z jakiego standardu C korzysta projekt.
+
+---
+
+## 3. Modyfikator `unsigned`
+
+Modyfikator `unsigned` określa typ całkowity bez znaku. Taki typ reprezentuje zero i wartości dodatnie, ale nie wartości ujemne.
+
+```c
+unsigned int packet_count = 100U;
+unsigned short int adc_raw = 4095U;
+unsigned long int elapsed_ms = 100000UL;
+```
+
+Dla typów całkowitych innych niż `char` można często pominąć słowo `int`:
+
+```c
+unsigned int a = 10U;
+unsigned b = 10U;             /* ten sam typ co unsigned int */
+unsigned short c = 10U;       /* unsigned short int */
+unsigned long d = 10UL;       /* unsigned long int */
+```
+
+### 3.1. Zakres typu bez znaku
+
+Dla typu bez znaku standard gwarantuje zakres od zera do wartości \(2^N - 1\), gdzie \(N\) jest szerokością jego reprezentacji wartości. Dla typów o minimalnych szerokościach wynikających ze standardu oznacza to co najmniej następujące zakresy:
+
+| Typ | Minimalna szerokość wartości | Minimalny zakres gwarantowany |
+|---|---:|---:|
+| `unsigned char` | 8 bitów | 0 do 255 |
+| `unsigned short` | 16 bitów | 0 do 65535 |
+| `unsigned int` | 16 bitów | 0 do 65535 |
+| `unsigned long` | 32 bity | 0 do 4294967295 |
+| `unsigned long long` | 64 bity | 0 do 18446744073709551615 |
+
+To są minimalne gwarancje standardu, a nie deklaracja, że każdy typ ma dokładnie podaną szerokość.
+
+### 3.2. Arytmetyka bez znaku zawija się modulo
+
+Arytmetyka na typach całkowitych bez znaku jest zdefiniowana modulo \(2^N\), gdzie \(N\) jest szerokością typu.
+
+Przykład:
+
+```c
+#include <stdio.h>
+#include <limits.h>
+
+int main(void)
+{
+    unsigned int value = UINT_MAX;
+
+    value = value + 1U;
+
+    printf("Wynik: %u\n", value);
+
+    return 0;
+}
+```
+
+Po dodaniu jedynki do `UINT_MAX` wynik wynosi zero.
+
+To nie jest niezdefiniowane zachowanie. Jest to określona przez standard arytmetyka modulo.
+
+**Uwaga:** fakt, że zawijanie jest zdefiniowane, nie oznacza, że jest pożądane. Jeżeli licznik czasu, rozmiar bufora albo liczba elementów zawinie się nieoczekiwanie, logika programu może zostać uszkodzona.
+
+### 3.3. Kiedy używać `unsigned`?
+
+Typy bez znaku są przydatne między innymi dla:
+
+- masek bitowych;
+- pól protokołów, które z definicji nie reprezentują wartości ujemnych;
+- surowych wartości ADC;
+- liczników o znanym nieujemnym zakresie;
+- identyfikatorów i numerów elementów, jeśli ich model nie wymaga wartości ujemnych;
+- rozmiarów reprezentowanych przez typy przeznaczone do tego celu, np. `size_t`.
+
+Nie należy jednak wybierać `unsigned` wyłącznie po to, aby „zyskać jeden bit”. Konwersje między typami ze znakiem i bez znaku bywają zaskakujące, a odejmowanie indeksów lub porównywanie wartości może prowadzić do błędów.
+
+### 3.4. Niebezpieczne odejmowanie
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    unsigned int count = 3U;
+
+    printf("%u\n", count - 5U);
+
+    return 0;
+}
+```
+
+Wynik nie będzie równy `-2`. Operacja jest wykonywana jako arytmetyka bez znaku i zawija się modulo zakres typu.
+
+Jeśli potrzebujesz wyniku ujemnego, użyj odpowiedniego typu ze znakiem i zadbaj o bezpieczne konwersje.
+
+---
+
+## 4. Modyfikator `short`
+
+`short` wybiera krótki wariant typu całkowitego. Poprawne deklaracje obejmują:
+
+```c
+short a;
+short int b;
+signed short c;
+signed short int d;
+unsigned short e;
+unsigned short int f;
+```
+
+`short` bez dodatkowego słowa `signed` oznacza typ ze znakiem.
+
+Standard gwarantuje, że `short` ma co najmniej 16 bitów szerokości wartości. Nie gwarantuje jednak, że ma dokładnie 16 bitów.
+
+### 4.1. Minimalny zakres
+
+Dla `short` standard gwarantuje co najmniej zakres:
+
+\[
+-32767 \ldots 32767
+\]
+
+Dla `unsigned short`:
+
+\[
+0 \ldots 65535
+\]
+
+Dokładne granice na danej platformie sprawdzisz przez:
+
+- `SHRT_MIN`;
+- `SHRT_MAX`;
+- `USHRT_MAX`.
+
+Makra te są zdefiniowane w `<limits.h>`.
+
+### 4.2. Czy `short` zawsze oszczędza pamięć?
+
+Nie. `short` ma rangę niższą niż `int`, ale standard nie wymaga, aby na każdej platformie zajmował mniej bajtów niż `int`. Gwarantowana jest relacja zakresów i rang, a nie uniwersalna liczba bajtów.
+
+Na wielu typowych platformach:
+
+- `short` ma 16 bitów;
+- `int` ma 32 bity.
+
+Na innych implementacjach rozmiary mogą być inne, o ile spełnione są wymagania standardu.
+
+Wybór `short` powinien wynikać z wymagań zakresu, pamięci i interfejsu, a nie z niezweryfikowanego założenia.
+
+### 4.3. Promocja `short` do `int`
+
+W wyrażeniach arytmetycznych typy całkowite o randze niższej niż `int` podlegają promocji całkowitoliczbowej. W typowej sytuacji `short` zostanie więc przekształcony do `int` przed wykonaniem działania.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    short a = 100;
+    short b = 200;
+
+    int result = a + b;
+
+    printf("%d\n", result);
+
+    return 0;
+}
+```
+
+Mimo że `a` i `b` mają typ `short`, dodawanie zwykle odbywa się po promocji do `int`. Nie należy zakładać, że każde wyrażenie z operandami typu `short` jest obliczane w typie `short`.
+
+---
+
+## 5. Modyfikator `long`
+
+`long` wybiera długi wariant typu całkowitego lub, w kombinacji `long double`, wariant typu zmiennoprzecinkowego.
+
+W tej części interesuje nas typ całkowity:
+
+```c
+long value = 1000000L;
+long int another_value = 2000000L;
+signed long int signed_value = -3000000L;
+unsigned long int counter = 4000000UL;
+```
+
+`long` bez `signed` oznacza typ ze znakiem.
+
+### 5.1. Minimalny zakres
+
+Standard gwarantuje dla `long` co najmniej zakres:
+
+\[
+-2147483647 \ldots 2147483647
+\]
+
+Dla `unsigned long` co najmniej:
+
+\[
+0 \ldots 4294967295
+\]
+
+Makra z `<limits.h>`:
+
+- `LONG_MIN`;
+- `LONG_MAX`;
+- `ULONG_MAX`.
+
+### 5.2. `long` nie zawsze oznacza 64 bity
+
+To jedna z najważniejszych różnic między platformami.
+
+W popularnych modelach danych spotyka się między innymi:
+
+| Model | `int` | `long` | Wskaźnik |
+|---|---:|---:|---:|
+| ILP32 | 32 bity | 32 bity | 32 bity |
+| LP64 | 32 bity | 64 bity | 64 bity |
+| LLP64 | 32 bity | 32 bity | 64 bity |
+
+Są to popularne modele ABI, a nie reguły narzucone wszystkim implementacjom C.
+
+Przykładowo systemy Unix-like 64-bitowe często używają LP64, natomiast 64-bitowy Windows używa LLP64. Dlatego `long` może mieć 32 bity na 64-bitowym Windowsie, mimo że wskaźniki mają 64 bity.
+
+Jeżeli potrzebujesz dokładnie 64-bitowej liczby całkowitej, nie zakładaj, że `long` spełni to wymaganie. Rozważ `int64_t` albo `uint64_t`, jeśli implementacja je udostępnia.
+
+### 5.3. `long` a `long double`
+
+Nie myl następujących deklaracji:
+
+```c
+long int whole_number = 123456L;
+long double fractional_number = 1.234567890123L;
+```
+
+Pierwsza deklaruje typ całkowity. Druga deklaruje typ zmiennoprzecinkowy.
+
+---
+
+## 6. Modyfikator `long long`
+
+`long long` wprowadza wariant typu całkowitego o większym minimalnym zakresie niż `long`.
+
+```c
+long long int total_ticks = 9000000000LL;
+unsigned long long int unique_id = 18000000000ULL;
+```
+
+Słowo `int` można pominąć:
+
+```c
+long long value = 123456789LL;
+unsigned long long counter = 123456789ULL;
+```
+
+Standard gwarantuje dla `long long` co najmniej 64 bity szerokości wartości.
+
+Minimalny zakres typu ze znakiem wynosi:
+
+\[
+-9223372036854775807 \ldots 9223372036854775807
+\]
+
+Dla `unsigned long long`:
+
+\[
+0 \ldots 18446744073709551615
+\]
+
+Odpowiadające makra:
+
+- `LLONG_MIN`;
+- `LLONG_MAX`;
+- `ULLONG_MAX`.
+
+`long long` jest przydatny dla liczników, znaczników czasu, dużych identyfikatorów i obliczeń, w których zakres `int` lub `long` jest niewystarczający.
+
+Nie oznacza to, że powinien być używany wszędzie. Na małym MCU operacje 64-bitowe mogą wymagać kilku instrukcji, dodatkowego kodu bibliotecznego lub większego czasu wykonania. To zależy od architektury i kompilatora.
+
+---
+
+## 7. Poprawne kombinacje modyfikatorów
+
+Deklaracje typów całkowitych są tworzone z określonych kombinacji słów kluczowych. Nie każda dowolna kolejność lub kombinacja jest poprawna.
+
+### 7.1. Typy ze znakiem
+
+```c
+signed char a;
+
+signed short b;
+signed short int c;
+
+signed int d;
+
+signed long e;
+signed long int f;
+
+signed long long g;
+signed long long int h;
+```
+
+### 7.2. Typy bez znaku
+
+```c
+unsigned char a;
+
+unsigned short b;
+unsigned short int c;
+
+unsigned int d;
+
+unsigned long e;
+unsigned long int f;
+
+unsigned long long g;
+unsigned long long int h;
+```
+
+### 7.3. Zestawienie skróconych nazw
+
+| Zapis | Pełna postać | Charakter |
+|---|---|---|
+| `short` | `short int` | ze znakiem |
+| `signed short` | `signed short int` | ze znakiem |
+| `unsigned short` | `unsigned short int` | bez znaku |
+| `int` | `signed int` | ze znakiem |
+| `unsigned` | `unsigned int` | bez znaku |
+| `long` | `long int` | ze znakiem |
+| `unsigned long` | `unsigned long int` | bez znaku |
+| `long long` | `long long int` | ze znakiem |
+| `unsigned long long` | `unsigned long long int` | bez znaku |
+
+W codziennym kodzie najczęściej spotkasz krótsze formy: `unsigned int`, `long`, `long long`, `unsigned long long`.
+
+### 7.4. Przykłady niepoprawnych deklaracji
+
+```c
+/* signed unsigned int value; */ /* niepoprawne */
+/* short long int value; */      /* niepoprawne */
+/* unsigned float value; */      /* niepoprawne */
+/* long short value; */          /* niepoprawne */
+```
+
+Nie można jednocześnie określić typu jako `signed` i `unsigned`. Nie można też dowolnie łączyć `short` i `long`.
+
+---
+
+## 8. Minimalne gwarancje standardu C
+
+Standard C nie narzuca jednej, identycznej dla wszystkich platform szerokości każdego typu. Definiuje jednak minimalne wymagania, które implementacja musi spełnić.
+
+### 8.1. Minimalne zakresy typów całkowitych
+
+Poniższa tabela przedstawia minimalne zakresy wymagane przez standard dla typowych typów całkowitych.
+
+| Typ | Minimalna wartość | Maksymalna wartość |
+|---|---:|---:|
+| `signed char` | -127 | 127 |
+| `unsigned char` | 0 | 255 |
+| `short` | -32767 | 32767 |
+| `unsigned short` | 0 | 65535 |
+| `int` | -32767 | 32767 |
+| `unsigned int` | 0 | 65535 |
+| `long` | -2147483647 | 2147483647 |
+| `unsigned long` | 0 | 4294967295 |
+| `long long` | -9223372036854775807 | 9223372036854775807 |
+| `unsigned long long` | 0 | 18446744073709551615 |
+
+Ważne: tabela pokazuje minima standardu. Rzeczywiste zakresy mogą być większe.
+
+### 8.2. Relacje rozmiarów
+
+Standard wymaga określonych relacji między zakresami i rangami typów. W uproszczeniu:
+
+- `short` nie ma większego zakresu niż `int`;
+- `int` nie ma większego zakresu niż `long`;
+- `long` nie ma większego zakresu niż `long long`;
+- typy bez znaku mają zakres zaczynający się od zera;
+- `long long` ma co najmniej zakres wymagany dla `long`.
+
+Nie należy jednak z tego wyprowadzać twierdzenia, że każdy kolejny typ musi zajmować więcej bajtów. Ranga i zakres nie są tym samym co rozmiar obiektu.
+
+### 8.3. `CHAR_BIT` i bajt C
+
+W C bajt nie musi mieć 8 bitów. Liczbę bitów w bajcie określa makro `CHAR_BIT` z `<limits.h>`.
+
+```c
+#include <limits.h>
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Bitow w bajcie C: %d\n", CHAR_BIT);
+    printf("sizeof(char): %zu\n", sizeof(char));
+
+    return 0;
+}
+```
+
+Standard gwarantuje, że `sizeof(char)` wynosi 1. Nie gwarantuje jednak, że jeden bajt C ma dokładnie 8 bitów.
+
+Na zdecydowanej większości współczesnych platform spotkasz `CHAR_BIT == 8`, ale przenośny kod powinien odróżniać bajt C od ośmiobitowego oktetu.
+
+### 8.4. Dlaczego `sizeof` nie wystarcza?
+
+```c
+printf("int: %zu\n", sizeof(int));
+```
+
+Wynik mówi, ile bajtów C zajmuje obiekt typu `int`. Aby obliczyć liczbę bitów zajmowanych przez jego reprezentację obiektową, można użyć:
+
+```c
+sizeof(int) * CHAR_BIT
+```
+
+Nie jest to jednak automatycznie liczba bitów wartości. W implementacjach dopuszczających bity dopełniające część bitów może nie uczestniczyć w reprezentacji wartości.
+
+---
+
+## 9. Sprawdzanie zakresów przez `<limits.h>`
+
+Nie zgaduj zakresu typu na podstawie nazwy. Użyj makr z `<limits.h>`.
+
+### 9.1. Program diagnostyczny
+
+```c
+#include <stdio.h>
+#include <limits.h>
+
+int main(void)
+{
+    printf("CHAR_BIT       = %d\n", CHAR_BIT);
+
+    printf("SCHAR_MIN      = %d\n", SCHAR_MIN);
+    printf("SCHAR_MAX      = %d\n", SCHAR_MAX);
+    printf("UCHAR_MAX      = %u\n", (unsigned)UCHAR_MAX);
+
+    printf("SHRT_MIN       = %d\n", SHRT_MIN);
+    printf("SHRT_MAX       = %d\n", SHRT_MAX);
+    printf("USHRT_MAX      = %u\n", (unsigned)USHRT_MAX);
+
+    printf("INT_MIN        = %d\n", INT_MIN);
+    printf("INT_MAX        = %d\n", INT_MAX);
+    printf("UINT_MAX       = %u\n", UINT_MAX);
+
+    printf("LONG_MIN       = %ld\n", LONG_MIN);
+    printf("LONG_MAX       = %ld\n", LONG_MAX);
+    printf("ULONG_MAX      = %lu\n", ULONG_MAX);
+
+    printf("LLONG_MIN      = %lld\n", LLONG_MIN);
+    printf("LLONG_MAX      = %lld\n", LLONG_MAX);
+    printf("ULLONG_MAX     = %llu\n", ULLONG_MAX);
+
+    return 0;
+}
+```
+
+Przykładowa kompilacja GCC:
+
+```bash
+gcc -std=c17 -Wall -Wextra -Wpedantic limits_demo.c -o limits_demo
+```
+
+Wynik zależy od implementacji. Na typowym systemie z 8-bitowym bajtem i 32-bitowym `int` zobaczysz między innymi `INT_MAX` równy 2147483647. Nie traktuj tego przykładowego wyniku jako gwarancji dla każdej platformy.
+
+### 9.2. Dlaczego stosujemy odpowiednie formaty `printf`?
+
+Format musi odpowiadać typowi argumentu po promocjach.
+
+| Typ argumentu | Typowy specyfikator |
+|---|---|
+| `int` | `%d` |
+| `unsigned int` | `%u` |
+| `long` | `%ld` |
+| `unsigned long` | `%lu` |
+| `long long` | `%lld` |
+| `unsigned long long` | `%llu` |
+| `size_t` | `%zu` |
+
+Niezgodność specyfikatora z rzeczywistym typem argumentu funkcji wariadycznej, takiej jak `printf`, może prowadzić do niezdefiniowanego zachowania.
+
+Nie używaj `%d` do wypisywania `long`, jeśli nie masz gwarancji, że typ argumentu jest zgodny. Nie używaj `%u` dla `size_t`; do tego służy `%zu` w standardach obsługujących ten specyfikator.
+
+---
+
+## 10. Typy o określonej szerokości z `<stdint.h>`
+
+Nazwy `int`, `long` i `short` nie gwarantują jednej konkretnej liczby bitów. W kodzie, który wymaga precyzyjnej szerokości, standardowa biblioteka udostępnia typy z nagłówka `<stdint.h>`.
+
+```c
+#include <stdint.h>
+
+int8_t temperature_delta;
+uint8_t status_byte;
+
+int16_t sensor_offset;
+uint16_t adc_value;
+
+int32_t position;
+uint32_t packet_length;
+
+int64_t timestamp;
+uint64_t total_bytes;
+```
+
+Typy te pozwalają wyrazić intencję znacznie precyzyjniej niż ogólne `int` lub `long`.
+
+### 10.1. Typy dokładnej szerokości
+
+Do rodziny typów dokładnej szerokości należą:
+
+- `int8_t`, `int16_t`, `int32_t`, `int64_t`;
+- `uint8_t`, `uint16_t`, `uint32_t`, `uint64_t`.
+
+Są to typy opcjonalne. Implementacja udostępnia dany typ, jeśli ma odpowiedni typ całkowity o dokładnie wymaganej szerokości i bez bitów dopełniających.
+
+Dlatego nie należy zakładać, że każdy kompilator C na każdej możliwej architekturze musi udostępnić wszystkie te nazwy.
+
+Na typowych współczesnych MCU i komputerach są one dostępne.
+
+### 10.2. Typy co najmniej określonej szerokości
+
+Standard definiuje również typy, które mają co najmniej określoną szerokość:
+
+- `int_least8_t`, `int_least16_t`, `int_least32_t`, `int_least64_t`;
+- `uint_least8_t`, `uint_least16_t`, `uint_least32_t`, `uint_least64_t`.
+
+Są przydatne, gdy ważniejsza jest gwarancja minimalnego zakresu niż dokładna liczba bitów.
+
+Przykładowo:
+
+```c
+#include <stdint.h>
+
+uint_least16_t sample_count;
+```
+
+Typ ten może mieć szerokość większą niż 16 bitów, jeżeli implementacja nie ma odpowiedniego typu dokładnie 16-bitowego.
+
+### 10.3. Typy najszybsze
+
+Dostępne są też typy:
+
+- `int_fast8_t`, `int_fast16_t`, `int_fast32_t`, `int_fast64_t`;
+- `uint_fast8_t`, `uint_fast16_t`, `uint_fast32_t`, `uint_fast64_t`.
+
+Ich celem jest wskazanie typu o co najmniej wymaganej szerokości, który na danej implementacji może być efektywny w typowych operacjach.
+
+Przykład:
+
+```c
+#include <stdint.h>
+
+uint_fast16_t fast_counter;
+```
+
+Nazwa `fast` nie jest obietnicą, że typ będzie najszybszy w każdej sytuacji, w każdym wyrażeniu i na każdym MCU. To decyzja implementacji biblioteki dla danej platformy.
+
+### 10.4. Typy maksymalnej szerokości
+
+Nagłówek `<stdint.h>` udostępnia również:
+
+- `intmax_t`;
+- `uintmax_t`.
+
+Są to typy całkowite ze znakiem i bez znaku zdolne reprezentować odpowiednio wartości każdego obsługiwanego typu całkowitego ze znakiem i bez znaku.
+
+Mogą być przydatne w ogólnych narzędziach, konwersjach i diagnostyce, gdy potrzebujesz typu o maksymalnym zakresie dostępnym w implementacji.
+
+### 10.5. Zestawienie rodzin typów
+
+| Rodzina | Przykład | Co gwarantuje nazwa? |
+|---|---|---|
+| Dokładnej szerokości | `uint32_t` | dokładnie 32 bity, bez bitów dopełniających |
+| Co najmniej określonej szerokości | `uint_least32_t` | co najmniej 32 bity |
+| Szybka | `uint_fast32_t` | co najmniej 32 bity, wariant wybrany przez implementację jako szybki |
+| Maksymalnej szerokości | `uintmax_t` | zakres obejmujący obsługiwane typy bez znaku |
+
+### 10.6. Kiedy wybrać którą rodzinę?
+
+- **`uint8_t`** – gdy interfejs, format danych lub protokół wymaga dokładnie 8 bitów i implementacja udostępnia ten typ.
+- **`uint_least8_t`** – gdy wystarczy co najmniej 8 bitów, a typ dokładnej szerokości nie jest konieczny.
+- **`uint_fast8_t`** – gdy potrzebujesz co najmniej 8 bitów i chcesz pozostawić implementacji wybór efektywnego typu.
+- **`uintmax_t`** – gdy potrzebujesz typu obejmującego zakres wszystkich obsługiwanych typów bez znaku.
+
+W embedded typ dokładnej szerokości jest często naturalnym wyborem dla pól protokołu, buforów bajtowych i rejestrów opisanych w dokumentacji jako 8-, 16- lub 32-bitowe. Nadal trzeba jednak sprawdzić wymagania konkretnego interfejsu i kompilatora.
+
+---
+
+## 11. Typy związane z rozmiarami i różnicami wskaźników
+
+W C istnieją również typy przeznaczone do określonych zadań związanych z pamięcią.
+
+### 11.1. `size_t`
+
+`size_t` jest typem całkowitym bez znaku używanym do reprezentowania rozmiarów obiektów w bajtach C.
+
+Przykład:
+
+```c
+#include <stdio.h>
+#include <stddef.h>
+
+int main(void)
+{
+    int values[10];
+    size_t count = sizeof values / sizeof values[0];
+
+    printf("Liczba elementow: %zu\n", count);
+
+    return 0;
+}
+```
+
+Nie należy zakładać, że `size_t` jest zawsze `unsigned int` albo `unsigned long`. Konkretna definicja zależy od implementacji.
+
+### 11.2. `ptrdiff_t`
+
+`ptrdiff_t` jest typem ze znakiem używanym do reprezentowania różnicy między wskaźnikami do elementów tego samego obiektu tablicowego (lub pozycji jeden za końcem), o ile wynik mieści się w tym typie.
+
+```c
+#include <stddef.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int values[] = { 10, 20, 30, 40 };
+
+    int *first = &values[0];
+    int *last = &values[3];
+
+    ptrdiff_t distance = last - first;
+
+    printf("Odleglosc: %td\n", distance);
+
+    return 0;
+}
+```
+
+Wynik jest wyrażony w liczbie elementów, a nie bajtów.
+
+### 11.3. `intptr_t` i `uintptr_t`
+
+Jeśli implementacja udostępnia te typy w `<stdint.h>`, są to typy całkowite zdolne przechować konwersję wskaźnika do odpowiedniego typu całkowitego i z powrotem zgodnie z gwarancjami standardu dla tych typów.
+
+Są opcjonalne. Nie należy traktować ich jako uniwersalnego sposobu na dowolną arytmetykę adresów. Konwersje wskaźników do liczb całkowitych i z powrotem trzeba stosować tylko wtedy, gdy platforma i wymagania programu to uzasadniają.
+
+---
+
+## 12. Literały całkowite i sufiksy
+
+Typ wyrażenia zależy nie tylko od deklaracji zmiennej. Istotny jest również typ literału.
+
+```c
+int a = 100;
+unsigned int b = 100U;
+long c = 100L;
+unsigned long d = 100UL;
+long long e = 100LL;
+unsigned long long f = 100ULL;
+```
+
+### 12.1. Najważniejsze sufiksy
+
+| Sufiks | Znaczenie |
+|---|---|
+| `U` lub `u` | typ bez znaku |
+| `L` lub `l` | wariant `long` |
+| `LL` lub `ll` | wariant `long long` |
+| `UL`, `LU` | `unsigned long` |
+| `ULL`, `LLU` | `unsigned long long` |
+
+Przykłady:
+
+```c
+unsigned int mask = 0x0FU;
+unsigned long timeout = 1000UL;
+unsigned long long capacity = 5000000000ULL;
+```
+
+Sufiks nie jest dekoracją. Wpływa na typ literału i późniejsze konwersje.
+
+### 12.2. Literały dziesiętne, ósemkowe i szesnastkowe
+
+```c
+int decimal = 25;
+int octal = 031;
+int hexadecimal = 0x19;
+```
+
+Wszystkie trzy wartości oznaczają liczbę dziesiętną 25.
+
+Literały zaczynające się od `0` są ósemkowe. Literały z prefiksem `0x` lub `0X` są szesnastkowe.
+
+W kodzie embedded często spotkasz zapis szesnastkowy, ponieważ ułatwia analizę pól bitowych:
+
+```c
+uint32_t control_register = 0x00000005U;
+```
+
+### 12.3. Typ literału może zaskoczyć
+
+Nie zakładaj, że każdy literał bez sufiksu ma typ `int`. Jeżeli jego wartość nie mieści się w `int`, reguły doboru typu literału zależą od podstawy zapisu i listy kandydatów określonej przez standard.
+
+Jeśli zapisujesz dużą wartość, użyj czytelnego sufiksu odpowiedniego do zamierzonego typu:
+
+```c
+unsigned long long timeout_ticks = 5000000000ULL;
+```
+
+---
+
+## 13. Promocje całkowitoliczbowe
+
+Jednym z najważniejszych mechanizmów C są promocje całkowitoliczbowe. Wiele małych typów całkowitych jest automatycznie przekształcanych do `int` albo `unsigned int` przed wykonaniem operacji.
+
+Dotyczy to między innymi:
+
+- `_Bool`;
+- `char`;
+- `signed char`;
+- `unsigned char`;
+- `short`;
+- `unsigned short`;
+- wybranych typów wyliczeniowych.
+
+Jeżeli `int` może reprezentować wszystkie wartości pierwotnego typu, wartość jest promowana do `int`. W przeciwnym razie jest promowana do `unsigned int`.
+
+### 13.1. Przykład promocji
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    unsigned char a = 200U;
+    unsigned char b = 100U;
+
+    int result = a + b;
+
+    printf("%d\n", result);
+
+    return 0;
+}
+```
+
+Wynik to 300 na typowej implementacji, ponieważ oba operandy są promowane do `int` przed dodawaniem.
+
+Nie oznacza to, że zmienna `a` zmieniła swój typ. Promocja dotyczy wartości użytej w wyrażeniu.
+
+### 13.2. Promocja może zmienić zachowanie operatora
+
+```c
+unsigned char value = 255U;
+value++;
+```
+
+Przed przypisaniem wynik operacji jest obliczany po promocji, a następnie konwertowany z powrotem do `unsigned char`. Ostateczna wartość zależy od zakresu `unsigned char`; konwersja do typu bez znaku daje wartość modulo jego zakresu.
+
+### 13.3. Nie zakładaj, że małe typy oznaczają małe obliczenia
+
+Deklaracja:
+
+```c
+uint8_t a = 200U;
+uint8_t b = 100U;
+uint8_t result = a + b;
+```
+
+nie oznacza, że dodawanie musi być wykonane w 8 bitach. Jeśli `uint8_t` jest zdefiniowany jako typ o randze niższej niż `int`, jego wartości są promowane przed dodawaniem.
+
+Wynik 300 jest następnie konwertowany do `uint8_t`, co daje 44 na implementacji z 8-bitowym `uint8_t`.
+
+To rozróżnienie ma znaczenie w analizie przepełnień, kodu sterowników i operacji bitowych.
+
+---
+
+## 14. Konwersje między typami ze znakiem i bez znaku
+
+Mieszanie typów ze znakiem i bez znaku jest jednym z częstszych źródeł błędów w C.
+
+### 14.1. Konwersja wartości ujemnej do typu bez znaku
+
+Konwersja do typu bez znaku jest określona modulo \(2^N\), gdzie \(N\) jest szerokością typu docelowego.
+
+```c
+#include <stdio.h>
+#include <stdint.h>
+
+int main(void)
+{
+    int value = -1;
+    uint8_t converted = (uint8_t)value;
+
+    printf("%u\n", (unsigned)converted);
+
+    return 0;
+}
+```
+
+Jeżeli `uint8_t` istnieje i ma 8 bitów, wynik wynosi 255.
+
+Nie jest to sposób na „zachowanie minusa”. To matematyczna konwersja modulo zakres typu bez znaku.
+
+### 14.2. Porównanie signed/unsigned
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int temperature = -1;
+    unsigned int threshold = 1U;
+
+    if (temperature < threshold) {
+        puts("temperature jest mniejsze");
+    } else {
+        puts("temperature nie jest mniejsze");
+    }
+
+    return 0;
+}
+```
+
+To porównanie może dać wynik niezgodny z intuicją. W typowej implementacji `int` i `unsigned int` mają tę samą rangę, więc wartość `temperature` zostaje przekształcona do `unsigned int`. Wtedy `-1` staje się dużą wartością bez znaku i warunek jest fałszywy.
+
+Nie mieszaj typów ze znakiem i bez znaku bez świadomego uzasadnienia.
+
+### 14.3. Bezpieczniejsza wersja
+
+Jeżeli obie wartości mają reprezentować wielkości mogące być ujemne, użyj typów ze znakiem:
+
+```c
+int temperature = -1;
+int threshold = 1;
+
+if (temperature < threshold) {
+    puts("temperature jest mniejsze");
+}
+```
+
+Jeżeli obie wartości są nieujemnymi rozmiarami lub licznikami, dobierz odpowiedni typ bez znaku i pilnuj zakresu.
+
+### 14.4. Pętle z indeksem bez znaku
+
+Częsty błąd:
+
+```c
+#include <stddef.h>
+
+void process(size_t count)
+{
+    for (size_t i = count - 1; i >= 0; --i) {
+        /* ... */
+    }
+}
+```
+
+Warunek `i >= 0` jest zawsze prawdziwy dla typu bez znaku. Po zejściu poniżej zera wartość zawija się do dużej wartości.
+
+Poprawna konstrukcja może wyglądać tak:
+
+```c
+#include <stddef.h>
+
+void process(size_t count)
+{
+    while (count > 0U) {
+        --count;
+        /* przetwarzaj element count */
+    }
+}
+```
+
+Albo, gdy potrzebujesz indeksu ze znakiem, zastosuj odpowiedni typ ze znakiem i sprawdź, czy zakres jest wystarczający.
+
+---
+
+## 15. Przepełnienie typów całkowitych
+
+Przepełnienie nie zachowuje się identycznie dla typów ze znakiem i bez znaku.
+
+### 15.1. Typy bez znaku
+
+Przepełnienie typu bez znaku jest zdefiniowane modulo \(2^N\).
+
+```c
+unsigned int value = UINT_MAX;
+value++;
+```
+
+Wartość zawija się do zera.
+
+### 15.2. Typy ze znakiem
+
+Jeżeli wynik operacji arytmetycznej na typie ze znakiem nie mieści się w zakresie tego typu, zachowanie jest niezdefiniowane.
+
+```c
+#include <limits.h>
+
+int main(void)
+{
+    int value = INT_MAX;
+
+    /* Nie wykonuj: wynik przekracza zakres int. */
+    /* value = value + 1; */
+
+    return 0;
+}
+```
+
+Kompilator może optymalizować kod, zakładając, że niezdefiniowane zachowanie nie występuje. Nie wolno polegać na tym, że przepełnienie signed „na pewno zawinie się do wartości ujemnej”.
+
+### 15.3. Bezpieczne sprawdzanie dodawania
+
+Dla typu bez znaku można sprawdzić, czy dodawanie przekroczy zakres:
+
+```c
+#include <stdbool.h>
+#include <limits.h>
+
+bool add_uint(unsigned int a, unsigned int b, unsigned int *result)
+{
+    if (result == 0) {
+        return false;
+    }
+
+    if (b > UINT_MAX - a) {
+        return false;
+    }
+
+    *result = a + b;
+    return true;
+}
+```
+
+Dla typów ze znakiem sprawdzanie musi uwzględniać obie granice:
+
+```c
+#include <stdbool.h>
+#include <limits.h>
+
+bool add_int(int a, int b, int *result)
+{
+    if (result == 0) {
+        return false;
+    }
+
+    if (b > 0 && a > INT_MAX - b) {
+        return false;
+    }
+
+    if (b < 0 && a < INT_MIN - b) {
+        return false;
+    }
+
+    *result = a + b;
+    return true;
+}
+```
+
+Funkcje nie wykonują ryzykownego dodawania przed sprawdzeniem warunków. To ważne: nie można najpierw obliczyć przepełnionego wyniku, a dopiero potem sprawdzić, czy jest poprawny.
+
+---
+
+## 16. Modyfikatory a operacje bitowe
+
+W embedded typy bez znaku są często używane do masek i pól bitowych.
+
+```c
+#include <stdint.h>
+
+#define STATUS_READY  (1U << 0)
+#define STATUS_ERROR  (1U << 1)
+#define STATUS_BUSY   (1U << 2)
+
+uint32_t status = 0U;
+
+status |= STATUS_READY;
+status |= STATUS_BUSY;
+
+if ((status & STATUS_READY) != 0U) {
+    /* urządzenie jest gotowe */
+}
+```
+
+Typ bez znaku jest zwykle lepszym wyborem do operacji bitowych, ponieważ przesunięcia i operacje na wartościach bez znaku mają bardziej przewidywalne reguły.
+
+### 16.1. Pułapka przesunięcia
+
+```c
+unsigned int mask = 1U << 31;
+```
+
+Ten zapis nie jest przenośny dla każdej implementacji. Jeżeli `unsigned int` ma mniej niż 32 bity, przesunięcie o 31 pozycji może być niepoprawne. Operator przesunięcia wymaga, aby liczba przesunięć była nieujemna i mniejsza od szerokości promowanego lewego operandu.
+
+Dla konkretnej szerokości użyj typu, którego szerokość została potwierdzona, i stałej odpowiedniego typu:
+
+```c
+#include <stdint.h>
+
+uint32_t mask = UINT32_C(1) << 31;
+```
+
+Ten przykład zakłada, że implementacja udostępnia `uint32_t`.
+
+### 16.2. Makra `UINT32_C` i podobne
+
+`<stdint.h>` udostępnia makra do tworzenia stałych całkowitych odpowiednich dla typów o określonej szerokości, np.:
+
+- `INT8_C(value)`;
+- `UINT8_C(value)`;
+- `INT16_C(value)`;
+- `UINT16_C(value)`;
+- `INT32_C(value)`;
+- `UINT32_C(value)`;
+- `INT64_C(value)`;
+- `UINT64_C(value)`.
+
+Dostępne są także warianty dla `INTMAX_C` i `UINTMAX_C`.
+
+Makra pomagają dobrać typ literału do odpowiedniej rodziny typów, ale nie zwalniają z rozumienia promocji całkowitoliczbowych.
+
+---
+
+## 17. Dobór typów w programowaniu embedded
+
+Dobór typu w firmware powinien wynikać z danych, interfejsu sprzętowego i ograniczeń platformy.
+
+### 17.1. Surowa wartość z ADC
+
+Załóżmy, że dokumentacja konkretnego MCU opisuje przetwornik ADC o rozdzielczości 12 bitów. Surowy wynik mieści się w zakresie od 0 do 4095.
+
+```c
+#include <stdint.h>
+
+uint16_t adc_raw = 0U;
+```
+
+`uint16_t` jest czytelnym wyborem, jeśli implementacja udostępnia typ dokładnie 16-bitowy. Zakres 0–4095 mieści się w nim bez problemu.
+
+Nie oznacza to, że każdy ADC na każdym MCU ma 12 bitów. Rozdzielczość trzeba odczytać z dokumentacji konkretnego urządzenia.
+
+### 17.2. Temperatura z częścią ułamkową
+
+Jeżeli czujnik lub algorytm zwraca temperaturę w setnych częściach stopnia, można przechowywać wartość jako liczbę całkowitą ze znakiem:
+
+```c
+#include <stdint.h>
+
+/* 2350 oznacza 23,50 °C; -125 oznacza -1,25 °C. */
+int16_t temperature_centi_c = 2350;
+```
+
+Takie podejście to przykład arytmetyki stałoprzecinkowej. Nie wymaga użycia `float`, ale wymaga konsekwentnego ustalenia skali.
+
+### 17.3. Licznik zdarzeń
+
+```c
+#include <stdint.h>
+
+uint32_t received_packets = 0U;
+```
+
+Jeżeli licznik może przekroczyć zakres 16 bitów, typ 32-bitowy może być właściwy. Trzeba jednak określić, czy zawijanie licznika jest akceptowalne.
+
+### 17.4. Rozmiar bufora
+
+Do przechowywania rozmiaru obiektu lub długości tablicy używaj zwykle `size_t`:
+
+```c
+#include <stddef.h>
+
+size_t payload_length = 0U;
+```
+
+Jeżeli protokół wymaga pola długości o dokładnie 16 bitach, wtedy w strukturze protokołu może być właściwy `uint16_t`. To dwie różne role: rozmiar obiektu w C i długość zakodowana w protokole.
+
+### 17.5. Rejestry sprzętowe
+
+W dokumentacji MCU rejestr może być opisany jako 32-bitowy. Typ używany do jego obsługi powinien odpowiadać wymaganiom kompilatora, architektury i nagłówków producenta.
+
+Przykładowy zapis poglądowy:
+
+```c
+#include <stdint.h>
+
+/*
+ * To nie jest uniwersalny adres rejestru.
+ * Adres i sposób dostępu muszą pochodzić z dokumentacji MCU.
+ */
+volatile uint32_t * const control_register =
+    (volatile uint32_t *)0x40000000U;
+```
+
+Tego fragmentu nie należy kopiować do rzeczywistego firmware bez sprawdzenia:
+
+- czy adres jest prawidłowy dla danego MCU;
+- czy rejestr ma 32 bity;
+- czy wymagane jest wyrównanie;
+- czy dostęp powinien być 8-, 16- czy 32-bitowy;
+- czy rejestr ma specjalne reguły odczytu i zapisu;
+- czy producent udostępnia bezpieczniejszą definicję w CMSIS lub SDK.
+
+`volatile` nie rozwiązuje problemów atomowości, synchronizacji ani wszystkich ograniczeń dostępu do sprzętu.
+
+---
+
+## 18. Typy w strukturach protokołów i pamięci trwałej
+
+Jeżeli zapisujesz dane do pamięci trwałej albo wysyłasz je przez UART, SPI, I²C, USB lub sieć, musisz oddzielić typy C od formatu bajtowego.
+
+Przykładowa struktura:
+
+```c
+#include <stdint.h>
+
+typedef struct
+{
+    uint8_t message_type;
+    uint16_t sequence_number;
+    uint32_t payload_length;
+} MessageHeader;
+```
+
+Nie oznacza to automatycznie, że można bezpiecznie wysłać całą strukturę przez UART lub zapisać ją bezpośrednio do pliku.
+
+Powody:
+
+- kompilator może wstawić padding między polami;
+- kolejność bajtów zależy od endianowości;
+- reprezentacja struktury może zależeć od ABI;
+- format protokołu może wymagać konkretnej kolejności bajtów;
+- wyrównanie pól może być inne niż kolejność i układ wymagany przez protokół.
+
+### 18.1. Jawne kodowanie bajtów
+
+Przykład kodowania liczby 16-bitowej w kolejności big-endian:
+
+```c
+#include <stdint.h>
+#include <stddef.h>
+
+void encode_u16_be(uint8_t output[2], uint16_t value)
+{
+    output[0] = (uint8_t)(value >> 8);
+    output[1] = (uint8_t)(value & UINT16_C(0x00FF));
+}
+
+uint16_t decode_u16_be(const uint8_t input[2])
+{
+    return (uint16_t)(
+        ((uint16_t)input[0] << 8) |
+        (uint16_t)input[1]
+    );
+}
+```
+
+Kod jawnie definiuje kolejność bajtów. Nie zależy od tego, czy CPU jest little-endian, czy big-endian.
+
+W prawdziwym parserze trzeba dodatkowo sprawdzić, czy wejściowy bufor zawiera co najmniej dwa bajty. Tutaj rozmiar tablicy jest częścią interfejsu funkcji, ale w C parametr tablicowy jest w rzeczywistości parametrem wskaźnikowym i funkcja nie zna automatycznie długości bufora.
+
+### 18.2. Nie zapisuj struktury jako formatu protokołu bez projektu
+
+Rzutowanie wskaźnika na strukturę i odczyt danych z bufora może prowadzić do problemów z wyrównaniem, paddingiem, endianowością i regułami aliasingu. W systemach embedded często lepiej jawnie kodować i dekodować pola.
+
+---
+
+## 19. Różnice między platformami i modelami danych
+
+Ten sam kod może zostać skompilowany na różnych platformach, ale typy podstawowe mogą mieć inne rozmiary.
+
+### 19.1. Popularne modele
+
+| Model | `char` | `short` | `int` | `long` | `long long` | wskaźnik |
+|---|---:|---:|---:|---:|---:|---:|
+| ILP32 | 8 | 16 | 32 | 32 | 64 | 32 |
+| LP64 | 8 | 16 | 32 | 64 | 64 | 64 |
+| LLP64 | 8 | 16 | 32 | 32 | 64 | 64 |
+
+W tabeli wartości są podane w bitach dla typowych implementacji tych modeli. To popularne konwencje ABI, a nie pełna lista możliwości standardu C.
+
+### 19.2. Przykład praktyczny
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("char       : %zu bajtow\n", sizeof(char));
+    printf("short      : %zu bajtow\n", sizeof(short));
+    printf("int        : %zu bajtow\n", sizeof(int));
+    printf("long       : %zu bajtow\n", sizeof(long));
+    printf("long long  : %zu bajtow\n", sizeof(long long));
+    printf("wskaznik   : %zu bajtow\n", sizeof(void *));
+
+    return 0;
+}
+```
+
+Uruchom program na komputerze i na docelowym toolchainie MCU. Porównaj wyniki.
+
+Pamiętaj, że `sizeof` zwraca liczbę bajtów C. Aby przeliczyć ją na bity, uwzględnij `CHAR_BIT`.
+
+### 19.3. Co może zmienić wynik?
+
+Na właściwości typów wpływają:
+
+- implementacja kompilatora;
+- docelowa architektura;
+- ABI i model danych;
+- opcje kompilacji;
+- standard języka i tryb zgodności;
+- biblioteka standardowa oraz nagłówki platformowe.
+
+Nie zmieniają ich dowolnie ustawienia aplikacji. Na przykład zmiana optymalizacji z `-O0` na `-O2` nie powinna zmieniać semantycznego zakresu `int`, ale wybór targetu kompilatora lub ABI może wpływać na jego rozmiar.
+
+---
+
+## 20. Standard C, kompilator, architektura i sprzęt – rozdzielenie odpowiedzialności
+
+W całym kursie będziemy konsekwentnie rozdzielać źródła gwarancji.
+
+### 20.1. C standard
+
+Standard określa między innymi:
+
+- dozwolone kombinacje specyfikatorów typów;
+- minimalne zakresy typów całkowitych;
+- reguły promocji i konwersji;
+- semantykę arytmetyki bez znaku;
+- warunki niezdefiniowanego zachowania dla przepełnienia typu ze znakiem;
+- opcjonalność części typów z `<stdint.h>`.
+
+### 20.2. Compiler/toolchain
+
+Kompilator i toolchain określają konkretną implementację:
+
+- jakie rozmiary typów są używane dla danego targetu;
+- które typy dokładnej szerokości są dostępne;
+- jakie ostrzeżenia są emitowane;
+- jakie rozszerzenia języka są obsługiwane;
+- jakie opcje ABI i targetu są aktywne.
+
+### 20.3. Architecture i ABI
+
+Architektura CPU i ABI wpływają na:
+
+- naturalną szerokość rejestrów;
+- konwencję wywołań funkcji;
+- wyrównanie danych;
+- rozmiar wskaźników;
+- efektywność operacji 8-, 16-, 32- i 64-bitowych.
+
+Nie oznacza to, że typ C musi mieć rozmiar rejestru CPU. Kompilator może realizować operacje na typach szerszych lub węższych niż natywna szerokość procesora.
+
+### 20.4. MCU vendor
+
+Producent mikrokontrolera określa w dokumentacji:
+
+- szerokość rejestrów peryferiów;
+- zakresy liczników i przetworników;
+- wymagane rozmiary dostępów do rejestrów;
+- szczególne zasady odczytu i zapisu;
+- mapę pamięci.
+
+### 20.5. SDK/HAL/RTOS
+
+Biblioteki i systemy mogą wprowadzać własne typy i konwencje. Przykładowo API może wymagać `uint32_t`, `size_t`, typu uchwytu lub aliasu zdefiniowanego przez producenta.
+
+Nie należy zastępować typu wymaganego przez API innym tylko dlatego, że na jednej platformie mają ten sam rozmiar.
+
+### 20.6. Board
+
+Płytka określa fizyczne połączenia, źródła sygnałów i ograniczenia konkretnego urządzenia. Typ zmiennej nie sprawi, że pin obsłuży większą rozdzielczość ADC, niż zapewnia układ.
+
+---
+
+## 21. Typowe błędy i pułapki
+
+### 21.1. Założenie, że `int` ma zawsze 32 bity
+
+To nie jest gwarancja standardu C. Jeśli potrzebujesz dokładnie 32 bitów, użyj `uint32_t` lub `int32_t`, jeśli są dostępne.
+
+### 21.2. Założenie, że `long` ma zawsze 64 bity
+
+Na wielu platformach 64-bitowych `long` ma 32 bity. Sprawdź model danych i użyj typu o wymaganej szerokości.
+
+### 21.3. Używanie `unsigned` do wartości, które mogą być ujemne
+
+Może to doprowadzić do nieoczekiwanych konwersji i porównań.
+
+### 21.4. Porównywanie signed z unsigned
+
+Przed porównaniem sprawdź typy obu operandów. Konwersja może zamienić wartość ujemną na bardzo dużą wartość bez znaku.
+
+### 21.5. Zakładanie, że przepełnienie signed zawija się
+
+Przepełnienie arytmetyczne typu ze znakiem jest niezdefiniowanym zachowaniem. Nie polegaj na obserwowanym wyniku z jednego kompilatora.
+
+### 21.6. Błędny specyfikator formatu
+
+Używanie `%d` dla `long` lub `%u` dla `size_t` jest błędem. Dobierz format do rzeczywistego typu.
+
+### 21.7. Używanie `sizeof` jako informacji o protokole
+
+`sizeof` opisuje obiekt w implementacji C. Nie definiuje formatu transmisji ani pliku.
+
+### 21.8. Zakładanie, że `uint8_t` zawsze istnieje
+
+Typy dokładnej szerokości są opcjonalne. Jeżeli kod musi działać na nietypowej implementacji, rozważ typy `uint_leastN_t` albo jawne wymagania platformy.
+
+### 21.9. Używanie `long` zamiast typu protokołu
+
+Typ protokołu powinien mieć jawnie zdefiniowaną szerokość i kodowanie. `long` jest zależny od ABI.
+
+### 21.10. Zbyt szeroki typ na małym MCU
+
+Typ 64-bitowy może być poprawny, ale operacje mogą być kosztowne. Zmierz wydajność i sprawdź kod wynikowy, jeśli ma to znaczenie. Nie optymalizuj jednak kosztem błędnego zakresu danych.
+
+### 21.11. Zbyt wąski typ
+
+Jeżeli licznik może osiągnąć 70000, `uint16_t` nie wystarczy. Dobór typu musi wynikać z maksymalnej możliwej wartości, a nie z aktualnych testów.
+
+### 21.12. Przesunięcie o zbyt wiele bitów
+
+Liczba pozycji przesunięcia musi być mniejsza od szerokości promowanego lewego operandu. Zawsze sprawdzaj typ i szerokość przed budowaniem masek.
+
+---
+
+## 22. Dobre praktyki doboru typu
+
+1. Najpierw określ znaczenie danych, a dopiero potem wybierz typ.
+2. Ustal minimalną i maksymalną wartość, jaką obiekt może przyjąć.
+3. Jeżeli wartość może być ujemna, wybierz typ ze znakiem.
+4. Jeżeli format wymaga dokładnej liczby bitów, rozważ typ z `<stdint.h>`.
+5. Dla rozmiarów obiektów używaj `size_t`.
+6. Dla różnicy wskaźników używaj `ptrdiff_t`.
+7. Nie zakładaj, że `long` ma tę samą szerokość na Windowsie i systemach Unix-like.
+8. Unikaj niepotrzebnego mieszania signed i unsigned.
+9. Sprawdzaj możliwość przepełnienia przed wykonaniem operacji.
+10. Do `printf` dobieraj specyfikator zgodny z typem argumentu.
+11. Dla pól protokołu koduj bajty jawnie.
+12. W przypadku rejestrów MCU stosuj typ i sposób dostępu wymagany przez dokumentację producenta.
+13. Kompiluj z ostrzeżeniami i traktuj ostrzeżenia o konwersjach jako sygnał do analizy.
+14. Nie zmieniaj typu tylko po to, aby uciszyć ostrzeżenie.
+15. Dokumentuj założenia o szerokości i zakresie, jeśli są wymagane przez projekt.
+
+Przydatne opcje GCC i Clang w projektach edukacyjnych:
+
+```bash
+gcc -std=c17 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion program.c -o program
+```
+
+Nie każde ostrzeżenie oznacza błąd, ale każde warto zrozumieć. W większych projektach zestaw flag należy dostosować do kompilatora i standardu przyjętego przez zespół.
+
+---
+
+## 23. Kompletny przykład: diagnostyka typów i zakresów
+
+Poniższy program pokazuje rozmiary typów, minimalne i maksymalne wartości oraz właściwości bajtu C.
+
+```c
+#include <stdio.h>
+#include <limits.h>
+#include <stdint.h>
+
+int main(void)
+{
+    puts("=== Srodowisko ===");
+    printf("CHAR_BIT: %d\n", CHAR_BIT);
+
+    puts("\n=== Typy podstawowe ===");
+    printf("sizeof(short): %zu\n", sizeof(short));
+    printf("sizeof(int): %zu\n", sizeof(int));
+    printf("sizeof(long): %zu\n", sizeof(long));
+    printf("sizeof(long long): %zu\n", sizeof(long long));
+
+    puts("\n=== Zakresy ===");
+    printf("short: %d .. %d\n", SHRT_MIN, SHRT_MAX);
+    printf("unsigned short: 0 .. %u\n", (unsigned)USHRT_MAX);
+
+    printf("int: %d .. %d\n", INT_MIN, INT_MAX);
+    printf("unsigned int: 0 .. %u\n", UINT_MAX);
+
+    printf("long: %ld .. %ld\n", LONG_MIN, LONG_MAX);
+    printf("unsigned long: 0 .. %lu\n", ULONG_MAX);
+
+    printf("long long: %lld .. %lld\n", LLONG_MIN, LLONG_MAX);
+    printf("unsigned long long: 0 .. %llu\n", ULLONG_MAX);
+
+#ifdef UINT32_MAX
+    puts("\n=== Typy o okreslonej szerokosci ===");
+    printf("uint32_t jest dostepny; UINT32_MAX = %u\n",
+           (unsigned)UINT32_MAX);
+#else
+    puts("\nuint32_t nie jest dostepny w tej implementacji.");
+#endif
+
+    return 0;
+}
+```
+
+### 23.1. Co pokazuje program?
+
+- `CHAR_BIT` informuje, ile bitów ma bajt C;
+- `sizeof` pokazuje rozmiary obiektów w bajtach C;
+- makra z `<limits.h>` pokazują zakresy typów podstawowych;
+- `UINT32_MAX` jest sprawdzane warunkowo, ponieważ typy dokładnej szerokości są opcjonalne.
+
+### 23.2. Dlaczego używamy `#ifdef`?
+
+Jeśli implementacja nie udostępnia `uint32_t`, makro `UINT32_MAX` również nie musi być dostępne. Warunkowa kompilacja pozwala przygotować kod, który może działać także na implementacji bez tego typu.
+
+W praktycznym projekcie, który bezwzględnie wymaga 32-bitowego typu bez znaku, brak `uint32_t` może oznaczać, że platforma nie spełnia wymagań projektu. Wtedy lepiej zgłosić ten problem podczas kompilacji niż po cichu użyć innego typu.
+
+---
+
+## 24. Ćwiczenia
+
+Wykonuj ćwiczenia samodzielnie. Najpierw spróbuj przewidzieć wynik, a dopiero później uruchom program.
+
+### Ćwiczenie 1 – rozpoznawanie typów
+
+Określ, jaki typ oznacza każda deklaracja:
+
+```c
+unsigned count;
+short temperature;
+long int file_size;
+unsigned long long ticks;
+signed char offset;
+```
+
+Dla każdej deklaracji zapisz, czy typ jest ze znakiem, czy bez znaku.
+
+### Ćwiczenie 2 – minimalne zakresy
+
+Bez uruchamiania programu odpowiedz:
+
+- jaki minimalny zakres gwarantuje standard dla `short`?
+- jaki minimalny zakres gwarantuje standard dla `unsigned int`?
+- jaki minimalny zakres gwarantuje standard dla `long`?
+- jaki minimalny zakres gwarantuje standard dla `unsigned long long`?
+
+Następnie sprawdź odpowiedzi w tabeli w tej lekcji.
+
+### Ćwiczenie 3 – diagnostyka platformy
+
+Napisz program wypisujący:
+
+- `CHAR_BIT`;
+- `sizeof(char)`;
+- `sizeof(short)`;
+- `sizeof(int)`;
+- `sizeof(long)`;
+- `sizeof(long long)`;
+- `sizeof(void *)`.
+
+Uruchom go na dwóch różnych platformach lub toolchainach i porównaj wyniki.
+
+### Ćwiczenie 4 – sufiksy literałów
+
+Popraw deklaracje tak, aby sufiksy odpowiadały zamierzonym typom:
+
+```c
+unsigned int a = 100;
+long b = 100;
+unsigned long c = 100;
+long long d = 100;
+unsigned long long e = 100;
+```
+
+### Ćwiczenie 5 – wykrywanie błędu signed/unsigned
+
+Przeanalizuj:
+
+```c
+int value = -5;
+unsigned int limit = 10U;
+
+if (value < limit) {
+    puts("mniejsze");
+} else {
+    puts("nie mniejsze");
+}
+```
+
+Wyjaśnij, dlaczego wynik może być inny od intuicyjnego. Następnie popraw program, zachowując zamierzony sens porównania.
+
+### Ćwiczenie 6 – bezpieczny licznik
+
+Napisz funkcję zwiększającą licznik `uint16_t` o jeden. Funkcja ma zwracać `false`, jeśli licznik osiągnął już maksymalną wartość, i nie może wtedy zmienić wartości.
+
+Skorzystaj z `UINT16_MAX`, jeśli implementacja udostępnia `uint16_t`.
+
+### Ćwiczenie 7 – konwersja bajtów
+
+Napisz funkcje kodujące i dekodujące `uint32_t` w kolejności big-endian. Użyj tablicy czterech bajtów i jawnych przesunięć bitowych.
+
+### Ćwiczenie 8 – dobór typu do danych
+
+Dobierz typ dla każdej wartości i uzasadnij wybór:
+
+- temperatura od -4000 do 12500 w setnych częściach stopnia;
+- surowy wynik 10-bitowego ADC;
+- licznik pakietów, który może osiągnąć 10 milionów;
+- rozmiar tablicy w bajtach;
+- liczba sekund od uruchomienia urządzenia, która może przekroczyć 32-bitowy zakres.
+
+Nie wystarczy podać typu. Napisz, jakie założenia przyjmujesz.
+
+### Ćwiczenie 9 – analiza przepełnienia
+
+Przeanalizuj dwa fragmenty:
+
+```c
+unsigned int a = UINT_MAX;
+a++;
+```
+
+```c
+int b = INT_MAX;
+/* b++; */
+```
+
+Wyjaśnij, dlaczego pierwszy przypadek ma zdefiniowane zachowanie, a drugi nie.
+
+### Ćwiczenie 10 – audyt kodu
+
+Wybierz fragment własnego programu lub przykładowy kod i wyszukaj:
+
+- porównania signed/unsigned;
+- konwersje z większego typu do mniejszego;
+- dodawanie i mnożenie mogące przekroczyć zakres;
+- niezgodne specyfikatory `printf`;
+- założenia o rozmiarze `long` lub `int`.
+
+Zapisz każde znalezisko, ryzyko i proponowaną poprawkę.
+
+---
+
+## 25. Mini-projekt – przenośny moduł diagnostyczny typów
+
+Celem mini-projektu jest utworzenie małego modułu, który pozwala sprawdzić właściwości typów na komputerze deweloperskim i na docelowym toolchainie MCU.
+
+### 25.1. Wymagania
+
+Program powinien:
+
+1. wypisać liczbę bitów w bajcie C;
+2. wypisać rozmiary podstawowych typów całkowitych;
+3. wypisać minimalne i maksymalne wartości typów;
+4. sprawdzić dostępność `uint8_t`, `uint16_t`, `uint32_t` i `uint64_t`;
+5. wyjaśnić w komentarzu, dlaczego wynik może różnić się między platformami;
+6. nie zakładać, że `long` ma 32 lub 64 bity;
+7. używać poprawnych specyfikatorów formatu.
+
+### 25.2. Proponowana struktura
+
+```text
+type-diagnostics/
+├── main.c
+└── README.md
+```
+
+### 25.3. Rozszerzenie
+
+Dodaj funkcję, która sprawdza, czy wartość typu `uint32_t` może zostać bezpiecznie dodana do drugiej wartości bez przekroczenia zakresu. Następnie dodaj testy dla:
+
+- dodawania z wynikiem mieszczącym się w zakresie;
+- dodawania dającego dokładnie `UINT32_MAX`;
+- dodawania, które przekroczyłoby zakres;
+- dodawania z zerem.
+
+Jeśli `uint32_t` nie jest dostępny, projekt powinien jasno zgłosić, że dana implementacja nie spełnia wymagań tej wersji ćwiczenia.
+
+---
+
+## 26. Pytania kontrolne
+
+1. Do czego służy modyfikator `signed`?
+2. Do czego służy modyfikator `unsigned`?
+3. Czy `int` i `signed int` oznaczają ten sam typ?
+4. Czy `unsigned` bez `int` jest poprawną deklaracją?
+5. Czy `short` musi mieć dokładnie 16 bitów?
+6. Jaki minimalny zakres gwarantuje standard dla `long`?
+7. Czy `long` ma zawsze 64 bity na systemie 64-bitowym?
+8. Czym różni się `char` od `signed char`?
+9. Czy `char` zawsze jest typem ze znakiem?
+10. Co oznacza `CHAR_BIT`?
+11. Czy bajt C musi mieć dokładnie 8 bitów?
+12. Do czego służy `<limits.h>`?
+13. Czym różni się `sizeof(type)` od szerokości wartości typu?
+14. Co oznacza typ `uint32_t`?
+15. Czy `uint32_t` musi istnieć na każdej implementacji C?
+16. Czym różni się `uint_least32_t` od `uint32_t`?
+17. Do czego służy `uint_fast16_t`?
+18. Czym są `intmax_t` i `uintmax_t`?
+19. Do czego służy `size_t`?
+20. Do czego służy `ptrdiff_t`?
+21. Co oznaczają sufiksy `U`, `L` i `LL`?
+22. Na czym polega promocja całkowitoliczbowa?
+23. Dlaczego `unsigned char + unsigned char` nie musi być obliczane jako 8-bitowe dodawanie?
+24. Co dzieje się przy konwersji wartości ujemnej do typu bez znaku?
+25. Dlaczego porównanie `int` z `unsigned int` może dać zaskakujący wynik?
+26. Czy przepełnienie typu bez znaku jest niezdefiniowanym zachowaniem?
+27. Co dzieje się przy przepełnieniu typu ze znakiem?
+28. Dlaczego nie należy wysyłać całej struktury C jako formatu protokołu bez analizy?
+29. Dlaczego `uint32_t` może być lepszy od `unsigned long` w formacie protokołu?
+30. Dlaczego `volatile` nie rozwiązuje wszystkich problemów związanych z rejestrami sprzętowymi?
+
+---
+
+## 27. Odpowiedzi do pytań kontrolnych
+
+1. `signed` wskazuje typ całkowity ze znakiem, który może reprezentować wartości ujemne.
+2. `unsigned` wskazuje typ całkowity bez znaku, którego zakres zaczyna się od zera.
+3. Tak. `int` jest typem ze znakiem.
+4. Tak. `unsigned` oznacza `unsigned int`.
+5. Nie. Standard gwarantuje minimalny zakres, a nie dokładnie 16 bitów.
+6. Co najmniej od -2147483647 do 2147483647.
+7. Nie. Na przykład w modelu LLP64 `long` ma 32 bity, a wskaźniki 64 bity.
+8. `signed char` zawsze jest typem ze znakiem, a `char` jest odrębnym typem o implementacyjnie określonej signedness.
+9. Nie.
+10. Liczbę bitów w bajcie C.
+11. Nie. Standard dopuszcza bajty o większej liczbie bitów.
+12. Do udostępniania makr opisujących zakresy typów całkowitych i właściwości bajtu.
+13. `sizeof` podaje liczbę bajtów C zajmowanych przez obiekt lub typ, a szerokość wartości dotyczy bitów używanych do reprezentowania wartości.
+14. Jest to typ całkowity bez znaku o dokładnie 32 bitach i bez bitów dopełniających.
+15. Nie. Typy dokładnej szerokości są opcjonalne.
+16. `uint_least32_t` ma co najmniej 32 bity, natomiast `uint32_t` ma dokładnie 32 bity.
+17. Do reprezentowania wartości z co najmniej 16 bitami w wariancie wybranym przez implementację jako szybki.
+18. Są to typy o maksymalnej szerokości obejmujące zakresy odpowiednich typów całkowitych implementacji.
+19. Do reprezentowania rozmiarów obiektów w bajtach C.
+20. Do reprezentowania różnicy między odpowiednimi wskaźnikami.
+21. Określają wariant typu literału: bez znaku, `long` lub `long long`.
+22. To automatyczne przekształcenie małych typów całkowitych do `int` lub `unsigned int` przed wykonaniem wielu operacji.
+23. Ponieważ oba operandy mogą zostać najpierw promowane do `int`.
+24. Wartość zostaje przekształcona modulo zakres typu bez znaku.
+25. Ponieważ reguły konwersji arytmetycznych mogą przekształcić wartość ujemną do typu bez znaku.
+26. Nie. Arytmetyka bez znaku jest określona modulo \(2^N\).
+27. Jeśli wynik nie mieści się w zakresie typu ze znakiem, występuje niezdefiniowane zachowanie.
+28. Z powodu paddingu, endianowości, wyrównania i zależności od ABI.
+29. Ponieważ `uint32_t` wyraża wymaganie dokładnej szerokości, o ile typ jest dostępny.
+30. `volatile` nie zapewnia automatycznie atomowości, synchronizacji ani zgodności z wymaganiami konkretnego rejestru.
+
+---
+
+## 28. Najważniejsze wnioski
+
+- `signed` i `unsigned` określają, czy typ całkowity reprezentuje wartości ujemne.
+- `short`, `long` i `long long` wybierają warianty typów całkowitych o określonych minimalnych zakresach i rangach.
+- `short` nie oznacza automatycznie 16 bitów, a `long` nie oznacza automatycznie 64 bitów.
+- Standard C gwarantuje minimalne zakresy, ale nie jeden identyczny układ typów na wszystkich platformach.
+- `CHAR_BIT` określa liczbę bitów w bajcie C.
+- `<limits.h>` pozwala sprawdzić rzeczywiste zakresy typów podstawowych.
+- `<stdint.h>` udostępnia typy dokładnej, co najmniej określonej, szybkiej i maksymalnej szerokości.
+- Typy dokładnej szerokości, takie jak `uint32_t`, są opcjonalne.
+- Promocje całkowitoliczbowe sprawiają, że małe typy często są przekształcane do `int` przed obliczeniami.
+- Mieszanie signed i unsigned może prowadzić do zaskakujących porównań i konwersji.
+- Przepełnienie unsigned jest zdefiniowane modulo, a przepełnienie signed jest niezdefiniowanym zachowaniem.
+- Typy protokołów i rejestrów należy dobierać zgodnie z ich rzeczywistą specyfikacją.
+- `sizeof` nie definiuje formatu transmisji ani zapisu danych.
+- W firmware należy uwzględniać standard C, toolchain, ABI, architekturę, MCU, SDK i płytkę.
+
+---
+
+## 29. Lista kontrolna przed przejściem dalej
+
+Powinieneś umieć:
+
+- [ ] wyjaśnić różnicę między `signed` i `unsigned`;
+- [ ] poprawnie deklarować warianty `short`, `int`, `long` i `long long`;
+- [ ] podać minimalne zakresy gwarantowane przez standard;
+- [ ] sprawdzić zakresy za pomocą `<limits.h>`;
+- [ ] wyjaśnić rolę `CHAR_BIT`;
+- [ ] odróżnić `uint32_t` od `uint_least32_t` i `uint_fast32_t`;
+- [ ] dobrać typ do zakresu danych;
+- [ ] rozpoznać promocję całkowitoliczbową;
+- [ ] wyjaśnić ryzyko mieszania signed i unsigned;
+- [ ] rozpoznać przepełnienie signed i unsigned;
+- [ ] używać poprawnych specyfikatorów `printf`;
+- [ ] wyjaśnić, dlaczego struktura C nie jest automatycznie formatem protokołu;
+- [ ] wskazać, które właściwości typu wynikają ze standardu, a które z platformy.
+
+Jeżeli któryś punkt nadal sprawia trudność, wróć do odpowiedniej sekcji i napisz mały program testowy. W C warto weryfikować założenia kompilatorem, ale równie ważne jest rozumienie, dlaczego wynik jest taki, a nie inny.
+
+---
+
+## Co dalej?
+
+W kolejnej lekcji przejdziemy do **2.3. Stałe, literały i zapis wartości**. Poznasz dokładniej stałe całkowite i zmiennoprzecinkowe, znaki, sekwencje escape, sufiksy, makra stałych oraz zasady zapisu wartości w kodzie C.
+
