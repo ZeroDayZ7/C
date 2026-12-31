@@ -187,7 +187,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 
 ## 3. Zmienne, stałe, zakres i czas życia
 
-### 3.1. Deklaracja i inicjalizacja 
+### 3.1. Deklaracja i inicjalizacja
 
 - Deklaracja obiektu.
 - Definicja obiektu.
@@ -199,7 +199,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Inicjalizacja agregatów.
 - Designated initializers.
 
-### 3.2. Zakres identyfikatorów 
+### 3.2. Zakres identyfikatorów
 
 - Zakres blokowy.
 - Zakres plikowy.
@@ -209,7 +209,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Przesłanianie nazw.
 - Dobre nazewnictwo i unikanie konfliktów.
 
-### 3.3. Czas życia i storage duration 
+### 3.3. Czas życia i storage duration
 
 - Automatic storage duration.
 - Static storage duration.
@@ -9368,7 +9368,6 @@ Warto zapamiętać jedną zasadę na dalszą naukę:
 To podejście będzie szczególnie ważne, gdy przejdziemy do wskaźników,
 pamięci, rejestrów sprzętowych i programowania mikrokontrolerów.
 
-
 ## 2. Typy danych i reprezentacja wartości
 
 ### 2.1. Podstawowe typy danych w języku C
@@ -9482,13 +9481,13 @@ W bardziej złożonych wyrażeniach mogą występować konwersje, na przykład p
 
 Podstawowe typy wbudowane można uporządkować według ich przeznaczenia.
 
-| Grupa | Typy | Typowe zastosowanie |
-|---|---|---|
-| Typ znakowy | `char`, `signed char`, `unsigned char` | Znaki, bajty i małe wartości całkowite |
-| Typy całkowite | `short`, `int`, `long`, `long long` oraz ich warianty ze znakiem i bez znaku | Liczniki, indeksy, wartości całkowite |
-| Typy zmiennoprzecinkowe | `float`, `double`, `long double` | Ułamki, pomiary, obliczenia numeryczne |
-| Typ logiczny | `_Bool`, `bool` | Wartości prawda/fałsz |
-| Typ specjalny | `void` | Brak wartości lub brak określonego typu obiektu |
+| Grupa                   | Typy                                                                         | Typowe zastosowanie                             |
+| ----------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------- |
+| Typ znakowy             | `char`, `signed char`, `unsigned char`                                       | Znaki, bajty i małe wartości całkowite          |
+| Typy całkowite          | `short`, `int`, `long`, `long long` oraz ich warianty ze znakiem i bez znaku | Liczniki, indeksy, wartości całkowite           |
+| Typy zmiennoprzecinkowe | `float`, `double`, `long double`                                             | Ułamki, pomiary, obliczenia numeryczne          |
+| Typ logiczny            | `_Bool`, `bool`                                                              | Wartości prawda/fałsz                           |
+| Typ specjalny           | `void`                                                                       | Brak wartości lub brak określonego typu obiektu |
 
 Ważne: `char`, `short`, `int`, `long`, `long long` i `_Bool` należą do rodziny typów całkowitoliczbowych. `float`, `double` i `long double` są typami zmiennoprzecinkowymi.
 
@@ -9625,11 +9624,11 @@ Wartość `unsigned char` może być używana do przechowywania pojedynczej jedn
 
 ### 3.5. Różnice między wariantami `char`
 
-| Typ | Znakowość | Typowe zastosowanie |
-|---|---|---|
-| `char` | Zależna od implementacji | Tekst i podstawowe dane znakowe |
-| `signed char` | Ze znakiem | Małe liczby całkowite ze znakiem |
-| `unsigned char` | Bez znaku | Bajty, dane binarne, wartości nieujemne |
+| Typ             | Znakowość                | Typowe zastosowanie                     |
+| --------------- | ------------------------ | --------------------------------------- |
+| `char`          | Zależna od implementacji | Tekst i podstawowe dane znakowe         |
+| `signed char`   | Ze znakiem               | Małe liczby całkowite ze znakiem        |
+| `unsigned char` | Bez znaku                | Bajty, dane binarne, wartości nieujemne |
 
 Nie należy automatycznie zamieniać tych typów miejscami. Chociaż mają zbliżone przeznaczenie i rozmiar, są odrębnymi typami w języku C.
 
@@ -9748,29 +9747,29 @@ unsigned long long ticks = 123456789ULL;
 
 ### 4.6. Typy całkowite — zestawienie
 
-| Typ | Wariant ze znakiem | Wariant bez znaku |
-|---|---|---|
-| `short` | `short` lub `signed short` | `unsigned short` |
-| `int` | `int` lub `signed int` | `unsigned int` |
-| `long` | `long` lub `signed long` | `unsigned long` |
+| Typ         | Wariant ze znakiem                 | Wariant bez znaku    |
+| ----------- | ---------------------------------- | -------------------- |
+| `short`     | `short` lub `signed short`         | `unsigned short`     |
+| `int`       | `int` lub `signed int`             | `unsigned int`       |
+| `long`      | `long` lub `signed long`           | `unsigned long`      |
 | `long long` | `long long` lub `signed long long` | `unsigned long long` |
 
 ### 4.7. Minimalne wymagania standardu
 
 Standard C określa minimalne zakresy typów całkowitych. Nie wymaga, aby każdy typ miał taki sam rozmiar na wszystkich platformach.
 
-| Typ | Minimalna szerokość wynikająca z wymagań zakresu | Minimalna wartość | Maksymalna wartość |
-|---|---:|---:|---:|
-| `signed char` | 8 bitów | -127 | 127 |
-| `unsigned char` | 8 bitów | 0 | 255 |
-| `short` | 16 bitów | -32767 | 32767 |
-| `unsigned short` | 16 bitów | 0 | 65535 |
-| `int` | 16 bitów | -32767 | 32767 |
-| `unsigned int` | 16 bitów | 0 | 65535 |
-| `long` | 32 bity | -2147483647 | 2147483647 |
-| `unsigned long` | 32 bity | 0 | 4294967295 |
-| `long long` | 64 bity | -9223372036854775807 | 9223372036854775807 |
-| `unsigned long long` | 64 bity | 0 | 18446744073709551615 |
+| Typ                  | Minimalna szerokość wynikająca z wymagań zakresu |    Minimalna wartość |   Maksymalna wartość |
+| -------------------- | -----------------------------------------------: | -------------------: | -------------------: |
+| `signed char`        |                                          8 bitów |                 -127 |                  127 |
+| `unsigned char`      |                                          8 bitów |                    0 |                  255 |
+| `short`              |                                         16 bitów |               -32767 |                32767 |
+| `unsigned short`     |                                         16 bitów |                    0 |                65535 |
+| `int`                |                                         16 bitów |               -32767 |                32767 |
+| `unsigned int`       |                                         16 bitów |                    0 |                65535 |
+| `long`               |                                          32 bity |          -2147483647 |           2147483647 |
+| `unsigned long`      |                                          32 bity |                    0 |           4294967295 |
+| `long long`          |                                          64 bity | -9223372036854775807 |  9223372036854775807 |
+| `unsigned long long` |                                          64 bity |                    0 | 18446744073709551615 |
 
 Tabela przedstawia minimalne wymagania standardu dla typowych zakresów. Nie jest tabelą rozmiarów obowiązujących na każdym komputerze. Konkretna implementacja może zapewniać szersze zakresy.
 
@@ -9792,13 +9791,13 @@ Przykładowo `short` i `int` mogą mieć po 16 bitów, a `long` i `long long` mo
 
 Nie wybieraj typu wyłącznie na podstawie nazwy albo przyzwyczajenia.
 
-| Typ | Rozważ użycie, gdy |
-|---|---|
-| `short` | Potrzebujesz typu całkowitego o ograniczonym zakresie i jego właściwości pasują do interfejsu lub formatu danych |
-| `int` | Potrzebujesz zwykłej wartości całkowitej i nie masz powodu wybierać innego typu |
-| `long` | Wymaga go API, format danych lub świadomie przyjęta konwencja projektu |
-| `long long` | Potrzebujesz szerokiego zakresu całkowitego |
-| Typ bez znaku | Wartość z założenia jest nieujemna albo operujesz na danych binarnych zgodnie z ich semantyką |
+| Typ           | Rozważ użycie, gdy                                                                                               |
+| ------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `short`       | Potrzebujesz typu całkowitego o ograniczonym zakresie i jego właściwości pasują do interfejsu lub formatu danych |
+| `int`         | Potrzebujesz zwykłej wartości całkowitej i nie masz powodu wybierać innego typu                                  |
+| `long`        | Wymaga go API, format danych lub świadomie przyjęta konwencja projektu                                           |
+| `long long`   | Potrzebujesz szerokiego zakresu całkowitego                                                                      |
+| Typ bez znaku | Wartość z założenia jest nieujemna albo operujesz na danych binarnych zgodnie z ich semantyką                    |
 
 W kodzie przenośnym nie opieraj poprawności programu na założeniu, że `long` ma 64 bity lub `int` ma 32 bity. Jeśli potrzebujesz dokładnie określonej szerokości, poznasz odpowiednie typy w nagłówku `<stdint.h>` w dalszej części kursu.
 
@@ -9822,13 +9821,13 @@ Te zapisy reprezentują tę samą wartość liczbową w różnych systemach zapi
 
 Literały mogą mieć przyrostki określające typ lub wpływające na dobór typu.
 
-| Przyrostek | Znaczenie |
-|---|---|
-| `U` lub `u` | Wariant bez znaku |
-| `L` lub `l` | Co najmniej wariant `long` zgodnie z regułami literałów |
-| `LL` lub `ll` | Wariant `long long` |
-| `UL`, `LU` | Wariant `unsigned long` |
-| `ULL`, `LLU` | Wariant `unsigned long long` |
+| Przyrostek    | Znaczenie                                               |
+| ------------- | ------------------------------------------------------- |
+| `U` lub `u`   | Wariant bez znaku                                       |
+| `L` lub `l`   | Co najmniej wariant `long` zgodnie z regułami literałów |
+| `LL` lub `ll` | Wariant `long long`                                     |
+| `UL`, `LU`    | Wariant `unsigned long`                                 |
+| `ULL`, `LLU`  | Wariant `unsigned long long`                            |
 
 Przykłady:
 
@@ -9904,11 +9903,11 @@ Nie zakładaj jednak, że `long double` zawsze ma większą precyzję niż `doub
 
 ### 6.4. Porównanie typów zmiennoprzecinkowych
 
-| Typ | Typowy zapis literału | Właściwość |
-|---|---|---|
-| `float` | `1.5f` | Mniejsza lub równa precyzja niż `double` |
-| `double` | `1.5` | Co najmniej precyzja `float` |
-| `long double` | `1.5L` | Co najmniej precyzja `double` |
+| Typ           | Typowy zapis literału | Właściwość                               |
+| ------------- | --------------------- | ---------------------------------------- |
+| `float`       | `1.5f`                | Mniejsza lub równa precyzja niż `double` |
+| `double`      | `1.5`                 | Co najmniej precyzja `float`             |
+| `long double` | `1.5L`                | Co najmniej precyzja `double`            |
 
 Słowo „typowy” jest istotne. Standard C nie nakazuje wszystkim implementacjom używać dokładnie takiej samej liczby bitów ani identycznego formatu reprezentacji.
 
@@ -10293,15 +10292,15 @@ struct Sensor
 
 Nie trzeba jeszcze znać wszystkich szczegółów tych konstrukcji. Ważne jest zapamiętanie podstawowego podziału:
 
-| Kategoria | Co obejmuje |
-|---|---|
-| Arytmetyczne | Typy całkowite i zmiennoprzecinkowe |
-| Wskaźnikowe | Wskaźniki do typów i funkcji |
-| Skalarne | Typy arytmetyczne i wskaźnikowe |
-| Tablicowe | Tablice elementów określonego typu |
-| Strukturalne | Typy `struct` |
-| Unijne | Typy `union` |
-| `void` | Specjalny typ oznaczający brak wartości |
+| Kategoria    | Co obejmuje                             |
+| ------------ | --------------------------------------- |
+| Arytmetyczne | Typy całkowite i zmiennoprzecinkowe     |
+| Wskaźnikowe  | Wskaźniki do typów i funkcji            |
+| Skalarne     | Typy arytmetyczne i wskaźnikowe         |
+| Tablicowe    | Tablice elementów określonego typu      |
+| Strukturalne | Typy `struct`                           |
+| Unijne       | Typy `union`                            |
+| `void`       | Specjalny typ oznaczający brak wartości |
 
 ---
 
@@ -10428,25 +10427,25 @@ Nagłówek `<limits.h>` definiuje makra opisujące zakresy typów całkowitych.
 
 Przykładowe makra:
 
-| Makro | Znaczenie |
-|---|---|
-| `CHAR_BIT` | Liczba bitów w bajcie |
-| `CHAR_MIN` | Minimalna wartość zwykłego `char` |
-| `CHAR_MAX` | Maksymalna wartość zwykłego `char` |
-| `SCHAR_MIN` | Minimalna wartość `signed char` |
-| `SCHAR_MAX` | Maksymalna wartość `signed char` |
-| `UCHAR_MAX` | Maksymalna wartość `unsigned char` |
-| `SHRT_MIN` | Minimalna wartość `short` |
-| `SHRT_MAX` | Maksymalna wartość `short` |
-| `USHRT_MAX` | Maksymalna wartość `unsigned short` |
-| `INT_MIN` | Minimalna wartość `int` |
-| `INT_MAX` | Maksymalna wartość `int` |
-| `UINT_MAX` | Maksymalna wartość `unsigned int` |
-| `LONG_MIN` | Minimalna wartość `long` |
-| `LONG_MAX` | Maksymalna wartość `long` |
-| `ULONG_MAX` | Maksymalna wartość `unsigned long` |
-| `LLONG_MIN` | Minimalna wartość `long long` |
-| `LLONG_MAX` | Maksymalna wartość `long long` |
+| Makro        | Znaczenie                               |
+| ------------ | --------------------------------------- |
+| `CHAR_BIT`   | Liczba bitów w bajcie                   |
+| `CHAR_MIN`   | Minimalna wartość zwykłego `char`       |
+| `CHAR_MAX`   | Maksymalna wartość zwykłego `char`      |
+| `SCHAR_MIN`  | Minimalna wartość `signed char`         |
+| `SCHAR_MAX`  | Maksymalna wartość `signed char`        |
+| `UCHAR_MAX`  | Maksymalna wartość `unsigned char`      |
+| `SHRT_MIN`   | Minimalna wartość `short`               |
+| `SHRT_MAX`   | Maksymalna wartość `short`              |
+| `USHRT_MAX`  | Maksymalna wartość `unsigned short`     |
+| `INT_MIN`    | Minimalna wartość `int`                 |
+| `INT_MAX`    | Maksymalna wartość `int`                |
+| `UINT_MAX`   | Maksymalna wartość `unsigned int`       |
+| `LONG_MIN`   | Minimalna wartość `long`                |
+| `LONG_MAX`   | Maksymalna wartość `long`               |
+| `ULONG_MAX`  | Maksymalna wartość `unsigned long`      |
+| `LLONG_MIN`  | Minimalna wartość `long long`           |
+| `LLONG_MAX`  | Maksymalna wartość `long long`          |
 | `ULLONG_MAX` | Maksymalna wartość `unsigned long long` |
 
 Przykład:
@@ -10476,21 +10475,21 @@ Nagłówek `<float.h>` udostępnia informacje o zakresach i precyzji typów zmie
 
 Przykładowe makra:
 
-| Makro | Znaczenie |
-|---|---|
-| `FLT_RADIX` | Podstawa reprezentacji wykładnika |
-| `FLT_MANT_DIG` | Liczba cyfr podstawy `FLT_RADIX` w precyzji `float` |
-| `DBL_MANT_DIG` | Liczba cyfr podstawy `FLT_RADIX` w precyzji `double` |
+| Makro           | Znaczenie                                                 |
+| --------------- | --------------------------------------------------------- |
+| `FLT_RADIX`     | Podstawa reprezentacji wykładnika                         |
+| `FLT_MANT_DIG`  | Liczba cyfr podstawy `FLT_RADIX` w precyzji `float`       |
+| `DBL_MANT_DIG`  | Liczba cyfr podstawy `FLT_RADIX` w precyzji `double`      |
 | `LDBL_MANT_DIG` | Liczba cyfr podstawy `FLT_RADIX` w precyzji `long double` |
-| `FLT_DIG` | Liczba cyfr dziesiętnych precyzji `float` |
-| `DBL_DIG` | Liczba cyfr dziesiętnych precyzji `double` |
-| `LDBL_DIG` | Liczba cyfr dziesiętnych precyzji `long double` |
-| `FLT_MIN` | Najmniejsza dodatnia znormalizowana wartość `float` |
-| `FLT_MAX` | Największa skończona wartość `float` |
-| `DBL_MIN` | Najmniejsza dodatnia znormalizowana wartość `double` |
-| `DBL_MAX` | Największa skończona wartość `double` |
-| `LDBL_MIN` | Najmniejsza dodatnia znormalizowana wartość `long double` |
-| `LDBL_MAX` | Największa skończona wartość `long double` |
+| `FLT_DIG`       | Liczba cyfr dziesiętnych precyzji `float`                 |
+| `DBL_DIG`       | Liczba cyfr dziesiętnych precyzji `double`                |
+| `LDBL_DIG`      | Liczba cyfr dziesiętnych precyzji `long double`           |
+| `FLT_MIN`       | Najmniejsza dodatnia znormalizowana wartość `float`       |
+| `FLT_MAX`       | Największa skończona wartość `float`                      |
+| `DBL_MIN`       | Najmniejsza dodatnia znormalizowana wartość `double`      |
+| `DBL_MAX`       | Największa skończona wartość `double`                     |
+| `LDBL_MIN`      | Najmniejsza dodatnia znormalizowana wartość `long double` |
+| `LDBL_MAX`      | Największa skończona wartość `long double`                |
 
 Przykład:
 
@@ -10643,15 +10642,15 @@ Jeśli dokumentacja mówi, że rejestr ma 32 bity, należy użyć typu i mechani
 
 W tej lekcji wielokrotnie pojawiała się informacja, że rozmiar lub właściwości typu zależą od implementacji. Trzeba umieć wskazać, skąd wynika dana reguła.
 
-| Zagadnienie | Co określa |
-|---|---|
-| Standard C | Dostępne typy, ich relacje, minimalne zakresy i reguły konwersji |
-| Kompilator | Obsługiwany standard, rozszerzenia i diagnostykę |
-| ABI | Między innymi rozmiary typów, sposób przekazywania argumentów i układ danych dla danej platformy |
-| Architektura CPU | Dostępne instrukcje, rejestry i możliwości sprzętowe |
-| Biblioteka standardowa | Implementacje funkcji i makr standardowej biblioteki |
-| MCU i jego dokumentacja | Szerokość rejestrów, peryferia i ograniczenia sprzętowe |
-| SDK/HAL | Typy, definicje i interfejsy udostępniane przez producenta |
+| Zagadnienie             | Co określa                                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------ |
+| Standard C              | Dostępne typy, ich relacje, minimalne zakresy i reguły konwersji                                 |
+| Kompilator              | Obsługiwany standard, rozszerzenia i diagnostykę                                                 |
+| ABI                     | Między innymi rozmiary typów, sposób przekazywania argumentów i układ danych dla danej platformy |
+| Architektura CPU        | Dostępne instrukcje, rejestry i możliwości sprzętowe                                             |
+| Biblioteka standardowa  | Implementacje funkcji i makr standardowej biblioteki                                             |
+| MCU i jego dokumentacja | Szerokość rejestrów, peryferia i ograniczenia sprzętowe                                          |
+| SDK/HAL                 | Typy, definicje i interfejsy udostępniane przez producenta                                       |
 
 ### 15.1. Standard nie narzuca jednego rozmiaru dla każdego typu
 
@@ -11059,32 +11058,32 @@ Spróbuj odpowiedzieć bez zaglądania do wcześniejszych sekcji.
 
 ## 20. Najważniejsze pojęcia do zapamiętania
 
-| Pojęcie | Znaczenie |
-|---|---|
-| Typ danych | Określa interpretację wartości, zakres i dozwolone operacje |
-| Typ całkowity | Typ reprezentujący wartości całkowite |
-| Typ zmiennoprzecinkowy | Typ reprezentujący wartości z częścią ułamkową |
-| `char` | Podstawowy typ znakowy o znakowości zależnej od implementacji |
-| `signed char` | Typ znakowy ze znakiem |
-| `unsigned char` | Typ znakowy bez znaku, przydatny między innymi do danych bajtowych |
-| `short` | Podstawowy typ całkowity o wymaganym minimalnym zakresie |
-| `int` | Podstawowy typ całkowity |
-| `long` | Typ całkowity o zakresie co najmniej takim jak `int` |
-| `long long` | Typ całkowity o szerszym minimalnym zakresie |
-| `float` | Typ zmiennoprzecinkowy |
-| `double` | Typ zmiennoprzecinkowy o co najmniej precyzji `float` |
-| `long double` | Typ zmiennoprzecinkowy o co najmniej precyzji `double` |
-| `_Bool` | Wbudowany typ logiczny |
-| `bool` | Wygodna nazwa typu logicznego; w C17 udostępniana przez `<stdbool.h>` |
-| `void` | Typ oznaczający brak wartości |
-| Typ arytmetyczny | Typ całkowity lub zmiennoprzecinkowy |
-| Typ skalarny | Typ arytmetyczny lub wskaźnikowy |
-| `sizeof` | Operator zwracający rozmiar w bajtach |
-| `size_t` | Typ wyniku operatora `sizeof` |
-| `CHAR_BIT` | Liczba bitów w bajcie |
-| `<limits.h>` | Nagłówek z zakresami typów całkowitych |
-| `<float.h>` | Nagłówek z właściwościami typów zmiennoprzecinkowych |
-| ABI | Zestaw reguł określających między innymi reprezentację i przekazywanie danych na platformie |
+| Pojęcie                | Znaczenie                                                                                   |
+| ---------------------- | ------------------------------------------------------------------------------------------- |
+| Typ danych             | Określa interpretację wartości, zakres i dozwolone operacje                                 |
+| Typ całkowity          | Typ reprezentujący wartości całkowite                                                       |
+| Typ zmiennoprzecinkowy | Typ reprezentujący wartości z częścią ułamkową                                              |
+| `char`                 | Podstawowy typ znakowy o znakowości zależnej od implementacji                               |
+| `signed char`          | Typ znakowy ze znakiem                                                                      |
+| `unsigned char`        | Typ znakowy bez znaku, przydatny między innymi do danych bajtowych                          |
+| `short`                | Podstawowy typ całkowity o wymaganym minimalnym zakresie                                    |
+| `int`                  | Podstawowy typ całkowity                                                                    |
+| `long`                 | Typ całkowity o zakresie co najmniej takim jak `int`                                        |
+| `long long`            | Typ całkowity o szerszym minimalnym zakresie                                                |
+| `float`                | Typ zmiennoprzecinkowy                                                                      |
+| `double`               | Typ zmiennoprzecinkowy o co najmniej precyzji `float`                                       |
+| `long double`          | Typ zmiennoprzecinkowy o co najmniej precyzji `double`                                      |
+| `_Bool`                | Wbudowany typ logiczny                                                                      |
+| `bool`                 | Wygodna nazwa typu logicznego; w C17 udostępniana przez `<stdbool.h>`                       |
+| `void`                 | Typ oznaczający brak wartości                                                               |
+| Typ arytmetyczny       | Typ całkowity lub zmiennoprzecinkowy                                                        |
+| Typ skalarny           | Typ arytmetyczny lub wskaźnikowy                                                            |
+| `sizeof`               | Operator zwracający rozmiar w bajtach                                                       |
+| `size_t`               | Typ wyniku operatora `sizeof`                                                               |
+| `CHAR_BIT`             | Liczba bitów w bajcie                                                                       |
+| `<limits.h>`           | Nagłówek z zakresami typów całkowitych                                                      |
+| `<float.h>`            | Nagłówek z właściwościami typów zmiennoprzecinkowych                                        |
+| ABI                    | Zestaw reguł określających między innymi reprezentację i przekazywanie danych na platformie |
 
 ---
 
@@ -11329,13 +11328,13 @@ unsigned long d = 10UL;       /* unsigned long int */
 
 Dla typu bez znaku standard gwarantuje zakres od zera do wartości \(2^N - 1\), gdzie \(N\) jest szerokością jego reprezentacji wartości. Dla typów o minimalnych szerokościach wynikających ze standardu oznacza to co najmniej następujące zakresy:
 
-| Typ | Minimalna szerokość wartości | Minimalny zakres gwarantowany |
-|---|---:|---:|
-| `unsigned char` | 8 bitów | 0 do 255 |
-| `unsigned short` | 16 bitów | 0 do 65535 |
-| `unsigned int` | 16 bitów | 0 do 65535 |
-| `unsigned long` | 32 bity | 0 do 4294967295 |
-| `unsigned long long` | 64 bity | 0 do 18446744073709551615 |
+| Typ                  | Minimalna szerokość wartości | Minimalny zakres gwarantowany |
+| -------------------- | ---------------------------: | ----------------------------: |
+| `unsigned char`      |                      8 bitów |                      0 do 255 |
+| `unsigned short`     |                     16 bitów |                    0 do 65535 |
+| `unsigned int`       |                     16 bitów |                    0 do 65535 |
+| `unsigned long`      |                      32 bity |               0 do 4294967295 |
+| `unsigned long long` |                      64 bity |     0 do 18446744073709551615 |
 
 To są minimalne gwarancje standardu, a nie deklaracja, że każdy typ ma dokładnie podaną szerokość.
 
@@ -11518,11 +11517,11 @@ To jedna z najważniejszych różnic między platformami.
 
 W popularnych modelach danych spotyka się między innymi:
 
-| Model | `int` | `long` | Wskaźnik |
-|---|---:|---:|---:|
-| ILP32 | 32 bity | 32 bity | 32 bity |
-| LP64 | 32 bity | 64 bity | 64 bity |
-| LLP64 | 32 bity | 32 bity | 64 bity |
+| Model |   `int` |  `long` | Wskaźnik |
+| ----- | ------: | ------: | -------: |
+| ILP32 | 32 bity | 32 bity |  32 bity |
+| LP64  | 32 bity | 64 bity |  64 bity |
+| LLP64 | 32 bity | 32 bity |  64 bity |
 
 Są to popularne modele ABI, a nie reguły narzucone wszystkim implementacjom C.
 
@@ -11625,17 +11624,17 @@ unsigned long long int h;
 
 ### 7.3. Zestawienie skróconych nazw
 
-| Zapis | Pełna postać | Charakter |
-|---|---|---|
-| `short` | `short int` | ze znakiem |
-| `signed short` | `signed short int` | ze znakiem |
-| `unsigned short` | `unsigned short int` | bez znaku |
-| `int` | `signed int` | ze znakiem |
-| `unsigned` | `unsigned int` | bez znaku |
-| `long` | `long int` | ze znakiem |
-| `unsigned long` | `unsigned long int` | bez znaku |
-| `long long` | `long long int` | ze znakiem |
-| `unsigned long long` | `unsigned long long int` | bez znaku |
+| Zapis                | Pełna postać             | Charakter  |
+| -------------------- | ------------------------ | ---------- |
+| `short`              | `short int`              | ze znakiem |
+| `signed short`       | `signed short int`       | ze znakiem |
+| `unsigned short`     | `unsigned short int`     | bez znaku  |
+| `int`                | `signed int`             | ze znakiem |
+| `unsigned`           | `unsigned int`           | bez znaku  |
+| `long`               | `long int`               | ze znakiem |
+| `unsigned long`      | `unsigned long int`      | bez znaku  |
+| `long long`          | `long long int`          | ze znakiem |
+| `unsigned long long` | `unsigned long long int` | bez znaku  |
 
 W codziennym kodzie najczęściej spotkasz krótsze formy: `unsigned int`, `long`, `long long`, `unsigned long long`.
 
@@ -11660,18 +11659,18 @@ Standard C nie narzuca jednej, identycznej dla wszystkich platform szerokości k
 
 Poniższa tabela przedstawia minimalne zakresy wymagane przez standard dla typowych typów całkowitych.
 
-| Typ | Minimalna wartość | Maksymalna wartość |
-|---|---:|---:|
-| `signed char` | -127 | 127 |
-| `unsigned char` | 0 | 255 |
-| `short` | -32767 | 32767 |
-| `unsigned short` | 0 | 65535 |
-| `int` | -32767 | 32767 |
-| `unsigned int` | 0 | 65535 |
-| `long` | -2147483647 | 2147483647 |
-| `unsigned long` | 0 | 4294967295 |
-| `long long` | -9223372036854775807 | 9223372036854775807 |
-| `unsigned long long` | 0 | 18446744073709551615 |
+| Typ                  |    Minimalna wartość |   Maksymalna wartość |
+| -------------------- | -------------------: | -------------------: |
+| `signed char`        |                 -127 |                  127 |
+| `unsigned char`      |                    0 |                  255 |
+| `short`              |               -32767 |                32767 |
+| `unsigned short`     |                    0 |                65535 |
+| `int`                |               -32767 |                32767 |
+| `unsigned int`       |                    0 |                65535 |
+| `long`               |          -2147483647 |           2147483647 |
+| `unsigned long`      |                    0 |           4294967295 |
+| `long long`          | -9223372036854775807 |  9223372036854775807 |
+| `unsigned long long` |                    0 | 18446744073709551615 |
 
 Ważne: tabela pokazuje minima standardu. Rzeczywiste zakresy mogą być większe.
 
@@ -11774,15 +11773,15 @@ Wynik zależy od implementacji. Na typowym systemie z 8-bitowym bajtem i 32-bito
 
 Format musi odpowiadać typowi argumentu po promocjach.
 
-| Typ argumentu | Typowy specyfikator |
-|---|---|
-| `int` | `%d` |
-| `unsigned int` | `%u` |
-| `long` | `%ld` |
-| `unsigned long` | `%lu` |
-| `long long` | `%lld` |
-| `unsigned long long` | `%llu` |
-| `size_t` | `%zu` |
+| Typ argumentu        | Typowy specyfikator |
+| -------------------- | ------------------- |
+| `int`                | `%d`                |
+| `unsigned int`       | `%u`                |
+| `long`               | `%ld`               |
+| `unsigned long`      | `%lu`               |
+| `long long`          | `%lld`              |
+| `unsigned long long` | `%llu`              |
+| `size_t`             | `%zu`               |
 
 Niezgodność specyfikatora z rzeczywistym typem argumentu funkcji wariadycznej, takiej jak `printf`, może prowadzić do niezdefiniowanego zachowania.
 
@@ -11876,12 +11875,12 @@ Mogą być przydatne w ogólnych narzędziach, konwersjach i diagnostyce, gdy po
 
 ### 10.5. Zestawienie rodzin typów
 
-| Rodzina | Przykład | Co gwarantuje nazwa? |
-|---|---|---|
-| Dokładnej szerokości | `uint32_t` | dokładnie 32 bity, bez bitów dopełniających |
-| Co najmniej określonej szerokości | `uint_least32_t` | co najmniej 32 bity |
-| Szybka | `uint_fast32_t` | co najmniej 32 bity, wariant wybrany przez implementację jako szybki |
-| Maksymalnej szerokości | `uintmax_t` | zakres obejmujący obsługiwane typy bez znaku |
+| Rodzina                           | Przykład         | Co gwarantuje nazwa?                                                 |
+| --------------------------------- | ---------------- | -------------------------------------------------------------------- |
+| Dokładnej szerokości              | `uint32_t`       | dokładnie 32 bity, bez bitów dopełniających                          |
+| Co najmniej określonej szerokości | `uint_least32_t` | co najmniej 32 bity                                                  |
+| Szybka                            | `uint_fast32_t`  | co najmniej 32 bity, wariant wybrany przez implementację jako szybki |
+| Maksymalnej szerokości            | `uintmax_t`      | zakres obejmujący obsługiwane typy bez znaku                         |
 
 ### 10.6. Kiedy wybrać którą rodzinę?
 
@@ -11969,13 +11968,13 @@ unsigned long long f = 100ULL;
 
 ### 12.1. Najważniejsze sufiksy
 
-| Sufiks | Znaczenie |
-|---|---|
-| `U` lub `u` | typ bez znaku |
-| `L` lub `l` | wariant `long` |
-| `LL` lub `ll` | wariant `long long` |
-| `UL`, `LU` | `unsigned long` |
-| `ULL`, `LLU` | `unsigned long long` |
+| Sufiks        | Znaczenie            |
+| ------------- | -------------------- |
+| `U` lub `u`   | typ bez znaku        |
+| `L` lub `l`   | wariant `long`       |
+| `LL` lub `ll` | wariant `long long`  |
+| `UL`, `LU`    | `unsigned long`      |
+| `ULL`, `LLU`  | `unsigned long long` |
 
 Przykłady:
 
@@ -12480,10 +12479,10 @@ Ten sam kod może zostać skompilowany na różnych platformach, ale typy podsta
 ### 19.1. Popularne modele
 
 | Model | `char` | `short` | `int` | `long` | `long long` | wskaźnik |
-|---|---:|---:|---:|---:|---:|---:|
-| ILP32 | 8 | 16 | 32 | 32 | 64 | 32 |
-| LP64 | 8 | 16 | 32 | 64 | 64 | 64 |
-| LLP64 | 8 | 16 | 32 | 32 | 64 | 64 |
+| ----- | -----: | ------: | ----: | -----: | ----------: | -------: |
+| ILP32 |      8 |      16 |    32 |     32 |          64 |       32 |
+| LP64  |      8 |      16 |    32 |     64 |          64 |       64 |
+| LLP64 |      8 |      16 |    32 |     32 |          64 |       64 |
 
 W tabeli wartości są podane w bitach dla typowych implementacji tych modeli. To popularne konwencje ABI, a nie pełna lista możliwości standardu C.
 
@@ -12999,7 +12998,6 @@ Jeżeli któryś punkt nadal sprawia trudność, wróć do odpowiedniej sekcji i
 
 W kolejnej lekcji przejdziemy do **2.3. Stałe, literały i zapis wartości**. Poznasz dokładniej stałe całkowite i zmiennoprzecinkowe, znaki, sekwencje escape, sufiksy, makra stałych oraz zasady zapisu wartości w kodzie C.
 
-
 # 2.3. Typy o jawnej szerokości
 
 ## Cel lekcji
@@ -13169,11 +13167,11 @@ uintN_t
 ### 3.1. Dostępne standardowe nazwy
 
 | Typ ze znakiem | Typ bez znaku | Szerokość |
-|---|---|---:|
-| `int8_t` | `uint8_t` | 8 bitów |
-| `int16_t` | `uint16_t` | 16 bitów |
-| `int32_t` | `uint32_t` | 32 bity |
-| `int64_t` | `uint64_t` | 64 bity |
+| -------------- | ------------- | --------: |
+| `int8_t`       | `uint8_t`     |   8 bitów |
+| `int16_t`      | `uint16_t`    |  16 bitów |
+| `int32_t`      | `uint32_t`    |   32 bity |
+| `int64_t`      | `uint64_t`    |   64 bity |
 
 Ważne: nazwy te są opcjonalne. Implementacja definiuje dany typ, jeśli ma typ całkowity o wymaganej szerokości i bez bitów dopełniających.
 
@@ -13515,11 +13513,11 @@ Wybór `fast` powinien wynikać z pomiarów i charakteru operacji, a nie z samej
 
 ### 6.4. Porównanie `exact`, `least` i `fast`
 
-| Rodzina | Przykład | Główna właściwość |
-|---|---|---|
-| Dokładna | `uint16_t` | dokładnie 16 bitów |
-| Co najmniej określona | `uint_least16_t` | co najmniej 16 bitów |
-| Szybka | `uint_fast16_t` | co najmniej 16 bitów, wariant wybrany jako szybki |
+| Rodzina               | Przykład         | Główna właściwość                                 |
+| --------------------- | ---------------- | ------------------------------------------------- |
+| Dokładna              | `uint16_t`       | dokładnie 16 bitów                                |
+| Co najmniej określona | `uint_least16_t` | co najmniej 16 bitów                              |
+| Szybka                | `uint_fast16_t`  | co najmniej 16 bitów, wariant wybrany jako szybki |
 
 Dobór:
 
@@ -13671,18 +13669,18 @@ Nagłówek `<stdint.h>` udostępnia makra opisujące zakresy typów oraz tworzą
 
 Przykłady:
 
-| Typ | Makro maksymalnej wartości |
-|---|---|
-| `int8_t` | `INT8_MAX` |
-| `uint8_t` | `UINT8_MAX` |
-| `int16_t` | `INT16_MAX` |
-| `uint16_t` | `UINT16_MAX` |
-| `int32_t` | `INT32_MAX` |
-| `uint32_t` | `UINT32_MAX` |
-| `int64_t` | `INT64_MAX` |
-| `uint64_t` | `UINT64_MAX` |
-| `intmax_t` | `INTMAX_MAX` |
-| `uintmax_t` | `UINTMAX_MAX` |
+| Typ         | Makro maksymalnej wartości |
+| ----------- | -------------------------- |
+| `int8_t`    | `INT8_MAX`                 |
+| `uint8_t`   | `UINT8_MAX`                |
+| `int16_t`   | `INT16_MAX`                |
+| `uint16_t`  | `UINT16_MAX`               |
+| `int32_t`   | `INT32_MAX`                |
+| `uint32_t`  | `UINT32_MAX`               |
+| `int64_t`   | `INT64_MAX`                |
+| `uint64_t`  | `UINT64_MAX`               |
+| `intmax_t`  | `INTMAX_MAX`               |
+| `uintmax_t` | `UINTMAX_MAX`              |
 
 Dla typów ze znakiem dostępne są również makra minimalnych wartości, np. `INT16_MIN`.
 
@@ -13751,14 +13749,14 @@ Makra `PRI...` wstawiają odpowiedni fragment specyfikatora formatu.
 
 ### 10.2. Najczęściej używane rodziny
 
-| Rodzina makr | Znaczenie |
-|---|---|
-| `PRIdN` | dziesiętne ze znakiem |
-| `PRIiN` | dziesiętne ze znakiem, alternatywna konwersja |
-| `PRIoN` | ósemkowe bez znaku |
-| `PRIuN` | dziesiętne bez znaku |
-| `PRIxN` | szesnastkowe małymi literami |
-| `PRIXN` | szesnastkowe wielkimi literami |
+| Rodzina makr | Znaczenie                                     |
+| ------------ | --------------------------------------------- |
+| `PRIdN`      | dziesiętne ze znakiem                         |
+| `PRIiN`      | dziesiętne ze znakiem, alternatywna konwersja |
+| `PRIoN`      | ósemkowe bez znaku                            |
+| `PRIuN`      | dziesiętne bez znaku                          |
+| `PRIxN`      | szesnastkowe małymi literami                  |
+| `PRIXN`      | szesnastkowe wielkimi literami                |
 
 Analogiczne makra istnieją dla rodzin `SCN...`, używanych przy skanowaniu danych funkcjami z rodziny `scanf`.
 
@@ -13940,12 +13938,12 @@ Protokół komunikacyjny musi definiować format danych niezależnie od platform
 
 Załóżmy, że nagłówek wiadomości ma pola:
 
-| Pole | Szerokość | Znaczenie |
-|---|---:|---|
-| `message_type` | 8 bitów | typ wiadomości |
-| `sequence` | 16 bitów | numer sekwencyjny |
-| `payload_length` | 32 bity | długość danych |
-| `flags` | 8 bitów | flagi |
+| Pole             | Szerokość | Znaczenie         |
+| ---------------- | --------: | ----------------- |
+| `message_type`   |   8 bitów | typ wiadomości    |
+| `sequence`       |  16 bitów | numer sekwencyjny |
+| `payload_length` |   32 bity | długość danych    |
+| `flags`          |   8 bitów | flagi             |
 
 W kodzie można odwzorować te wartości:
 
@@ -14440,11 +14438,11 @@ Dla kompilatora MCU należy użyć odpowiedniego toolchaina i opcji targetu. Wyn
 
 W tym przykładzie zbudujemy prosty nagłówek wiadomości i zakodujemy go do tablicy bajtów. Przyjmujemy następujący format:
 
-| Pole | Szerokość | Kodowanie |
-|---|---:|---|
-| typ wiadomości | 8 bitów | jeden bajt |
-| numer sekwencyjny | 16 bitów | big-endian |
-| długość payloadu | 32 bity | big-endian |
+| Pole              | Szerokość | Kodowanie  |
+| ----------------- | --------: | ---------- |
+| typ wiadomości    |   8 bitów | jeden bajt |
+| numer sekwencyjny |  16 bitów | big-endian |
+| długość payloadu  |   32 bity | big-endian |
 
 ### 20.1. Kod
 
@@ -14680,11 +14678,11 @@ Celem projektu jest przygotowanie modułu, który koduje i dekoduje nagłówek p
 
 Nagłówek zawiera:
 
-| Pole | Typ logiczny | Szerokość | Kolejność |
-|---|---|---:|---|
-| `message_type` | bez znaku | 8 bitów | pojedynczy bajt |
-| `sequence` | bez znaku | 16 bitów | big-endian |
-| `payload_length` | bez znaku | 32 bity | big-endian |
+| Pole             | Typ logiczny | Szerokość | Kolejność       |
+| ---------------- | ------------ | --------: | --------------- |
+| `message_type`   | bez znaku    |   8 bitów | pojedynczy bajt |
+| `sequence`       | bez znaku    |  16 bitów | big-endian      |
+| `payload_length` | bez znaku    |   32 bity | big-endian      |
 
 Cały nagłówek zajmuje 7 bajtów w formacie transmisji.
 
@@ -14849,7 +14847,6 @@ Jeżeli potrafisz wykonać mini-projekt i wyjaśnić, dlaczego kodowanie pól od
 ## Co dalej?
 
 W kolejnej lekcji przejdziemy do **2.4. Stałe, literały i zapis wartości**. Zajmiemy się sposobami zapisu liczb i znaków, typami literałów, sufiksami, stałymi symbolicznymi oraz zasadami bezpiecznego definiowania wartości w kodzie C.
-
 
 # 2.4. Rozmiary i wyrównanie
 
@@ -15371,25 +15368,25 @@ Makra te są lepsze niż wpisywanie zakresów na sztywno, ponieważ opisują wł
 
 ### 3.1. Najważniejsze makra
 
-| Makro | Znaczenie |
-|---|---|
-| `CHAR_BIT` | Liczba bitów w bajcie C |
-| `CHAR_MIN` | Minimalna wartość typu `char` |
-| `CHAR_MAX` | Maksymalna wartość typu `char` |
-| `SCHAR_MIN` | Minimalna wartość `signed char` |
-| `SCHAR_MAX` | Maksymalna wartość `signed char` |
-| `UCHAR_MAX` | Maksymalna wartość `unsigned char` |
-| `SHRT_MIN` | Minimalna wartość `short` |
-| `SHRT_MAX` | Maksymalna wartość `short` |
-| `USHRT_MAX` | Maksymalna wartość `unsigned short` |
-| `INT_MIN` | Minimalna wartość `int` |
-| `INT_MAX` | Maksymalna wartość `int` |
-| `UINT_MAX` | Maksymalna wartość `unsigned int` |
-| `LONG_MIN` | Minimalna wartość `long` |
-| `LONG_MAX` | Maksymalna wartość `long` |
-| `ULONG_MAX` | Maksymalna wartość `unsigned long` |
-| `LLONG_MIN` | Minimalna wartość `long long` |
-| `LLONG_MAX` | Maksymalna wartość `long long` |
+| Makro        | Znaczenie                               |
+| ------------ | --------------------------------------- |
+| `CHAR_BIT`   | Liczba bitów w bajcie C                 |
+| `CHAR_MIN`   | Minimalna wartość typu `char`           |
+| `CHAR_MAX`   | Maksymalna wartość typu `char`          |
+| `SCHAR_MIN`  | Minimalna wartość `signed char`         |
+| `SCHAR_MAX`  | Maksymalna wartość `signed char`        |
+| `UCHAR_MAX`  | Maksymalna wartość `unsigned char`      |
+| `SHRT_MIN`   | Minimalna wartość `short`               |
+| `SHRT_MAX`   | Maksymalna wartość `short`              |
+| `USHRT_MAX`  | Maksymalna wartość `unsigned short`     |
+| `INT_MIN`    | Minimalna wartość `int`                 |
+| `INT_MAX`    | Maksymalna wartość `int`                |
+| `UINT_MAX`   | Maksymalna wartość `unsigned int`       |
+| `LONG_MIN`   | Minimalna wartość `long`                |
+| `LONG_MAX`   | Maksymalna wartość `long`               |
+| `ULONG_MAX`  | Maksymalna wartość `unsigned long`      |
+| `LLONG_MIN`  | Minimalna wartość `long long`           |
+| `LLONG_MAX`  | Maksymalna wartość `long long`          |
 | `ULLONG_MAX` | Maksymalna wartość `unsigned long long` |
 
 ### 3.2. Typ `char` i jego znak
@@ -15489,20 +15486,20 @@ int main(void)
 
 ### 4.1. Najważniejsze makra
 
-| Makro | Znaczenie |
-|---|---|
-| `FLT_RADIX` | Podstawa reprezentacji wykładniczej |
-| `FLT_MANT_DIG` | Liczba cyfr podstawy `FLT_RADIX` w mantysie `float` |
-| `DBL_MANT_DIG` | Precyzja mantysy typu `double` |
-| `LDBL_MANT_DIG` | Precyzja mantysy typu `long double` |
-| `FLT_MIN` | Najmniejsza dodatnia znormalizowana wartość `float` |
-| `FLT_MAX` | Największa skończona wartość `float` |
-| `DBL_MIN` | Najmniejsza dodatnia znormalizowana wartość `double` |
-| `DBL_MAX` | Największa skończona wartość `double` |
-| `FLT_EPSILON` | Odległość od 1 do następnej większej reprezentowalnej wartości `float` |
-| `DBL_EPSILON` | Analogiczna wartość dla `double` |
-| `FLT_MIN_EXP` | Minimalny ujemny zakres wykładnika `float` |
-| `FLT_MAX_EXP` | Maksymalny zakres wykładnika `float` |
+| Makro           | Znaczenie                                                              |
+| --------------- | ---------------------------------------------------------------------- |
+| `FLT_RADIX`     | Podstawa reprezentacji wykładniczej                                    |
+| `FLT_MANT_DIG`  | Liczba cyfr podstawy `FLT_RADIX` w mantysie `float`                    |
+| `DBL_MANT_DIG`  | Precyzja mantysy typu `double`                                         |
+| `LDBL_MANT_DIG` | Precyzja mantysy typu `long double`                                    |
+| `FLT_MIN`       | Najmniejsza dodatnia znormalizowana wartość `float`                    |
+| `FLT_MAX`       | Największa skończona wartość `float`                                   |
+| `DBL_MIN`       | Najmniejsza dodatnia znormalizowana wartość `double`                   |
+| `DBL_MAX`       | Największa skończona wartość `double`                                  |
+| `FLT_EPSILON`   | Odległość od 1 do następnej większej reprezentowalnej wartości `float` |
+| `DBL_EPSILON`   | Analogiczna wartość dla `double`                                       |
+| `FLT_MIN_EXP`   | Minimalny ujemny zakres wykładnika `float`                             |
+| `FLT_MAX_EXP`   | Maksymalny zakres wykładnika `float`                                   |
 
 Uwaga: `FLT_MIN` nie oznacza najmniejszej dodatniej wartości, jaką da się przechować w dowolnej sytuacji. W standardowym zestawie makr opisuje najmniejszą dodatnią wartość znormalizowaną. Implementacje obsługujące liczby subnormalne mogą reprezentować dodatnie wartości mniejsze od `FLT_MIN`.
 
@@ -15967,11 +15964,11 @@ Klasyczny przykład różnic ABI dotyczy typu `long`.
 
 Na wielu systemach spotyka się modele:
 
-| Model | `int` | `long` | wskaźnik |
-|---|---:|---:|---:|
-| ILP32 | 32 bity | 32 bity | 32 bity |
-| LP64 | 32 bity | 64 bity | 64 bity |
-| LLP64 | 32 bity | 32 bity | 64 bity |
+| Model |   `int` |  `long` | wskaźnik |
+| ----- | ------: | ------: | -------: |
+| ILP32 | 32 bity | 32 bity |  32 bity |
+| LP64  | 32 bity | 64 bity |  64 bity |
+| LLP64 | 32 bity | 32 bity |  64 bity |
 
 Tabela przedstawia popularne modele danych, a nie wymagania standardu C.
 
@@ -16573,26 +16570,25 @@ W programowaniu embedded nie wystarczy wiedzieć, że zmienna ma typ `int`. Trze
 
 To właśnie odróżnia kod, który przypadkiem działa na jednym komputerze, od kodu świadomie zaprojektowanego z myślą o konkretnej architekturze i wymaganiach przenośności.
 
-
 # 2.5. Przepełnienie i konwersje
 
 ## Cel lekcji
 
 Po ukończeniu tego rozdziału będziesz umieć:
 
--   wyjaśnić różnicę między przepełnieniem typu `unsigned` a
-    przepełnieniem typu `signed`;
--   rozpoznać sytuacje prowadzące do niezdefiniowanego zachowania
-    (*undefined behavior*, UB);
--   analizować konwersje niejawne i jawne;
--   przewidywać skutki konwersji między typami o różnych zakresach i
-    znakowości;
--   rozumieć promocje całkowite oraz zwykłe konwersje arytmetyczne;
--   poprawnie dobierać typy i sufiksy stałych liczbowych;
--   pisać bezpieczne porównania wartości różnych typów;
--   unikać typowych błędów związanych z `size_t`;
--   stosować te zasady w kodzie firmware, sterownikach i obsłudze danych
-    z urządzeń.
+- wyjaśnić różnicę między przepełnieniem typu `unsigned` a
+  przepełnieniem typu `signed`;
+- rozpoznać sytuacje prowadzące do niezdefiniowanego zachowania
+  (_undefined behavior_, UB);
+- analizować konwersje niejawne i jawne;
+- przewidywać skutki konwersji między typami o różnych zakresach i
+  znakowości;
+- rozumieć promocje całkowite oraz zwykłe konwersje arytmetyczne;
+- poprawnie dobierać typy i sufiksy stałych liczbowych;
+- pisać bezpieczne porównania wartości różnych typów;
+- unikać typowych błędów związanych z `size_t`;
+- stosować te zasady w kodzie firmware, sterownikach i obsłudze danych
+  z urządzeń.
 
 W języku C sama poprawność składniowa wyrażenia nie gwarantuje, że jego
 wynik będzie zgodny z intencją programisty. Kompilator wykonuje wiele
@@ -16640,7 +16636,7 @@ Jeżeli do wartości 255 dodamy 1, otrzymamy 0. Analogicznie odjęcie 1 od
 
 ### Przykład 1. Przepełnienie `unsigned`
 
-``` c
+```c
 #include <stdio.h>
 #include <stdint.h>
 
@@ -16658,7 +16654,7 @@ int main(void)
 
 Wynik:
 
-``` text
+```text
 value = 0
 ```
 
@@ -16671,7 +16667,7 @@ nie mieści się w `uint8_t`, dlatego konwersja daje 0.
 
 ### Przykład 2. Odejmowanie od zera
 
-``` c
+```c
 #include <stdio.h>
 #include <stdint.h>
 
@@ -16689,7 +16685,7 @@ int main(void)
 
 Wynik:
 
-``` text
+```text
 counter = 255
 ```
 
@@ -16702,16 +16698,16 @@ zablokowane.
 
 Zawijanie wartości może być przydatne w:
 
--   licznikach sprzętowych;
--   obliczaniu różnicy liczników czasu;
--   buforach cyklicznych;
--   numerach sekwencyjnych protokołów;
--   operacjach na polach bitowych.
+- licznikach sprzętowych;
+- obliczaniu różnicy liczników czasu;
+- buforach cyklicznych;
+- numerach sekwencyjnych protokołów;
+- operacjach na polach bitowych.
 
 Przykładowo różnicę dwóch odczytów 8-bitowego licznika można obliczyć
 modulo 256:
 
-``` c
+```c
 #include <stdint.h>
 #include <stdio.h>
 
@@ -16730,9 +16726,9 @@ int main(void)
 
 Wynik wynosi 11, ponieważ licznik przeszedł przez wartość maksymalną:
 
--   od 250 do 255: 5 kroków;
--   przejście z 255 do 0: 1 krok;
--   od 0 do 5: 5 kroków.
+- od 250 do 255: 5 kroków;
+- przejście z 255 do 0: 1 krok;
+- od 0 do 5: 5 kroków.
 
 Łącznie: 11.
 
@@ -16753,7 +16749,7 @@ reprezentowany w typie wyniku, język C nie definiuje rezultatu. Jest to
 
 ### Przykład błędny
 
-``` c
+```c
 #include <limits.h>
 
 int main(void)
@@ -16777,7 +16773,7 @@ zawijaniu wartości.
 
 ### Przykład niebezpiecznego sprawdzania
 
-``` c
+```c
 #include <limits.h>
 
 int add_one(int value)
@@ -16797,7 +16793,7 @@ uniknąć.
 
 Bezpieczniej sprawdzić granicę przed dodawaniem:
 
-``` c
+```c
 #include <limits.h>
 
 int add_one(int value, int *result)
@@ -16821,7 +16817,7 @@ obiekt, jeżeli nie jest równy null.
 
 ### Bezpieczne dodawanie dwóch wartości signed
 
-``` c
+```c
 #include <limits.h>
 
 int safe_add_int(int a, int b, int *result)
@@ -16862,16 +16858,16 @@ przez toolchain, jeżeli jest on świadomie częścią projektu.
 Konwersja niejawna zachodzi automatycznie, bez użycia operatora
 rzutowania. Kompilator wykonuje ją między innymi:
 
--   podczas przypisywania wartości do obiektu innego typu;
--   podczas przekazywania argumentu do funkcji;
--   podczas zwracania wartości z funkcji;
--   w wyrażeniach arytmetycznych;
--   podczas porównań;
--   przy inicjalizacji obiektów.
+- podczas przypisywania wartości do obiektu innego typu;
+- podczas przekazywania argumentu do funkcji;
+- podczas zwracania wartości z funkcji;
+- w wyrażeniach arytmetycznych;
+- podczas porównań;
+- przy inicjalizacji obiektów.
 
 Przykład:
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -16892,7 +16888,7 @@ Nie każda konwersja niejawna jest jednak bezpieczna.
 
 ### Konwersja z typu szerszego do węższego
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -16913,7 +16909,7 @@ bitów.
 
 ### Konwersja liczby zmiennoprzecinkowej do całkowitej
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -16940,13 +16936,13 @@ konwersji jako automatycznego mechanizmu nasycania do `INT_MAX` lub
 
 Konwersja jawna jest zapisywana za pomocą operatora rzutowania:
 
-``` c
+```c
 (type)expression
 ```
 
 Przykład:
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -16964,7 +16960,7 @@ int main(void)
 
 Wynik:
 
-``` text
+```text
 result = 3.50
 ```
 
@@ -16973,16 +16969,15 @@ wykonywane jako działanie zmiennoprzecinkowe.
 
 Bez rzutowania:
 
-``` c
+```c
 double result = numerator / denominator;
 ```
 
-najpierw zostałoby wykonane dzielenie całkowite, którego wynikiem byłoby
-3. Dopiero wartość 3 zostałaby przekonwertowana do `double`, dając 3.0.
+najpierw zostałoby wykonane dzielenie całkowite, którego wynikiem byłoby 3. Dopiero wartość 3 zostałaby przekonwertowana do `double`, dając 3.0.
 
 ### Rzutowanie nie naprawia niebezpiecznej operacji
 
-``` c
+```c
 int a = 100000;
 int b = 100000;
 
@@ -16995,7 +16990,7 @@ może reprezentować iloczynu. Mnożenie `a * b` odbywa się najpierw jako
 
 Poprawna wersja:
 
-``` c
+```c
 long long result = (long long)a * b;
 ```
 
@@ -17008,11 +17003,11 @@ Nadal należy upewnić się, że wynik mieści się w zakresie `long long`.
 
 Rzutowanie jest przydatne, gdy:
 
--   chcesz świadomie zmienić typ wyrażenia;
--   chcesz wymusić dzielenie zmiennoprzecinkowe;
--   konwertujesz wartość do typu wymaganego przez interfejs API;
--   wykonujesz operację na reprezentacji bitowej lub danych sprzętowych;
--   dokumentujesz intencję konwersji.
+- chcesz świadomie zmienić typ wyrażenia;
+- chcesz wymusić dzielenie zmiennoprzecinkowe;
+- konwertujesz wartość do typu wymaganego przez interfejs API;
+- wykonujesz operację na reprezentacji bitowej lub danych sprzętowych;
+- dokumentujesz intencję konwersji.
 
 Nie należy jednak dodawać rzutowań mechanicznie tylko po to, aby uciszyć
 ostrzeżenia kompilatora. Ostrzeżenie może wskazywać na rzeczywisty błąd
@@ -17025,15 +17020,15 @@ całej informacji reprezentowanej przez typ źródłowy.
 
 Może dotyczyć:
 
--   zakresu wartości;
--   części ułamkowej;
--   precyzji liczby zmiennoprzecinkowej;
--   znaku;
--   bitów wartości.
+- zakresu wartości;
+- części ułamkowej;
+- precyzji liczby zmiennoprzecinkowej;
+- znaku;
+- bitów wartości.
 
 ### Przykład: większa wartość do mniejszego typu
 
-``` c
+```c
 #include <stdint.h>
 #include <stdio.h>
 
@@ -17053,7 +17048,7 @@ zostanie zredukowana modulo 256, czyli do 232.
 
 ### Przykład: utrata części ułamkowej
 
-``` c
+```c
 double voltage = 3.75;
 int whole_volts = (int)voltage;
 ```
@@ -17085,7 +17080,7 @@ ujemna może zostać przekształcona w bardzo dużą wartość dodatnią.
 
 ### Przykład nieintuicyjnego porównania
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -17115,7 +17110,7 @@ Porównywane są wartości po konwersji.
 Jeżeli obie wartości mają reprezentować wielkości nieujemne, sprawdź
 najpierw znak wartości signed:
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -17146,11 +17141,11 @@ jednym wyrażeniu.
 
 Przykładowo:
 
--   liczba elementów tablicy -- zwykle `size_t`;
--   wynik pomiaru mogący być ujemny -- typ signed;
--   surowe pole 16-bitowe protokołu -- `uint16_t`;
--   temperatura w stopniach z możliwością wartości ujemnych -- typ
-    signed lub zmiennoprzecinkowy.
+- liczba elementów tablicy -- zwykle `size_t`;
+- wynik pomiaru mogący być ujemny -- typ signed;
+- surowe pole 16-bitowe protokołu -- `uint16_t`;
+- temperatura w stopniach z możliwością wartości ujemnych -- typ
+  signed lub zmiennoprzecinkowy.
 
 Dobór typu powinien wynikać z semantyki danych, a nie wyłącznie z
 wygody.
@@ -17158,18 +17153,18 @@ wygody.
 ## 2.5.8. Promocje całkowite
 
 Przed wykonaniem wielu operacji arytmetycznych typy całkowite o randze
-mniejszej niż `int` podlegają promocjom całkowitym (*integer
-promotions*).
+mniejszej niż `int` podlegają promocjom całkowitym (_integer
+promotions_).
 
 Dotyczy to między innymi:
 
--   `_Bool`;
--   `char`;
--   `signed char`;
--   `unsigned char`;
--   `short`;
--   `unsigned short`;
--   odpowiednich typów wyliczeniowych.
+- `_Bool`;
+- `char`;
+- `signed char`;
+- `unsigned char`;
+- `short`;
+- `unsigned short`;
+- odpowiednich typów wyliczeniowych.
 
 W uproszczeniu: jeżeli `int` może reprezentować wszystkie wartości typu
 źródłowego, wartość zostaje przekonwertowana do `int`. W przeciwnym
@@ -17177,7 +17172,7 @@ razie zostaje przekonwertowana do `unsigned int`.
 
 ### Przykład
 
-``` c
+```c
 #include <stdio.h>
 #include <stdint.h>
 
@@ -17199,7 +17194,7 @@ wartości zostaną promowane do `int`. Dodawanie da 300, a nie 44.
 
 To ważna różnica względem przypisania wyniku do `uint8_t`:
 
-``` c
+```c
 uint8_t result = a + b;
 ```
 
@@ -17210,7 +17205,7 @@ Wtedy wartość 300 zostanie przekonwertowana do `uint8_t`, dając 44.
 Promocje dotyczą także operatorów bitowych. Dlatego wyrażenie operujące
 na `uint8_t` może być w rzeczywistości wykonywane jako `int`.
 
-``` c
+```c
 #include <stdint.h>
 
 uint8_t flags = 0x0Fu;
@@ -17229,7 +17224,7 @@ kontrolować szerokość wyniku.
 
 Gdy operatory arytmetyczne działają na dwóch operandach różnych typów
 arytmetycznych, C stosuje reguły zwykłych konwersji arytmetycznych
-(*usual arithmetic conversions*). Ich celem jest doprowadzenie operandów
+(_usual arithmetic conversions_). Ich celem jest doprowadzenie operandów
 do wspólnego typu.
 
 W przypadku typów całkowitych proces obejmuje między innymi:
@@ -17245,7 +17240,7 @@ zmiennoprzecinkowego.
 
 ### Przykład
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -17277,7 +17272,7 @@ promocji argumentów.
 
 ### Dzielenie całkowite a zmiennoprzecinkowe
 
-``` c
+```c
 int a = 5;
 int b = 2;
 
@@ -17287,8 +17282,8 @@ double second = (double)a / b;
 
 Wartości:
 
--   `first` wynosi 2.0;
--   `second` wynosi 2.5.
+- `first` wynosi 2.0;
+- `second` wynosi 2.5.
 
 W pierwszym przypadku dzielenie jest całkowite. Konwersja do `double`
 następuje dopiero po obliczeniu wyniku.
@@ -17302,7 +17297,7 @@ sufiksu.
 
 Przykłady:
 
-``` c
+```c
 42
 42U
 42L
@@ -17313,27 +17308,31 @@ Przykłady:
 
 Najważniejsze sufiksy:
 
-  -----------------------------------------------------------------------
-  Sufiks                              Znaczenie
-  ----------------------------------- -----------------------------------
-  `U` lub `u`                         typ unsigned
+---
 
-  `L` lub `l`                         co najmniej `long` zgodnie z
-                                      regułami wyboru typu stałej
+Sufiks Znaczenie
 
-  `LL` lub `ll`                       `long long`
+---
 
-  `UL`, `LU`                          unsigned long
+`U` lub `u` typ unsigned
 
-  `ULL`, `LLU`                        unsigned long long
-  -----------------------------------------------------------------------
+`L` lub `l` co najmniej `long` zgodnie z
+regułami wyboru typu stałej
+
+`LL` lub `ll` `long long`
+
+`UL`, `LU` unsigned long
+
+`ULL`, `LLU` unsigned long long
+
+---
 
 Wielkość liter nie ma znaczenia dla samego sufiksu, ale zapis `LL` jest
 czytelniejszy niż `ll`.
 
 ### Przykłady
 
-``` c
+```c
 unsigned int timeout_ms = 1000U;
 long file_size = 100000L;
 unsigned long long total_bytes = 5000000000ULL;
@@ -17344,7 +17343,7 @@ konwersje.
 
 ### Stałe szesnastkowe i ósemkowe
 
-``` c
+```c
 int decimal = 26;
 int hexadecimal = 0x1A;
 int octal = 032;
@@ -17357,15 +17356,15 @@ Uwaga: liczba całkowita rozpoczynająca się od zera jest zapisem
 
 ### Stałe zmiennoprzecinkowe
 
-``` c
+```c
 double a = 1.5;
 float b = 1.5f;
 long double c = 1.5L;
 ```
 
--   brak sufiksu oznacza typ `double`;
--   sufiks `f` lub `F` oznacza `float`;
--   sufiks `l` lub `L` oznacza `long double`.
+- brak sufiksu oznacza typ `double`;
+- sufiks `f` lub `F` oznacza `float`;
+- sufiks `l` lub `L` oznacza `long double`.
 
 Warto świadomie dobierać typ stałej, zwłaszcza w kodzie wykonywanym na
 mikrokontrolerach bez sprzętowej jednostki zmiennoprzecinkowej.
@@ -17383,7 +17382,7 @@ pierwotnych typach. Najpierw mogą zostać wykonane konwersje.
 
 ### Problem: signed kontra unsigned
 
-``` c
+```c
 int index = -1;
 size_t length = 10;
 
@@ -17399,7 +17398,7 @@ wynik inny od oczekiwanego.
 
 Poprawna wersja:
 
-``` c
+```c
 if (index >= 0 && (size_t)index < length) {
     /* indeks jest poprawny */
 }
@@ -17423,7 +17422,7 @@ Porównania `float` i `double` wymagają odrębnej ostrożności. Wyniki
 obliczeń mogą zawierać błędy zaokrągleń. W wielu zastosowaniach lepiej
 porównywać różnicę z tolerancją:
 
-``` c
+```c
 #include <math.h>
 
 int nearly_equal(double a, double b, double epsilon)
@@ -17447,7 +17446,7 @@ zależy od implementacji.
 
 ### Typowy przykład pętli
 
-``` c
+```c
 #include <stddef.h>
 
 void process_items(size_t count)
@@ -17463,7 +17462,7 @@ musi przyjmować wartości ujemnych.
 
 ### Błąd: porównanie z zerem
 
-``` c
+```c
 size_t count = 0;
 
 if (count >= 0) {
@@ -17476,7 +17475,7 @@ Kompilator może zgłosić ostrzeżenie.
 
 Poprawnie:
 
-``` c
+```c
 if (count > 0) {
     /* istnieje co najmniej jeden element */
 }
@@ -17484,7 +17483,7 @@ if (count > 0) {
 
 ### Błąd: odliczanie w dół
 
-``` c
+```c
 for (size_t i = count - 1; i >= 0; --i) {
     /* ... */
 }
@@ -17496,7 +17495,7 @@ Pętla nie zakończy się tak, jak oczekiwano.
 
 Bezpieczny wariant:
 
-``` c
+```c
 for (size_t i = count; i > 0; --i) {
     size_t index = i - 1;
 
@@ -17509,7 +17508,7 @@ wykonane.
 
 ### Błąd: odejmowanie rozmiarów
 
-``` c
+```c
 size_t remaining = buffer_size - received;
 ```
 
@@ -17518,7 +17517,7 @@ zawinie się do dużej wartości.
 
 Najpierw sprawdź warunek:
 
-``` c
+```c
 size_t remaining;
 
 if (received <= buffer_size) {
@@ -17532,7 +17531,7 @@ if (received <= buffer_size) {
 
 Operator `sizeof` zwraca wartość typu `size_t`.
 
-``` c
+```c
 #include <stdio.h>
 #include <stddef.h>
 
@@ -17568,7 +17567,7 @@ regułami języka.
 
 ### Przykład
 
-``` c
+```c
 #include <stdio.h>
 
 void print_count(unsigned int count)
@@ -17600,7 +17599,7 @@ argumentów.
 
 Przykłady:
 
-``` c
+```c
 #include <stdio.h>
 #include <stddef.h>
 
@@ -17637,7 +17636,7 @@ maksymalnej wartości. Odejmowanie unsigned może być użyte do obliczenia
 czasu, który upłynął, pod warunkiem że pomiar nie obejmuje więcej niż
 jednego pełnego obiegu licznika.
 
-``` c
+```c
 #include <stdint.h>
 
 uint16_t elapsed_ticks(uint16_t start, uint16_t now)
@@ -17656,7 +17655,7 @@ Długości buforów i liczby odebranych bajtów są często typu `size_t`.
 Przed obliczeniem sumy lub różnicy trzeba sprawdzić, czy operacja nie
 przekroczy zakresu i czy wynik nie wyjdzie poza rozmiar bufora.
 
-``` c
+```c
 #include <stddef.h>
 
 int range_is_valid(size_t offset, size_t length, size_t capacity)
@@ -17685,7 +17684,7 @@ dostępne i odpowiadają wymaganiom dokumentacji urządzenia.
 
 Przykładowa operacja ustawienia bitu:
 
-``` c
+```c
 #include <stdint.h>
 
 #define CONTROL_ENABLE_MASK UINT32_C(0x00000001)
@@ -17710,55 +17709,59 @@ długości bufora.
 
 Przed konwersją należy sprawdzić:
 
--   czy pole ma oczekiwaną szerokość;
--   czy wartość mieści się w zakresie typu docelowego;
--   czy długość danych nie przekracza pojemności bufora;
--   czy nie występuje ryzyko przepełnienia podczas obliczania offsetów;
--   czy kolejność bajtów i format protokołu zostały poprawnie
-    uwzględnione.
+- czy pole ma oczekiwaną szerokość;
+- czy wartość mieści się w zakresie typu docelowego;
+- czy długość danych nie przekracza pojemności bufora;
+- czy nie występuje ryzyko przepełnienia podczas obliczania offsetów;
+- czy kolejność bajtów i format protokołu zostały poprawnie
+  uwzględnione.
 
 ## 2.5.15. Zależności platformowe i standardowe gwarancje
 
 Podczas analizy konwersji należy oddzielać reguły języka od właściwości
 konkretnej platformy.
 
-  -----------------------------------------------------------------------
-  Obszar                              Co należy ustalić
-  ----------------------------------- -----------------------------------
-  Standard C                          Reguły promocji, konwersji,
-                                      arytmetyki signed i unsigned
+---
 
-  Implementacja C                     Szerokości typów, zakresy,
-                                      reprezentacja i właściwości typów
+Obszar Co należy ustalić
 
-  Compiler/toolchain                  Ostrzeżenia, rozszerzenia,
-                                      optymalizacje i dostępne mechanizmy
-                                      kontroli przepełnień
+---
 
-  Architecture/ABI                    Szerokości typów, model danych,
-                                      konwencje wywołań i reprezentacja
-                                      danych
+Standard C Reguły promocji, konwersji,
+arytmetyki signed i unsigned
 
-  MCU vendor                          Szerokość rejestrów i wymagania
-                                      dostępu do peryferiów
+Implementacja C Szerokości typów, zakresy,
+reprezentacja i właściwości typów
 
-  SDK/HAL/RTOS                        Typy używane przez API, kontrakty
-                                      funkcji i sposób obsługi błędów
+Compiler/toolchain Ostrzeżenia, rozszerzenia,
+optymalizacje i dostępne mechanizmy
+kontroli przepełnień
 
-  Board                               Faktyczne połączenia, źródła
-                                      sygnałów i ograniczenia konkretnej
-                                      płytki
-  -----------------------------------------------------------------------
+Architecture/ABI Szerokości typów, model danych,
+konwencje wywołań i reprezentacja
+danych
+
+MCU vendor Szerokość rejestrów i wymagania
+dostępu do peryferiów
+
+SDK/HAL/RTOS Typy używane przez API, kontrakty
+funkcji i sposób obsługi błędów
+
+Board Faktyczne połączenia, źródła
+sygnałów i ograniczenia konkretnej
+płytki
+
+---
 
 Nie zakładaj, że:
 
--   `int` ma zawsze 32 bity;
--   `long` ma zawsze 64 bity;
--   `size_t` ma zawsze tę samą szerokość na wszystkich platformach;
--   przepełnienie signed powoduje zawinięcie;
--   rzutowanie zawsze zabezpiecza przed utratą danych;
--   wynik konwersji wartości poza zakresem signed jest przenośny;
--   ostrzeżenie kompilatora można bezpiecznie zignorować.
+- `int` ma zawsze 32 bity;
+- `long` ma zawsze 64 bity;
+- `size_t` ma zawsze tę samą szerokość na wszystkich platformach;
+- przepełnienie signed powoduje zawinięcie;
+- rzutowanie zawsze zabezpiecza przed utratą danych;
+- wynik konwersji wartości poza zakresem signed jest przenośny;
+- ostrzeżenie kompilatora można bezpiecznie zignorować.
 
 ## 2.5.16. Najczęstsze błędy i sposoby ich unikania
 
@@ -17766,7 +17769,7 @@ Nie zakładaj, że:
 
 Niepoprawne założenie:
 
-``` c
+```c
 int value = INT_MAX;
 value++;
 ```
@@ -17777,13 +17780,13 @@ Poprawne podejście: sprawdź granicę przed zwiększeniem wartości.
 
 Niepoprawne:
 
-``` c
+```c
 long long result = (long long)(a * b);
 ```
 
 Lepsze:
 
-``` c
+```c
 long long result = (long long)a * b;
 ```
 
@@ -17791,7 +17794,7 @@ long long result = (long long)a * b;
 
 Niepoprawne:
 
-``` c
+```c
 int index = -1;
 size_t count = 10;
 
@@ -17802,7 +17805,7 @@ if (index < count) {
 
 Lepsze:
 
-``` c
+```c
 if (index >= 0 && (size_t)index < count) {
     /* ... */
 }
@@ -17812,7 +17815,7 @@ if (index >= 0 && (size_t)index < count) {
 
 Niepoprawne:
 
-``` c
+```c
 for (size_t i = count - 1; i >= 0; --i) {
     /* ... */
 }
@@ -17820,7 +17823,7 @@ for (size_t i = count - 1; i >= 0; --i) {
 
 Lepsze:
 
-``` c
+```c
 for (size_t i = count; i > 0; --i) {
     size_t index = i - 1;
     /* ... */
@@ -17831,14 +17834,14 @@ for (size_t i = count; i > 0; --i) {
 
 Niepoprawne:
 
-``` c
+```c
 size_t length = 100;
 printf("%d\n", length);
 ```
 
 Poprawne:
 
-``` c
+```c
 printf("%zu\n", length);
 ```
 
@@ -17851,7 +17854,7 @@ sprawdź zakres przed jej wykonaniem.
 
 Ryzykowne:
 
-``` c
+```c
 if (offset + length <= capacity) {
     /* ... */
 }
@@ -17859,7 +17862,7 @@ if (offset + length <= capacity) {
 
 Bezpieczniej:
 
-``` c
+```c
 if (offset <= capacity && length <= capacity - offset) {
     /* ... */
 }
@@ -17870,7 +17873,7 @@ if (offset <= capacity && length <= capacity - offset) {
 Poniższy program demonstruje kontrolę wartości przed konwersją i użyciem
 jej jako rozmiaru bufora.
 
-``` c
+```c
 #include <stdint.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -17961,7 +17964,7 @@ zero.
 
 Napisz funkcję:
 
-``` c
+```c
 int is_valid_range(size_t offset, size_t length, size_t capacity);
 ```
 
@@ -17983,7 +17986,7 @@ duże wartości przed rozpoczęciem kopiowania.
 
 Skompiluj własne rozwiązania z ostrzeżeniami, np.:
 
-``` bash
+```bash
 gcc -std=c17 -Wall -Wextra -Wconversion -Wsign-conversion -Wpedantic program.c -o program
 ```
 
@@ -18010,7 +18013,7 @@ Moduł powinien:
 
 Przykładowy interfejs:
 
-``` c
+```c
 #ifndef PACKET_VALIDATOR_H
 #define PACKET_VALIDATOR_H
 
@@ -18028,7 +18031,7 @@ int packet_range_is_valid(
 
 Przykładowa implementacja:
 
-``` c
+```c
 #include "packet_validator.h"
 
 int packet_range_is_valid(
@@ -18058,12 +18061,12 @@ typów oraz przyjęte założenia dotyczące platformy.
 
 Przetestuj co najmniej następujące przypadki:
 
--   offset równy zero i długość równa zero;
--   zakres dokładnie kończący się na końcu bufora;
--   offset równy pojemności i długość równa zero;
--   offset większy od pojemności;
--   długość większa od pozostałego miejsca;
--   wartości bliskie maksymalnemu zakresowi typu wejściowego.
+- offset równy zero i długość równa zero;
+- zakres dokładnie kończący się na końcu bufora;
+- offset równy pojemności i długość równa zero;
+- offset większy od pojemności;
+- długość większa od pozostałego miejsca;
+- wartości bliskie maksymalnemu zakresowi typu wejściowego.
 
 Mini-projekt można później rozszerzyć o walidację nagłówka, wersji
 protokołu, identyfikatora wiadomości i sumy kontrolnej.
@@ -18125,35 +18128,35 @@ interfejsów, które przyjmują dane z urządzeń, protokołów i użytkownika.
 16. Które właściwości typów wynikają ze standardu C, a które zależą od
     implementacji?
 
-------------------------------------------------------------------------
+---
 
 ## Bibliografia i materiały referencyjne
 
-1.  ISO/IEC 9899:2018, *Programming Languages --- C* (C17) -- definicje
+1.  ISO/IEC 9899:2018, _Programming Languages --- C_ (C17) -- definicje
     typów arytmetycznych, konwersji, promocji całkowitych, wyrażeń i
     niezdefiniowanego zachowania.
-2.  ISO/IEC 9899:2024, *Programming Languages --- C* (C23) -- aktualny
+2.  ISO/IEC 9899:2024, _Programming Languages --- C_ (C23) -- aktualny
     standard języka C i reguły konwersji.
-3.  WG14, *C11 Committee Draft N1570* -- publicznie dostępny projekt
+3.  WG14, _C11 Committee Draft N1570_ -- publicznie dostępny projekt
     standardu, szczególnie rozdziały 6.3 (Conversions), 6.5
     (Expressions), 6.5.5 (Multiplicative operators), 6.5.6 (Additive
     operators) oraz 7.20 (`<stdint.h>`).
-4.  WG14, *C23 Committee Draft N3096* -- projekt standardu C23.
-5.  cppreference, *Implicit conversions* --
+4.  WG14, _C23 Committee Draft N3096_ -- projekt standardu C23.
+5.  cppreference, _Implicit conversions_ --
     https://en.cppreference.com/w/c/language/conversion
-6.  cppreference, *Integer promotions* --
+6.  cppreference, _Integer promotions_ --
     https://en.cppreference.com/w/c/language/conversion
-7.  cppreference, *Arithmetic operators* --
+7.  cppreference, _Arithmetic operators_ --
     https://en.cppreference.com/w/c/language/operator_arithmetic
-8.  GNU Compiler Collection, *GCC Warning Options* --
+8.  GNU Compiler Collection, _GCC Warning Options_ --
     https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html
-9.  SEI CERT C Coding Standard, *INT -- Integers* --
+9.  SEI CERT C Coding Standard, _INT -- Integers_ --
     https://wiki.sei.cmu.edu/confluence/display/c/INT
-10. SEI CERT C Coding Standard, *ARR -- Arrays* --
+10. SEI CERT C Coding Standard, _ARR -- Arrays_ --
     https://wiki.sei.cmu.edu/confluence/display/c/ARR
-11. Seacord, Robert C., *Effective C: An Introduction to Professional C
-    Programming*, No Starch Press, 2020.
-12. Gustedt, Jens, *Modern C*, 2nd edition, Manning Publications, 2020.
+11. Seacord, Robert C., _Effective C: An Introduction to Professional C
+    Programming_, No Starch Press, 2020.
+12. Gustedt, Jens, _Modern C_, 2nd edition, Manning Publications, 2020.
 
 Bibliografia obejmuje standard języka, materiały objaśniające reguły
 konwersji oraz zalecenia dotyczące bezpiecznego programowania. W razie
@@ -18166,21 +18169,21 @@ dokumentacja używanej implementacji.
 
 Po ukończeniu tego rozdziału będziesz umieć:
 
--   wyjaśnić, jak komputer reprezentuje liczby zmiennoprzecinkowe;
--   rozumieć rolę znaku, wykładnika i części znaczącej
-    (mantysy/significand);
--   odróżniać precyzję od zakresu reprezentowanych wartości;
--   rozpoznawać błędy zaokrągleń i ich wpływ na obliczenia;
--   poprawnie porównywać wartości typu `float` i `double`;
--   rozumieć wartości specjalne: `NaN`, dodatnią i ujemną nieskończoność
-    oraz zero ze znakiem;
--   korzystać z funkcji i makr `isnan`, `isfinite` oraz funkcji
-    biblioteki `<math.h>`;
--   sprawdzać właściwości typów zmiennoprzecinkowych na konkretnej
-    platformie;
--   oceniać koszt obliczeń zmiennoprzecinkowych w mikrokontrolerach;
--   rozumieć różnice między arytmetyką floating-point i fixed-point;
--   świadomie dobierać reprezentację danych do wymagań firmware.
+- wyjaśnić, jak komputer reprezentuje liczby zmiennoprzecinkowe;
+- rozumieć rolę znaku, wykładnika i części znaczącej
+  (mantysy/significand);
+- odróżniać precyzję od zakresu reprezentowanych wartości;
+- rozpoznawać błędy zaokrągleń i ich wpływ na obliczenia;
+- poprawnie porównywać wartości typu `float` i `double`;
+- rozumieć wartości specjalne: `NaN`, dodatnią i ujemną nieskończoność
+  oraz zero ze znakiem;
+- korzystać z funkcji i makr `isnan`, `isfinite` oraz funkcji
+  biblioteki `<math.h>`;
+- sprawdzać właściwości typów zmiennoprzecinkowych na konkretnej
+  platformie;
+- oceniać koszt obliczeń zmiennoprzecinkowych w mikrokontrolerach;
+- rozumieć różnice między arytmetyką floating-point i fixed-point;
+- świadomie dobierać reprezentację danych do wymagań firmware.
 
 Liczby zmiennoprzecinkowe są niezbędne w wielu zastosowaniach:
 pomiarach, filtracji sygnałów, sterowaniu, obliczeniach fizycznych i
@@ -18195,14 +18198,14 @@ programowo.
 
 ## 2.6.1. Czym są liczby zmiennoprzecinkowe?
 
-Liczby zmiennoprzecinkowe (*floating-point*) służą do przybliżonego
+Liczby zmiennoprzecinkowe (_floating-point_) służą do przybliżonego
 reprezentowania wartości ułamkowych oraz bardzo dużych i bardzo małych
 liczb.
 
 W odróżnieniu od typów całkowitych, takich jak `int` czy `uint32_t`,
 typy zmiennoprzecinkowe mogą reprezentować wartości z częścią ułamkową:
 
-``` c
+```c
 float temperature = 23.75f;
 double voltage = 3.141592653589793;
 ```
@@ -18217,10 +18220,10 @@ W uproszczeniu wartość można zapisać jako:
 
 gdzie:
 
--   \(s\) -- bit znaku;
--   \(m\) -- część znacząca (significand);
--   \(b\) -- podstawa systemu;
--   \(e\) -- wykładnik.
+- \(s\) -- bit znaku;
+- \(m\) -- część znacząca (significand);
+- \(b\) -- podstawa systemu;
+- \(e\) -- wykładnik.
 
 W typowych formatach binarnych podstawa wynosi 2.
 
@@ -18243,12 +18246,12 @@ mikrokontrolerach, systemach operacyjnych i językach programowania.
 
 Popularne formaty binarne to:
 
--   binary32 -- często używany przez typ `float`;
--   binary64 -- często używany przez typ `double`;
--   binary16 -- format o mniejszej precyzji, spotykany m.in. w
-    obliczeniach specjalistycznych;
--   binary128 -- format o większej precyzji, dostępny tylko na wybranych
-    platformach.
+- binary32 -- często używany przez typ `float`;
+- binary64 -- często używany przez typ `double`;
+- binary16 -- format o mniejszej precyzji, spotykany m.in. w
+  obliczeniach specjalistycznych;
+- binary128 -- format o większej precyzji, dostępny tylko na wybranych
+  platformach.
 
 W języku C nie należy zakładać, że `float` zawsze jest dokładnie IEEE
 754 binary32, a `double` zawsze binary64. To częsta praktyka, ale
@@ -18258,11 +18261,11 @@ właściwości konkretnej implementacji należy sprawdzić.
 
 Typowy format binary32 składa się z 32 bitów:
 
-  Pole                               Liczba bitów Znaczenie
-  -------------------------------- -------------- -----------------------------
-  Znak                                          1 Dodatnia lub ujemna wartość
-  Wykładnik                                     8 Skala wartości
-  Część ułamkowa pola znaczącego               23 Precyzja zapisu
+| Pole                           | Liczba bitów | Znaczenie                   |
+| ------------------------------ | ------------ | --------------------------- |
+| Znak                           | 1            | Dodatnia lub ujemna wartość |
+| Wykładnik                      | 8            | Skala wartości              |
+| Część ułamkowa pola znaczącego | 23           | Precyzja zapisu             |
 
 Dla znormalizowanych wartości binarnych występuje dodatkowy, domyślny
 bit wiodący równy 1. Dlatego precyzja wynosi 24 bity znaczące, mimo że
@@ -18272,11 +18275,11 @@ pole ułamkowe ma 23 bity.
 
 Typowy format binary64 ma 64 bity:
 
-  Pole                               Liczba bitów Znaczenie
-  -------------------------------- -------------- -----------------------------
-  Znak                                          1 Dodatnia lub ujemna wartość
-  Wykładnik                                    11 Skala wartości
-  Część ułamkowa pola znaczącego               52 Precyzja zapisu
+| Pole                           | Liczba bitów | Znaczenie                   |
+| ------------------------------ | ------------ | --------------------------- |
+| Znak                           | 1            | Dodatnia lub ujemna wartość |
+| Wykładnik                      | 11           | Skala wartości              |
+| Część ułamkowa pola znaczącego | 52           | Precyzja zapisu             |
 
 Dla znormalizowanych wartości binary64 precyzja wynosi 53 bity znaczące.
 
@@ -18292,22 +18295,22 @@ błędem.
 ## 2.6.3. Znak, wykładnik i mantysa
 
 W opisie formatów zmiennoprzecinkowych często używa się słowa „mantysa".
-Współczesna terminologia IEEE 754 preferuje określenie *significand*,
+Współczesna terminologia IEEE 754 preferuje określenie _significand_,
 czyli część znacząca.
 
 ### Bit znaku
 
 Bit znaku określa, czy wartość jest dodatnia, czy ujemna.
 
--   `0` -- znak dodatni;
--   `1` -- znak ujemny.
+- `0` -- znak dodatni;
+- `1` -- znak ujemny.
 
 Wartości zero mogą występować w dwóch postaciach: `+0` i `-0`.
 
 ### Wykładnik
 
 Wykładnik określa skalę wartości. W typowych formatach IEEE 754 jest
-kodowany z przesunięciem (*bias*).
+kodowany z przesunięciem (_bias_).
 
 Dla binary32 bias wynosi 127, a dla binary64 wynosi 1023.
 
@@ -18338,27 +18341,25 @@ natychmiastowego przejścia do zera.
 
 Język C udostępnia trzy podstawowe typy zmiennoprzecinkowe:
 
--   `float`;
--   `double`;
--   `long double`.
+- `float`;
+- `double`;
+- `long double`.
 
 Standard C określa ich relację rang i minimalne wymagania, ale konkretna
 precyzja, zakres i reprezentacja zależą od implementacji.
 
-Typowo:
-
-  Typ C           Często spotykany format                    Typowa precyzja
-  --------------- ------------------------- --------------------------------
-  `float`         IEEE 754 binary32             około 6--9 cyfr dziesiętnych
-  `double`        IEEE 754 binary64           około 15--17 cyfr dziesiętnych
-  `long double`   zależny od platformy              zależna od implementacji
+| Typ C         | Często spotykany format | Typowa precyzja               |
+| ------------- | ----------------------- | ----------------------------- |
+| `float`       | IEEE 754 binary32       | około 6–9 cyfr dziesiętnych   |
+| `double`      | IEEE 754 binary64       | około 15–17 cyfr dziesiętnych |
+| `long double` | Zależny od platformy    | Zależna od implementacji      |
 
 Podane liczby cyfr są orientacyjne i dotyczą typowych formatów. Do
 sprawdzenia konkretnej implementacji służą makra z `<float.h>`.
 
 ### Przykład użycia typów
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -18378,9 +18379,9 @@ int main(void)
 Wartości przekazywane do `printf` muszą być zgodne ze specyfikatorami
 formatu. W tym przykładzie:
 
--   `float` jest jawnie przekonwertowany do `double`;
--   `double` jest wypisywany przez `%f`;
--   `long double` wymaga `%Lf`.
+- `float` jest jawnie przekonwertowany do `double`;
+- `double` jest wypisywany przez `%f`;
+- `long double` wymaga `%Lf`.
 
 ### Czy `double` zawsze jest dokładniejszy od `float`?
 
@@ -18408,21 +18409,17 @@ części zakresu.
 
 Dla typowego IEEE 754 binary32:
 
--   precyzja wynosi 24 bity znaczące;
--   największa skończona wartość to około (3{,}4
-    `\times 10`{=tex}\^{38});
--   najmniejsza dodatnia znormalizowana wartość to około (1{,}175
-    `\times 10`{=tex}\^{-38});
--   dostępne są również wartości subnormalne, których najmniejsza
-    dodatnia wartość wynosi około (1{,}4 `\times 10`{=tex}\^{-45}).
+- precyzja wynosi 24 bity znaczące;
+- największa skończona wartość to około `3,4 × 10^38`;
+- najmniejsza dodatnia znormalizowana wartość to około `1,175 × 10^-38`;
+- dostępne są również wartości subnormalne, których najmniejsza
+  dodatnia wartość wynosi około `1,4 × 10^-45`.
 
 Dla typowego binary64:
 
--   precyzja wynosi 53 bity znaczące;
--   największa skończona wartość to około (1{,}8
-    `\times 10`{=tex}\^{308});
--   najmniejsza dodatnia znormalizowana wartość to około (2{,}2
-    `\times 10`{=tex}\^{-308}).
+- precyzja wynosi 53 bity znaczące;
+- największa skończona wartość to około `1,8 × 10^308`;
+- najmniejsza dodatnia znormalizowana wartość to około `2,2 × 10^-308`.
 
 Są to parametry typowych formatów IEEE 754, a nie uniwersalne gwarancje
 dla każdego kompilatora C.
@@ -18434,48 +18431,24 @@ zmiennoprzecinkowych.
 
 Najważniejsze makra:
 
-  -----------------------------------------------------------------------
-  Makro                               Znaczenie
-  ----------------------------------- -----------------------------------
-  `FLT_RADIX`                         Podstawa wykładników
-
-  `FLT_MANT_DIG`                      Liczba cyfr części znaczącej typu
-                                      `float` w podstawie `FLT_RADIX`
-
-  `DBL_MANT_DIG`                      Liczba cyfr części znaczącej typu
-                                      `double`
-
-  `LDBL_MANT_DIG`                     Liczba cyfr części znaczącej typu
-                                      `long double`
-
-  `FLT_DIG`                           Liczba cyfr dziesiętnych
-                                      zachowywanych przy konwersji w
-                                      określonym sensie standardu
-
-  `DBL_DIG`                           Odpowiednik dla `double`
-
-  `FLT_MIN`                           Najmniejsza dodatnia znormalizowana
-                                      wartość `float`
-
-  `FLT_MAX`                           Największa skończona wartość
-                                      `float`
-
-  `DBL_MIN`                           Najmniejsza dodatnia znormalizowana
-                                      wartość `double`
-
-  `DBL_MAX`                           Największa skończona wartość
-                                      `double`
-
-  `FLT_EPSILON`                       Różnica między 1.0 a następną
-                                      większą reprezentowalną wartością
-                                      typu `float`
-
-  `DBL_EPSILON`                       Odpowiednik dla `double`
-  -----------------------------------------------------------------------
+| Makro           | Znaczenie                                                                    |
+| --------------- | ---------------------------------------------------------------------------- |
+| `FLT_RADIX`     | Podstawa wykładników                                                         |
+| `FLT_MANT_DIG`  | Liczba cyfr części znaczącej typu `float` w podstawie `FLT_RADIX`            |
+| `DBL_MANT_DIG`  | Liczba cyfr części znaczącej typu `double` w podstawie `FLT_RADIX`           |
+| `LDBL_MANT_DIG` | Liczba cyfr części znaczącej typu `long double` w podstawie `FLT_RADIX`      |
+| `FLT_DIG`       | Minimalna liczba cyfr dziesiętnych precyzji typu `float`                     |
+| `DBL_DIG`       | Odpowiednik `FLT_DIG` dla typu `double`                                      |
+| `FLT_MIN`       | Najmniejsza dodatnia znormalizowana wartość typu `float`                     |
+| `FLT_MAX`       | Największa skończona wartość typu `float`                                    |
+| `DBL_MIN`       | Najmniejsza dodatnia znormalizowana wartość typu `double`                    |
+| `DBL_MAX`       | Największa skończona wartość typu `double`                                   |
+| `FLT_EPSILON`   | Różnica między 1.0 a następną większą reprezentowalną wartością typu `float` |
+| `DBL_EPSILON`   | Odpowiednik `FLT_EPSILON` dla typu `double`                                  |
 
 ### Program diagnostyczny
 
-``` c
+```c
 #include <stdio.h>
 #include <float.h>
 
@@ -18516,7 +18489,7 @@ zapisaną lub obliczoną przez komputer.
 
 ### Przykład: 0.1 + 0.2
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -18533,17 +18506,31 @@ int main(void)
 
 Na typowej platformie z binary64 wynik może zostać wyświetlony jako:
 
-``` text
+```text
 0.30000000000000004
 ```
 
-Nie oznacza to, że procesor nie potrafi dodawać. Problem wynika z tego,
-że liczby 0.1 i 0.2 nie mają dokładnej skończonej reprezentacji binarnej
-w tym formacie.
+**Dlaczego tak się dzieje?**
+
+Liczby `0.1` i `0.2` nie mają dokładnej reprezentacji w typowym formacie IEEE 754 binary64.
+
+W związku z tym:
+
+1. `a` przechowuje przybliżenie liczby `0.1`.
+2. `b` przechowuje przybliżenie liczby `0.2`.
+3. Procesor dodaje zapisane przybliżenia.
+4. Wynik również jest przybliżeniem.
+
+**Co oznacza&#x20;**`%.17f`**?**
+
+- `%f` – wyświetla liczbę zmiennoprzecinkową.
+- `.17` – wyświetla 17 cyfr po przecinku.
+
+17 cyfr pozwala ujawnić różnicę wynikającą z reprezentacji liczby `double`.
 
 ### Błędy mogą się kumulować
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -18572,17 +18559,24 @@ zaokrąglania.
 
 Błąd bezwzględny można opisać jako:
 
-\[ E\_{abs} = \|x\_{obliczone} - x\_{dokładne}\| \]
+`E_abs = |x_obliczone - x_dokładne|`
 
 ### Błąd względny
 
 Dla niezerowej wartości odniesienia:
 
-\[ E\_{rel} =
-`\frac{|x_{obliczone} - x_{dokładne}|}{|x_{dokładne}|}`{=tex} \]
+`E_rel = |x_obliczone - x_dokładne| / |x_dokładne|`
 
 Błąd względny pomaga ocenić znaczenie błędu w stosunku do skali
 wartości. W pobliżu zera może jednak być nieprzydatny lub bardzo duży.
+
+**Znaczenie symboli:**
+
+- `E_abs` – błąd bezwzględny.
+- `E_rel` – błąd względny.
+- `x_obliczone` – wartość uzyskana w wyniku obliczeń.
+- `x_dokładne` – wartość odniesienia.
+- `|x|` – wartość bezwzględna liczby `x`.
 
 ## 2.6.7. Dlaczego nie należy porównywać `float` przez `==`?
 
@@ -18593,7 +18587,7 @@ oczekiwanej wartości.
 
 Przykład:
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -18616,7 +18610,7 @@ Na typowej platformie warunek będzie fałszywy.
 
 Często stosuje się porównanie różnicy z tolerancją:
 
-``` c
+```c
 #include <math.h>
 
 int nearly_equal(double a, double b, double epsilon)
@@ -18627,7 +18621,7 @@ int nearly_equal(double a, double b, double epsilon)
 
 Przykład użycia:
 
-``` c
+```c
 #include <stdio.h>
 #include <math.h>
 
@@ -18659,7 +18653,7 @@ Tolerancja `epsilon` powinna wynikać z wymagań obliczenia. Wartość
 Dla wartości o różnych skalach można użyć połączenia tolerancji
 bezwzględnej i względnej:
 
-``` c
+```c
 #include <math.h>
 
 int nearly_equal_scaled(
@@ -18679,9 +18673,9 @@ int nearly_equal_scaled(
 
 Interpretacja:
 
--   tolerancja bezwzględna pomaga w pobliżu zera;
--   tolerancja względna skaluje dopuszczalny błąd wraz z wielkością
-    wartości.
+- tolerancja bezwzględna pomaga w pobliżu zera;
+- tolerancja względna skaluje dopuszczalny błąd wraz z wielkością
+  wartości.
 
 Przed użyciem tej funkcji w krytycznym kodzie trzeba osobno obsłużyć
 `NaN` i nieskończoności oraz dobrać tolerancje do wymagań systemu.
@@ -18690,10 +18684,10 @@ Przed użyciem tej funkcji w krytycznym kodzie trzeba osobno obsłużyć
 
 Porównanie dokładne może być uzasadnione, gdy:
 
--   porównujesz wartości specjalne lub dokładnie skonstruowane wartości;
--   sprawdzasz, czy licznik osiągnął dokładnie zero;
--   porównujesz wartości skopiowane bez obliczeń;
--   algorytm ma precyzyjnie określoną semantykę porównania.
+- porównujesz wartości specjalne lub dokładnie skonstruowane wartości;
+- sprawdzasz, czy licznik osiągnął dokładnie zero;
+- porównujesz wartości skopiowane bez obliczeń;
+- algorytm ma precyzyjnie określoną semantykę porównania.
 
 Nie należy automatycznie zastępować każdego `==` porównaniem z
 epsilonem. Tolerancja zmienia znaczenie warunku i może ukryć istotną
@@ -18705,13 +18699,13 @@ różnicę.
 pojawić się na przykład w wyniku niepoprawnej operacji matematycznej,
 takiej jak:
 
--   `0.0 / 0.0`;
--   pierwiastek z liczby ujemnej w dziedzinie rzeczywistej;
--   niektóre operacje na nieskończonościach.
+- `0.0 / 0.0`;
+- pierwiastek z liczby ujemnej w dziedzinie rzeczywistej;
+- niektóre operacje na nieskończonościach.
 
 Wartość NaN nie jest równa żadnej wartości, również samej sobie.
 
-``` c
+```c
 #include <stdio.h>
 #include <math.h>
 
@@ -18728,15 +18722,15 @@ int main(void)
 
 Dla NaN:
 
--   `value == value` daje fałsz;
--   `value != value` daje prawdę.
+- `value == value` daje fałsz;
+- `value != value` daje prawdę.
 
 Nie należy jednak wykorzystywać `x != x` jako podstawowego, przenośnego
 sposobu wykrywania NaN. Do tego celu służy `isnan`.
 
 ### Wykrywanie NaN
 
-``` c
+```c
 #include <stdio.h>
 #include <math.h>
 
@@ -18764,7 +18758,7 @@ natomiast `!=` daje prawdę.
 
 Dlatego kod:
 
-``` c
+```c
 if (value < 0.0) {
     /* ... */
 } else if (value >= 0.0) {
@@ -18782,11 +18776,11 @@ Jeżeli NaN jest niedopuszczalne w danym algorytmie, sprawdź je jawnie.
 
 W typowych implementacjach IEEE 754 dostępne są:
 
--   dodatnia nieskończoność (`+INFINITY`);
--   ujemna nieskończoność (`-INFINITY`);
--   NaN;
--   dodatnie zero (`+0.0`);
--   ujemne zero (`-0.0`).
+- dodatnia nieskończoność (`+INFINITY`);
+- ujemna nieskończoność (`-INFINITY`);
+- NaN;
+- dodatnie zero (`+0.0`);
+- ujemne zero (`-0.0`).
 
 Nieskończoność może powstać na przykład w wyniku dzielenia niezerowej
 wartości przez zero, jeżeli implementacja obsługuje odpowiednią
@@ -18795,7 +18789,7 @@ arytmetykę IEEE 754 i nie zgłasza inaczej sytuacji zgodnie ze swoim
 
 ### Przykład
 
-``` c
+```c
 #include <stdio.h>
 #include <math.h>
 
@@ -18820,7 +18814,7 @@ standardami C.
 
 ### Wykrywanie wartości skończonych
 
-``` c
+```c
 #include <stdio.h>
 #include <math.h>
 
@@ -18852,14 +18846,14 @@ NaN ani nieskończonością.
 
 W formatach IEEE 754 występują `+0.0` i `-0.0`. Porównanie:
 
-``` c
+```c
 +0.0 == -0.0
 ```
 
 daje prawdę, ale znak zera może mieć znaczenie w niektórych operacjach,
 np. przy obliczaniu odwrotności.
 
-``` c
+```c
 #include <stdio.h>
 #include <math.h>
 
@@ -18886,47 +18880,28 @@ Nagłówek `<math.h>` udostępnia wiele funkcji matematycznych.
 
 Przykładowe funkcje:
 
-  -----------------------------------------------------------------------
-  Funkcja                             Zastosowanie
-  ----------------------------------- -----------------------------------
-  `sqrt(x)`                           Pierwiastek kwadratowy
-
-  `pow(x, y)`                         Potęgowanie
-
-  `fabs(x)`                           Wartość bezwzględna
-
-  `fmod(x, y)`                        Reszta z dzielenia
-                                      zmiennoprzecinkowego
-
-  `round(x)`                          Zaokrąglenie do najbliższej liczby
-                                      całkowitej, remisy od zera
-
-  `floor(x)`                          Zaokrąglenie w dół
-
-  `ceil(x)`                           Zaokrąglenie w górę
-
-  `trunc(x)`                          Obcięcie części ułamkowej
-
-  `sin(x)`                            Sinus kąta w radianach
-
-  `cos(x)`                            Cosinus kąta w radianach
-
-  `tan(x)`                            Tangens kąta w radianach
-
-  `log(x)`                            Logarytm naturalny
-
-  `exp(x)`                            Funkcja wykładnicza
-
-  `isnan(x)`                          Sprawdzenie NaN
-
-  `isfinite(x)`                       Sprawdzenie wartości skończonej
-
-  `isinf(x)`                          Sprawdzenie nieskończoności
-  -----------------------------------------------------------------------
+| Funkcja       | Zastosowanie                                                  |
+| ------------- | ------------------------------------------------------------- |
+| `sqrt(x)`     | Pierwiastek kwadratowy                                        |
+| `pow(x, y)`   | Potęgowanie                                                   |
+| `fabs(x)`     | Wartość bezwzględna                                           |
+| `fmod(x, y)`  | Reszta z dzielenia zmiennoprzecinkowego                       |
+| `round(x)`    | Zaokrąglenie do najbliższej liczby całkowitej, remisy od zera |
+| `floor(x)`    | Zaokrąglenie w dół                                            |
+| `ceil(x)`     | Zaokrąglenie w górę                                           |
+| `trunc(x)`    | Obcięcie części ułamkowej                                     |
+| `sin(x)`      | Sinus kąta wyrażonego w radianach                             |
+| `cos(x)`      | Cosinus kąta wyrażonego w radianach                           |
+| `tan(x)`      | Tangens kąta wyrażonego w radianach                           |
+| `log(x)`      | Logarytm naturalny                                            |
+| `exp(x)`      | Funkcja wykładnicza (e^x)                                     |
+| `isnan(x)`    | Sprawdzenie, czy wartość jest NaN                             |
+| `isfinite(x)` | Sprawdzenie, czy wartość jest skończona                       |
+| `isinf(x)`    | Sprawdzenie, czy wartość jest nieskończonością                |
 
 ### Przykład
 
-``` c
+```c
 #include <stdio.h>
 #include <math.h>
 
@@ -18950,7 +18925,7 @@ matematycznej może wymagać dodatkowych ustawień linkera. Przykładowo w
 typowym środowisku GCC dla systemów, w których biblioteka matematyczna
 jest osobno linkowana, można użyć:
 
-``` bash
+```bash
 gcc -std=c17 -Wall -Wextra -Wpedantic math_example.c -lm -o math_example
 ```
 
@@ -18968,7 +18943,7 @@ poprawność.
 
 ### Przykład walidacji pomiaru
 
-``` c
+```c
 #include <math.h>
 
 int is_valid_temperature(double temperature)
@@ -18998,7 +18973,7 @@ może prowadzić do undefined behavior.
 
 Przykład bezpieczniejszego podejścia:
 
-``` c
+```c
 #include <math.h>
 #include <limits.h>
 
@@ -19033,7 +19008,7 @@ obcinania części ułamkowej.
 Poniższa wersja sprawdza zakres po uwzględnieniu obcinania w kierunku
 zera:
 
-``` c
+```c
 #include <math.h>
 #include <limits.h>
 
@@ -19065,19 +19040,19 @@ odrzucamy wartości ułamkowe, czy świadomie obcinamy je w kierunku zera.
 
 ## 2.6.12. Sumowanie, kolejność działań i stabilność numeryczna
 
-Działania zmiennoprzecinkowe nie zawsze są łączne ani rozdzielne w taki
-sam sposób jak działania na liczbach rzeczywistych.
+Działania zmiennoprzecinkowe nie zawsze zachowują te same właściwości
+algebraiczne co działania na liczbach rzeczywistych.
 
-W matematyce:
+W matematyce dodawanie jest łączne:
 
-\[ (a+b)+c = a+(b+c) \]
+`(a + b) + c = a + (b + c)`
 
 W arytmetyce zmiennoprzecinkowej wyniki mogą się różnić z powodu
-zaokrągleń.
+ograniczonej precyzji i zaokrągleń.
 
 ### Przykład utraty małej wartości
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -19096,17 +19071,12 @@ int main(void)
 }
 ```
 
-W typowym binary64 wyniki mogą być różne. W pierwszej kolejności duże
-wartości znoszą się, pozostawiając 1.0. W drugim układzie dodanie 1.0 do
-bardzo dużej wartości może nie zmienić jej reprezentacji z powodu
-ograniczonej precyzji.
-
 ### Sumowanie kompensowane
 
 W niektórych zastosowaniach można ograniczyć błąd sumowania, używając
 algorytmów takich jak sumowanie Kahana.
 
-``` c
+```c
 #include <stdio.h>
 #include <stddef.h>
 
@@ -19152,12 +19122,12 @@ jest sposób sformułowania obliczenia.
 
 Przy projektowaniu algorytmów należy zwracać uwagę na:
 
--   odejmowanie bardzo podobnych wartości;
--   sumowanie liczb o bardzo różnych wielkościach;
--   dzielenie przez wartości bliskie zeru;
--   wielokrotne iteracje;
--   propagację błędów pomiarowych;
--   zakres wartości pośrednich.
+- odejmowanie bardzo podobnych wartości;
+- sumowanie liczb o bardzo różnych wielkościach;
+- dzielenie przez wartości bliskie zeru;
+- wielokrotne iteracje;
+- propagację błędów pomiarowych;
+- zakres wartości pośrednich.
 
 ## 2.6.13. Koszt obliczeń zmiennoprzecinkowych na MCU
 
@@ -19167,16 +19137,16 @@ matematycznej.
 
 ### MCU z FPU
 
-FPU (*Floating-Point Unit*) to jednostka sprzętowa wykonująca operacje
+FPU (_Floating-Point Unit_) to jednostka sprzętowa wykonująca operacje
 zmiennoprzecinkowe.
 
 Może zapewniać sprzętową obsługę wybranych operacji, np.:
 
--   dodawania;
--   odejmowania;
--   mnożenia;
--   dzielenia;
--   pierwiastkowania -- zależnie od jednostki.
+- dodawania;
+- odejmowania;
+- mnożenia;
+- dzielenia;
+- pierwiastkowania -- zależnie od jednostki.
 
 Nie każda FPU obsługuje wszystkie formaty. Niektóre mikrokontrolery mają
 sprzętową obsługę `float`, ale nie `double`.
@@ -19188,12 +19158,12 @@ realizowane przez kod biblioteczny lub sekwencje instrukcji całkowitych.
 
 Konsekwencje mogą obejmować:
 
--   większą liczbę instrukcji;
--   większe zużycie czasu CPU;
--   większy rozmiar programu;
--   dodatkowe wymagania dotyczące stosu;
--   większe zużycie energii, zależne od implementacji i czasu
-    wykonywania.
+- większą liczbę instrukcji;
+- większe zużycie czasu CPU;
+- większy rozmiar programu;
+- dodatkowe wymagania dotyczące stosu;
+- większe zużycie energii, zależne od implementacji i czasu
+  wykonywania.
 
 Nie oznacza to, że `float` jest zawsze zły na MCU bez FPU. Jeżeli
 obliczenia są rzadkie, prostota i czytelność mogą być ważniejsze niż
@@ -19212,39 +19182,39 @@ docelowym sprzęcie, a nie wyciągać wnioski wyłącznie z kodu źródłowego.
 
 Floating-point może być dobrym wyborem w:
 
--   obliczeniach filtrów cyfrowych;
--   przetwarzaniu sygnałów;
--   algorytmach sterowania;
--   obliczeniach geometrycznych;
--   kalibracji czujników;
--   przeliczaniu jednostek;
--   prototypowaniu algorytmów.
+- obliczeniach filtrów cyfrowych;
+- przetwarzaniu sygnałów;
+- algorytmach sterowania;
+- obliczeniach geometrycznych;
+- kalibracji czujników;
+- przeliczaniu jednostek;
+- prototypowaniu algorytmów.
 
 Wybór zależy od wymagań dotyczących precyzji, czasu wykonania, energii i
 pamięci.
 
-## 2.6.14. Fixed-point -- arytmetyka stałoprzecinkowa
+## 2.6.14. Fixed-point – arytmetyka stałoprzecinkowa
 
-Fixed-point, czyli arytmetyka stałoprzecinkowa, przechowuje wartość
-ułamkową w typie całkowitym, przyjmując z góry określoną skalę.
+Fixed-point, czyli arytmetyka stałoprzecinkowa, przechowuje wartości
+ułamkowe w typach całkowitych, przyjmując z góry określoną skalę.
 
-Zamiast przechowywać 12,34 jako liczbę zmiennoprzecinkową, można
-przechowywać 1234 jako liczbę całkowitą i przyjąć, że rzeczywista
-wartość jest równa liczbie zapisanej podzielonej przez 100.
+Zamiast przechowywać `12,34` jako liczbę zmiennoprzecinkową, można
+przechowywać `1234` jako liczbę całkowitą i przyjąć, że rzeczywista
+wartość jest równa zapisanej liczbie podzielonej przez 100.
 
-\[ x\_{rzeczywiste} = `\frac{x_{zapisane}}{S}`{=tex} \]
+`x_rzeczywiste = x_zapisane / S`
 
-gdzie (S) jest skalą.
+gdzie `S` jest skalą.
 
 Dla skali 100:
 
--   12,34 zapisujemy jako 1234;
--   5,67 zapisujemy jako 567;
--   0,01 zapisujemy jako 1.
+- `12,34` zapisujemy jako `1234`;
+- `5,67` zapisujemy jako `567`;
+- `0,01` zapisujemy jako `1`.
 
 ### Przykład w C
 
-``` c
+```c
 #include <stdint.h>
 #include <stdio.h>
 
@@ -19267,33 +19237,33 @@ produkcyjnym kodzie warto przygotować osobną funkcję formatującą.
 
 ### Zalety fixed-point
 
--   brak konieczności użycia FPU;
--   przewidywalna reprezentacja skali;
--   możliwość dokładnego przechowywania wybranych ułamków dziesiętnych;
--   łatwiejsza kontrola formatu danych w niektórych protokołach;
--   potencjalnie mniejszy koszt obliczeń na wybranych MCU.
+- brak konieczności użycia FPU;
+- przewidywalna reprezentacja skali;
+- możliwość dokładnego przechowywania wybranych ułamków dziesiętnych;
+- łatwiejsza kontrola formatu danych w niektórych protokołach;
+- potencjalnie mniejszy koszt obliczeń na wybranych MCU.
 
 ### Ograniczenia fixed-point
 
--   ograniczony zakres zależny od typu całkowitego i skali;
--   ryzyko przepełnienia przy mnożeniu i dodawaniu;
--   konieczność jawnego skalowania;
--   konieczność określenia sposobu zaokrąglania;
--   trudniejsza implementacja niektórych algorytmów;
--   większe ryzyko błędów przy niekonsekwentnym stosowaniu skali.
+- ograniczony zakres zależny od typu całkowitego i skali;
+- ryzyko przepełnienia przy mnożeniu i dodawaniu;
+- konieczność jawnego skalowania;
+- konieczność określenia sposobu zaokrąglania;
+- trudniejsza implementacja niektórych algorytmów;
+- większe ryzyko błędów przy niekonsekwentnym stosowaniu skali.
 
 Fixed-point nie jest automatycznie dokładniejszy ani szybszy. Jego
 zalety zależą od konkretnego algorytmu i sprzętu.
 
-## 2.6.15. Format Q -- zapis fixed-point
+## 2.6.15. Format Q – zapis fixed-point
 
 W systemach embedded często spotyka się zapis Q-format. Określa on
 podział bitów na część całkowitą i ułamkową.
 
 Przykładowo format Qm.n może oznaczać:
 
--   `m` bitów części całkowitej;
--   `n` bitów części ułamkowej.
+- `m` bitów części całkowitej;
+- `n` bitów części ułamkowej.
 
 Konwencje zapisu Q różnią się między dokumentacjami i bibliotekami.
 Trzeba zawsze sprawdzić, czy bit znaku jest wliczany do `m`, czy
@@ -19302,19 +19272,19 @@ opisywany osobno.
 Dla prostego przykładu przyjmijmy 16-bitową wartość ze znakiem, w której
 8 bitów przeznaczamy na część ułamkową. Skala wynosi:
 
-\[ S = 2\^8 = 256 \]
+`S = 2^8 = 256`
 
 Wartość rzeczywista jest obliczana jako:
 
-\[ x = `\frac{x_{raw}}{256}`{=tex} \]
+`x = x_raw / 256`
 
-Liczba 1,5 jest reprezentowana przez:
+Liczba `1,5` jest reprezentowana przez:
 
-\[ 1{,}5 `\times 256`{=tex} = 384 \]
+`1,5 × 256 = 384`
 
 ### Przykład konwersji
 
-``` c
+```c
 #include <stdint.h>
 #include <stdio.h>
 
@@ -19350,11 +19320,11 @@ konwertera dla dowolnych danych wejściowych.
 Jeżeli dwie wartości są zapisane ze skalą (S), ich surowy iloczyn ma
 skalę (S\^2). Aby wrócić do skali (S), trzeba podzielić wynik przez (S).
 
-\[ raw\_{wynik} = `\frac{raw_a \times raw_b}{S}`{=tex} \]
+`raw_wynik = (raw_a * raw_b) / S`
 
 Przykład dla skali 256:
 
-``` c
+```c
 #include <stdint.h>
 
 int32_t q8_multiply(int32_t a, int32_t b)
@@ -19371,66 +19341,44 @@ pośredni, sprawdzić zakres i określić sposób zaokrąglania.
 
 Dodawanie jest prostsze, jeżeli obie wartości mają tę samą skalę:
 
-\[ raw\_{wynik} = raw_a + raw_b \]
+`raw_wynik = raw_a + raw_b`
 
 Nie trzeba zmieniać skali, ale nadal trzeba kontrolować zakres typu
 całkowitego.
 
 ## 2.6.16. Floating-point a fixed-point -- porównanie
 
-  -----------------------------------------------------------------------
-  Cecha                   Floating-point          Fixed-point
-  ----------------------- ----------------------- -----------------------
-  Reprezentacja           Znak, wykładnik, część  Liczba całkowita i
-                          znacząca                ustalona skala
-
-  Zakres                  Zwykle bardzo szeroki   Zależny od typu i skali
-
-  Precyzja                Zmienna bezwzględnie    Stały krok
-                          wraz ze skalą           reprezentacji
-
-  Obliczenia              Wygodne dla szerokiego  Wymagają kontroli
-                          zakresu wartości        skalowania
-
-  FPU                     Może znacząco           Nie jest wymagana
-                          przyspieszać operacje   
-
-  Przepełnienie           W zależności od         Arytmetyka signed może
-                          operacji mogą wystąpić  prowadzić do UB,
-                          wartości specjalne lub  unsigned działa modulo
-                          inne skutki określone   
-                          przez implementację     
-
-  Zastosowania            DSP, sterowanie,        Liczniki, wartości o
-                          pomiary, modele         ustalonej skali,
-                          matematyczne            wybrane sterowniki i
-                                                  DSP
-
-  Trudność                Mniej ręcznego          Więcej
-                          skalowania              odpowiedzialności za
-                                                  zakres i skalę
-  -----------------------------------------------------------------------
+| Cecha         | Floating-point                                                                                          | Fixed-point                                                    |
+| ------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Reprezentacja | Znak, wykładnik, część znacząca                                                                         | Liczba całkowita i ustalona skala                              |
+| Zakres        | Zwykle bardzo szeroki                                                                                   | Zależny od typu i skali                                        |
+| Precyzja      | Zmienna bezwzględna wraz ze skalą reprezentacji                                                         | Stały krok reprezentacji                                       |
+| Obliczenia    | Wygodne dla szerokiego zakresu wartości                                                                 | Wymagają kontroli skalowania                                   |
+| FPU           | Może znacząco przyspieszać operacje                                                                     | Nie jest wymagana                                              |
+| Przepełnienie | W zależności od operacji mogą wystąpić wartości specjalne lub inne skutki określone przez implementację | Arytmetyka signed może prowadzić do UB, unsigned działa modulo |
+| Zastosowania  | DSP, sterowanie, pomiary, modele matematyczne                                                           | Liczniki, wartości o ustalonej skali, wybrane sterowniki i DSP |
+| Trudność      | Mniej ręcznego skalowania                                                                               | Więcej odpowiedzialności za zakres i skalę                     |
 
 ### Kiedy wybrać floating-point?
 
 Rozważ floating-point, gdy:
 
--   zakres wartości jest szeroki;
--   algorytm wykorzystuje wiele funkcji matematycznych;
--   dostępna FPU zapewnia odpowiednią wydajność;
--   czytelność implementacji jest ważna;
--   dopuszczalny błąd można określić i kontrolować.
+- zakres wartości jest szeroki;
+- algorytm wykorzystuje wiele funkcji matematycznych;
+- dostępna FPU zapewnia odpowiednią wydajność;
+- czytelność implementacji jest ważna;
+- dopuszczalny błąd można określić i kontrolować.
 
 ### Kiedy wybrać fixed-point?
 
 Rozważ fixed-point, gdy:
 
--   zakres i rozdzielczość są dobrze znane;
--   sprzęt nie ma FPU;
--   wymagane są przewidywalne operacje całkowitoliczbowe;
--   format danych jest ustalony przez protokół;
--   pomiary mają naturalnie określoną jednostkę i krok, np. miliwolty
-    lub setne stopnia.
+- zakres i rozdzielczość są dobrze znane;
+- sprzęt nie ma FPU;
+- wymagane są przewidywalne operacje całkowitoliczbowe;
+- format danych jest ustalony przez protokół;
+- pomiary mają naturalnie określoną jednostkę i krok, np. miliwolty
+  lub setne stopnia.
 
 Ostateczną decyzję należy potwierdzić pomiarami i analizą błędów.
 
@@ -19442,11 +19390,11 @@ surowymi danymi sprzętowymi a wielkościami fizycznymi.
 Przykładowo przetwornik ADC może zwrócić liczbę całkowitą odpowiadającą
 kodowi pomiarowemu. Program może następnie przeliczyć ją na napięcie:
 
-\[ V = `\frac{ADC}{ADC_{max}}`{=tex} `\times `{=tex}V\_{ref} \]
+`V = (ADC / ADC_max) * V_ref`
 
 ### Przykład przeliczenia ADC
 
-``` c
+```c
 #include <stdint.h>
 #include <stdio.h>
 
@@ -19473,11 +19421,11 @@ int main(void)
 
 Założenia przykładu:
 
--   przetwornik ma 12 bitów;
--   wartość maksymalna kodu wynosi 4095;
--   napięcie odniesienia wynosi 3,3 V;
--   pominięto nieliniowość, tolerancję napięcia odniesienia i błędy toru
-    analogowego.
+- przetwornik ma 12 bitów;
+- wartość maksymalna kodu wynosi 4095;
+- napięcie odniesienia wynosi 3,3 V;
+- pominięto nieliniowość, tolerancję napięcia odniesienia i błędy toru
+  analogowego.
 
 W rzeczywistym urządzeniu należy sprawdzić dokumentację ADC i sposób
 kodowania wyniku.
@@ -19486,18 +19434,18 @@ kodowania wyniku.
 
 Wartości z czujników często wymagają korekcji:
 
-\[ y = a `\times `{=tex}x + b \]
+y = a * x + b
 
 gdzie:
 
--   \(x\) -- surowa lub przeliczona wartość pomiarowa;
--   \(a\) -- współczynnik skali;
--   \(b\) -- przesunięcie;
--   \(y\) -- wynik po kalibracji.
+- `x` -- surowa lub przeliczona wartość pomiarowa;
+- `a` -- współczynnik skali;
+- `b` -- przesunięcie;
+- `y` -- wynik po kalibracji.
 
 Przykład:
 
-``` c
+```c
 float calibrate_sensor(float raw_value, float scale, float offset)
 {
     return raw_value * scale + offset;
@@ -19512,7 +19460,7 @@ Należy także kontrolować, czy wynik pozostaje w dopuszczalnym zakresie.
 Prosty filtr wygładzający może wykorzystywać obliczenia
 zmiennoprzecinkowe:
 
-``` c
+```c
 float low_pass_filter(
     float previous,
     float input,
@@ -19534,7 +19482,7 @@ czasu rzeczywistego trzeba również zmierzyć czas wykonania.
 
 ### Błąd 1. Oczekiwanie dokładnej reprezentacji ułamków dziesiętnych
 
-``` c
+```c
 double value = 0.1;
 ```
 
@@ -19590,48 +19538,20 @@ kompilatorowi na przyjęcie założeń, które zmieniają zachowanie obliczeń,
 np. w odniesieniu do NaN, nieskończoności i kolejności działań. Nie
 włączaj ich bez analizy wymagań numerycznych i testów.
 
-## 2.6.19. Zależności platformowe -- co gwarantuje C, a co zależy od sprzętu?
+### 2.6.19. Zależności platformowe -- co gwarantuje C, a co zależy od sprzętu?
 
-W tym temacie szczególnie ważne jest rozróżnienie standardu języka i
-konkretnej implementacji.
+W tym temacie szczególnie ważne jest rozróżnienie standardu języka i konkretnej implementacji.
 
-  -----------------------------------------------------------------------
-  Obszar                              Co należy rozróżnić
-  ----------------------------------- -----------------------------------
-  C standard                          Istnienie typów `float`, `double`,
-                                      `long double`, reguły operacji,
-                                      konwersji i biblioteki
-                                      matematycznej
-
-  Implementacja C                     Precyzja, zakres, format
-                                      reprezentacji, obsługa wartości
-                                      specjalnych i właściwości
-                                      arytmetyki
-
-  IEEE 754                            Szczegółowe formaty i reguły
-                                      arytmetyki, jeśli implementacja je
-                                      realizuje
-
-  Compiler/toolchain                  Optymalizacje, opcje
-                                      floating-point, biblioteka
-                                      matematyczna, sposób generowania
-                                      instrukcji
-
-  Architecture/ABI                    Dostępne instrukcje, FPU,
-                                      obsługiwane formaty, konwencje
-                                      przekazywania argumentów
-
-  MCU vendor                          Możliwości jednostki FPU,
-                                      ograniczenia rdzenia i dokumentacja
-                                      sprzętu
-
-  SDK/HAL/RTOS                        API pomiarowe, typy danych, funkcje
-                                      DSP i zasady współbieżności
-
-  Board                               Parametry czujników, napięcie
-                                      odniesienia, tor analogowy i
-                                      rzeczywiste połączenia
-  -----------------------------------------------------------------------
+| Obszar | Co należy rozróżnić |
+|---|---|
+| C standard | Istnienie typów `float`, `double`, `long double`, reguły operacji, konwersji i biblioteki matematycznej |
+| Implementacja C | Precyzja, zakres, format reprezentacji, obsługa wartości specjalnych i właściwości arytmetyki |
+| IEEE 754 | Szczegółowe formaty i reguły arytmetyki, jeśli implementacja je realizuje |
+| Compiler/toolchain | Optymalizacje, opcje floating-point, biblioteka matematyczna, sposób generowania instrukcji |
+| Architecture/ABI | Dostępne instrukcje, FPU, obsługiwane formaty, konwencje przekazywania argumentów |
+| MCU vendor | Możliwości jednostki FPU, ograniczenia rdzenia i dokumentacja sprzętu |
+| SDK/HAL/RTOS | API pomiarowe, typy danych, funkcje DSP i zasady współbieżności |
+| Board | Parametry czujników, napięcie odniesienia, tor analogowy i rzeczywiste połączenia |
 
 ### Jak sprawdzić platformę?
 
@@ -19739,7 +19659,7 @@ Moduł powinien:
 
 Przykładowy interfejs:
 
-``` c
+```c
 #ifndef MEASUREMENT_H
 #define MEASUREMENT_H
 
@@ -19766,7 +19686,7 @@ MeasurementStatus adc_to_calibrated_voltage(
 
 Przykładowa implementacja:
 
-``` c
+```c
 #include "measurement.h"
 
 #include <math.h>
@@ -19818,16 +19738,16 @@ aplikacji.
 
 Sprawdź co najmniej:
 
--   `raw_adc == 0`;
--   `raw_adc == adc_max`;
--   `raw_adc > adc_max`;
--   `adc_max == 0`;
--   `reference_voltage == 0`;
--   ujemne `gain`;
--   NaN w parametrach kalibracji;
--   nieskończoność w parametrach kalibracji;
--   wynik poza dopuszczalnym zakresem;
--   poprawny pomiar w środku zakresu.
+- `raw_adc == 0`;
+- `raw_adc == adc_max`;
+- `raw_adc > adc_max`;
+- `adc_max == 0`;
+- `reference_voltage == 0`;
+- ujemne `gain`;
+- NaN w parametrach kalibracji;
+- nieskończoność w parametrach kalibracji;
+- wynik poza dopuszczalnym zakresem;
+- poprawny pomiar w środku zakresu.
 
 W dalszym etapie można rozszerzyć projekt o filtrację pomiarów,
 wykrywanie odłączenia czujnika, diagnostykę błędów i zapis wyników do
@@ -19904,39 +19824,39 @@ urządzenia.
     C, a które z implementacji?
 22. Dlaczego wydajność obliczeń należy mierzyć na docelowym MCU?
 
-------------------------------------------------------------------------
+---
 
 ## Bibliografia i materiały referencyjne
 
-1.  IEEE, *IEEE Standard for Floating-Point Arithmetic (IEEE 754-2019)*
+1.  IEEE, _IEEE Standard for Floating-Point Arithmetic (IEEE 754-2019)_
     -- formaty liczb zmiennoprzecinkowych, wartości specjalne,
     zaokrąglanie i reguły arytmetyki.
-2.  ISO/IEC 9899:2018, *Programming Languages --- C* (C17) -- typy
+2.  ISO/IEC 9899:2018, _Programming Languages --- C_ (C17) -- typy
     zmiennoprzecinkowe, wyrażenia, konwersje i biblioteka matematyczna.
-3.  ISO/IEC 9899:2024, *Programming Languages --- C* (C23) -- aktualny
+3.  ISO/IEC 9899:2024, _Programming Languages --- C_ (C23) -- aktualny
     standard języka C.
-4.  WG14, *C11 Committee Draft N1570* -- w szczególności rozdział
+4.  WG14, _C11 Committee Draft N1570_ -- w szczególności rozdział
     5.2.4.2.2 (Characteristics of floating types), rozdział 6.5
     (Expressions), rozdział 7.12 (`<math.h>`) i rozdział 7.25
     (Floating-point environment).
-5.  WG14, *C23 Committee Draft N3096* -- projekt standardu C23.
-6.  David Goldberg, *What Every Computer Scientist Should Know About
-    Floating-Point Arithmetic*, ACM Computing Surveys, 1991.
-7.  cppreference, *Floating-point types* --
+5.  WG14, _C23 Committee Draft N3096_ -- projekt standardu C23.
+6.  David Goldberg, _What Every Computer Scientist Should Know About
+    Floating-Point Arithmetic_, ACM Computing Surveys, 1991.
+7.  cppreference, _Floating-point types_ --
     https://en.cppreference.com/w/c/language/arithmetic_types
-8.  cppreference, *Floating-point constants* --
+8.  cppreference, _Floating-point constants_ --
     https://en.cppreference.com/w/c/language/floating_constant
-9.  cppreference, *Numerics in C* --
+9.  cppreference, _Numerics in C_ --
     https://en.cppreference.com/w/c/numeric
-10. GNU Compiler Collection, *Options That Control Optimization* --
+10. GNU Compiler Collection, _Options That Control Optimization_ --
     https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html
-11. Arm, *Cortex-M Processor Technical Reference Manuals* --
+11. Arm, _Cortex-M Processor Technical Reference Manuals_ --
     dokumentacja możliwości jednostek FPU i architektury konkretnych
     rdzeni: https://developer.arm.com/documentation
-12. Seacord, Robert C., *Effective C: An Introduction to Professional C
-    Programming*, No Starch Press, 2020.
-13. Gustedt, Jens, *Modern C*, 2nd edition, Manning Publications, 2020.
-14. Lyons, Richard G., *Understanding Digital Signal Processing*, 3rd
+12. Seacord, Robert C., _Effective C: An Introduction to Professional C
+    Programming_, No Starch Press, 2020.
+13. Gustedt, Jens, _Modern C_, 2nd edition, Manning Publications, 2020.
+14. Lyons, Richard G., _Understanding Digital Signal Processing_, 3rd
     edition, Pearson, 2011.
 
 Bibliografia obejmuje standard języka C, standard IEEE 754, materiały
@@ -19944,27 +19864,26 @@ dotyczące analizy numerycznej oraz dokumentację narzędzi i architektur.
 Przy implementacji firmware należy dodatkowo korzystać z dokumentacji
 konkretnego MCU, kompilatora, biblioteki matematycznej i płytki.
 
-
 # 3.1. Deklaracja i inicjalizacja
 
 ## Cel lekcji
 
 Po ukończeniu tej lekcji będziesz umieć:
 
--   odróżniać deklarację obiektu od jego definicji;
--   rozpoznawać moment, w którym obiekt otrzymuje pamięć i zaczyna
-    istnieć;
--   wyjaśniać różnicę między inicjalizacją a późniejszym przypisaniem;
--   określać, jaka wartość początkowa wynika ze standardu C dla obiektów
-    o różnym czasie przechowywania;
--   bezpiecznie inicjalizować zmienne lokalne, statyczne i globalne;
--   stosować inicjalizację częściową tablic i struktur;
--   używać inicjalizatorów wskazanych (designated initializers);
--   unikać odczytu wartości nieokreślonych i błędów wynikających z
-    pomylenia inicjalizacji z przypisaniem;
--   rozumieć, które reguły są gwarantowane przez standard C, a które
-    mogą zależeć od kompilatora, ABI, architektury lub środowiska
-    uruchomieniowego.
+- odróżniać deklarację obiektu od jego definicji;
+- rozpoznawać moment, w którym obiekt otrzymuje pamięć i zaczyna
+  istnieć;
+- wyjaśniać różnicę między inicjalizacją a późniejszym przypisaniem;
+- określać, jaka wartość początkowa wynika ze standardu C dla obiektów
+  o różnym czasie przechowywania;
+- bezpiecznie inicjalizować zmienne lokalne, statyczne i globalne;
+- stosować inicjalizację częściową tablic i struktur;
+- używać inicjalizatorów wskazanych (designated initializers);
+- unikać odczytu wartości nieokreślonych i błędów wynikających z
+  pomylenia inicjalizacji z przypisaniem;
+- rozumieć, które reguły są gwarantowane przez standard C, a które
+  mogą zależeć od kompilatora, ABI, architektury lub środowiska
+  uruchomieniowego.
 
 Temat wydaje się prosty, ponieważ deklarowanie zmiennych jest jedną z
 pierwszych czynności wykonywanych podczas pisania programu. W praktyce
@@ -19978,7 +19897,7 @@ Najważniejsza zasada tej lekcji brzmi:
 > Samo zadeklarowanie lokalnego obiektu automatycznego nie oznacza, że
 > otrzymał on wartość zero ani jakąkolwiek inną użyteczną wartość.
 
-------------------------------------------------------------------------
+---
 
 ## 1. Obiekt, deklaracja i definicja
 
@@ -19987,17 +19906,17 @@ Najważniejsza zasada tej lekcji brzmi:
 W języku C **obiekt** jest obszarem pamięci, który może przechowywać
 wartość. Obiekt ma między innymi:
 
--   typ, który określa rodzaj przechowywanej wartości i sposób jej
-    interpretacji;
--   rozmiar;
--   czas przechowywania (storage duration);
--   zakres identyfikatora (scope), jeżeli jest nazwany;
--   wyrównanie (alignment);
--   opcjonalnie nazwę, przez którą program może się do niego odwoływać.
+- typ, który określa rodzaj przechowywanej wartości i sposób jej
+  interpretacji;
+- rozmiar;
+- czas przechowywania (storage duration);
+- zakres identyfikatora (scope), jeżeli jest nazwany;
+- wyrównanie (alignment);
+- opcjonalnie nazwę, przez którą program może się do niego odwoływać.
 
 Przykładowo:
 
-``` c
+```c
 int temperature = 21;
 ```
 
@@ -20019,7 +19938,7 @@ użycie nazwy jest poprawne.
 
 Przykład deklaracji obiektu:
 
-``` c
+```c
 extern int system_status;
 ```
 
@@ -20030,7 +19949,7 @@ nie tworzy definicji obiektu.
 
 Deklaracją jest również:
 
-``` c
+```c
 int read_sensor(void);
 ```
 
@@ -20047,7 +19966,7 @@ zgodnie z regułami języka.
 
 Przykłady definicji:
 
-``` c
+```c
 int counter;
 static int retry_count;
 int samples[8];
@@ -20063,30 +19982,34 @@ miejsca definicji.
 
 ### 1.4. Deklaracja a definicja --- zestawienie
 
-  -----------------------------------------------------------------------
-  Zapis                               Znaczenie
-  ----------------------------------- -----------------------------------
-  `extern int count;`                 Deklaracja obiektu; zwykle
-                                      odwołanie do definicji w innym
-                                      miejscu
+---
 
-  `int count;` na poziomie pliku      Definicja obiektu; w typowym
-                                      przypadku definicja typu tentative,
-                                      rozstrzygana na końcu jednostki
-                                      translacji
+Zapis Znaczenie
 
-  `int count = 0;` na poziomie pliku  Definicja obiektu z inicjalizatorem
+---
 
-  `void update(void);`                Deklaracja funkcji
+`extern int count;` Deklaracja obiektu; zwykle
+odwołanie do definicji w innym
+miejscu
 
-  `int values[4];` wewnątrz funkcji   Definicja lokalnej tablicy
-                                      automatycznej
-  -----------------------------------------------------------------------
+`int count;` na poziomie pliku Definicja obiektu; w typowym
+przypadku definicja typu tentative,
+rozstrzygana na końcu jednostki
+translacji
+
+`int count = 0;` na poziomie pliku Definicja obiektu z inicjalizatorem
+
+`void update(void);` Deklaracja funkcji
+
+`int values[4];` wewnątrz funkcji Definicja lokalnej tablicy
+automatycznej
+
+---
 
 Szczególny przypadek stanowi **tentative definition**, czyli definicja
 wstępna. Na poziomie pliku zapis:
 
-``` c
+```c
 int device_state;
 ```
 
@@ -20106,7 +20029,7 @@ dokładnie jedną definicję --- w wybranym pliku źródłowym.
 
 `device_state.h`:
 
-``` c
+```c
 #ifndef DEVICE_STATE_H
 #define DEVICE_STATE_H
 
@@ -20117,7 +20040,7 @@ extern int device_state;
 
 `device_state.c`:
 
-``` c
+```c
 #include "device_state.h"
 
 int device_state = 0;
@@ -20125,7 +20048,7 @@ int device_state = 0;
 
 `main.c`:
 
-``` c
+```c
 #include <stdio.h>
 #include "device_state.h"
 
@@ -20138,7 +20061,7 @@ int main(void)
 
 Kompilacja, na przykład z GCC:
 
-``` sh
+```sh
 gcc -std=c17 -Wall -Wextra -Wpedantic -Wconversion \
     main.c device_state.c -o device_state
 ```
@@ -20149,7 +20072,7 @@ przypadku tworzyć kolejnej definicji. Definicja znajduje się w
 
 Umieszczenie zwykłej definicji:
 
-``` c
+```c
 int device_state = 0;
 ```
 
@@ -20158,7 +20081,7 @@ wielokrotnej definicji na etapie linkowania. Istnieją wyjątki i bardziej
 zaawansowane reguły dotyczące m.in. obiektów `static`, ale nie należy
 używać ich jako przypadkowego sposobu naprawiania architektury projektu.
 
-------------------------------------------------------------------------
+---
 
 ## 2. Inicjalizacja a przypisanie
 
@@ -20167,7 +20090,7 @@ używać ich jako przypadkowego sposobu naprawiania architektury projektu.
 **Inicjalizacja** określa wartość początkową obiektu w chwili jego
 definiowania.
 
-``` c
+```c
 int attempts = 3;
 ```
 
@@ -20175,7 +20098,7 @@ Obiekt `attempts` jest definiowany i inicjalizowany wartością `3`.
 
 Inicjalizator występuje bezpośrednio w deklaracji definicyjnej:
 
-``` c
+```c
 typ nazwa = wyrażenie;
 ```
 
@@ -20187,7 +20110,7 @@ nawiasach klamrowych.
 
 **Przypisanie** zmienia wartość obiektu, który już istnieje.
 
-``` c
+```c
 int attempts = 3;  /* inicjalizacja */
 
 attempts = 4;      /* przypisanie */
@@ -20197,15 +20120,15 @@ attempts = 0;      /* kolejne przypisanie */
 Operator przypisania `=` nie jest w tym kontekście operatorem
 inicjalizacji. Składnia wygląda podobnie, ale znaczenie jest inne:
 
--   inicjalizacja jest częścią definicji obiektu;
--   przypisanie jest operacją wykonywaną na istniejącym obiekcie;
--   inicjalizator podlega regułom inicjalizacji języka;
--   przypisanie podlega regułom operatora przypisania, konwersji typów i
-    modyfikowalności obiektu.
+- inicjalizacja jest częścią definicji obiektu;
+- przypisanie jest operacją wykonywaną na istniejącym obiekcie;
+- inicjalizator podlega regułom inicjalizacji języka;
+- przypisanie podlega regułom operatora przypisania, konwersji typów i
+  modyfikowalności obiektu.
 
 Przykład:
 
-``` c
+```c
 const int max_retries = 5;
 
 /* Błąd: obiekt const nie jest modyfikowalnym obiektem. */
@@ -20222,7 +20145,7 @@ pierwsze przypisanie. Jest ono mylące.
 
 Przykład:
 
-``` c
+```c
 int value = 10;
 ```
 
@@ -20239,7 +20162,7 @@ inicjalizatorów wskazanych.
 Dla obiektu automatycznego inicjalizator jest obliczany w trakcie
 wykonywania programu, gdy wykonanie dochodzi do jego definicji:
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -20255,7 +20178,7 @@ int main(void)
 Wartość `second` jest obliczana na podstawie aktualnej wartości `first`.
 Wynikiem programu jest:
 
-``` text
+```text
 10 15
 ```
 
@@ -20263,7 +20186,7 @@ Nie należy zakładać, że wszystkie lokalne obiekty są inicjalizowane na
 początku funkcji. Ich inicjalizacja jest związana z wykonaniem
 odpowiednich deklaracji.
 
-------------------------------------------------------------------------
+---
 
 ## 3. Inicjalizacja zerowa
 
@@ -20275,14 +20198,14 @@ inicjalizowane zerowo przed rozpoczęciem wykonywania programu.
 
 Dotyczy to między innymi:
 
--   obiektów zdefiniowanych na poziomie pliku;
--   obiektów zadeklarowanych z `static` na poziomie bloku;
--   obiektów o statycznym czasie przechowywania zdefiniowanych w innych
-    dozwolonych kontekstach.
+- obiektów zdefiniowanych na poziomie pliku;
+- obiektów zadeklarowanych z `static` na poziomie bloku;
+- obiektów o statycznym czasie przechowywania zdefiniowanych w innych
+  dozwolonych kontekstach.
 
 Przykład:
 
-``` c
+```c
 #include <stdio.h>
 
 int global_counter;
@@ -20305,7 +20228,7 @@ Wszystkie trzy obiekty mają statyczny czas przechowywania. Nie podano
 jawnych inicjalizatorów, dlatego ich wartości początkowe są zerowe.
 Program wypisze:
 
-``` text
+```text
 0 0 0
 ```
 
@@ -20316,14 +20239,14 @@ złożonego z samych zer do dowolnego obiektu.
 
 Standard C określa wynik semantycznie, zależnie od typu:
 
--   obiekt typu całkowitego otrzymuje wartość `0`;
--   obiekt typu zmiennoprzecinkowego otrzymuje wartość `0.0`;
--   wskaźnik otrzymuje wartość wskaźnika pustego (null pointer);
--   każdy element tablicy jest inicjalizowany zerowo;
--   każdy element struktury jest inicjalizowany zerowo;
--   dla unii zerowo inicjalizowany jest jej pierwszy nazwany element;
--   odpowiednie reguły obejmują również elementy składowe agregatów
-    zagnieżdżonych.
+- obiekt typu całkowitego otrzymuje wartość `0`;
+- obiekt typu zmiennoprzecinkowego otrzymuje wartość `0.0`;
+- wskaźnik otrzymuje wartość wskaźnika pustego (null pointer);
+- każdy element tablicy jest inicjalizowany zerowo;
+- każdy element struktury jest inicjalizowany zerowo;
+- dla unii zerowo inicjalizowany jest jej pierwszy nazwany element;
+- odpowiednie reguły obejmują również elementy składowe agregatów
+  zagnieżdżonych.
 
 To rozróżnienie jest ważne. Standard gwarantuje wartość wskaźnika
 pustego, ale nie wymaga, aby reprezentacja wskaźnika pustego składała
@@ -20335,7 +20258,7 @@ przypisania `NULL` lub `0` do wskaźnika.
 
 Można oczywiście podać zero jawnie:
 
-``` c
+```c
 int packet_count = 0;
 float voltage = 0.0f;
 char status = '\0';
@@ -20343,16 +20266,16 @@ char status = '\0';
 
 Jawna inicjalizacja ma kilka zalet:
 
--   intencja autora jest widoczna;
--   łatwiej odróżnić celowo wyzerowany obiekt od przeoczonej
-    inicjalizacji;
--   kod lokalny nie zależy od reguł dotyczących statycznego czasu
-    przechowywania;
--   ułatwia przegląd kodu i analizę statyczną.
+- intencja autora jest widoczna;
+- łatwiej odróżnić celowo wyzerowany obiekt od przeoczonej
+  inicjalizacji;
+- kod lokalny nie zależy od reguł dotyczących statycznego czasu
+  przechowywania;
+- ułatwia przegląd kodu i analizę statyczną.
 
 Dla wskaźników można użyć:
 
-``` c
+```c
 int *data = NULL;
 ```
 
@@ -20370,18 +20293,18 @@ zależne od źródła resetu albo częściowo nieokreślone.
 Inicjalizacja obiektów języka C i stan rejestrów urządzenia to dwa
 odrębne zagadnienia:
 
--   standard C opisuje inicjalizację obiektów programu;
--   dokumentacja MCU opisuje stan sprzętu;
--   kod startowy i linker określają, jak środowisko uruchomieniowe
-    przygotowuje sekcje pamięci;
--   startup code może kopiować dane inicjalizowane z pamięci nieulotnej
-    do RAM oraz zerować sekcję `.bss`.
+- standard C opisuje inicjalizację obiektów programu;
+- dokumentacja MCU opisuje stan sprzętu;
+- kod startowy i linker określają, jak środowisko uruchomieniowe
+  przygotowuje sekcje pamięci;
+- startup code może kopiować dane inicjalizowane z pamięci nieulotnej
+  do RAM oraz zerować sekcję `.bss`.
 
 W typowym bare-metalowym środowisku C kod startowy przygotowuje pamięć
 przed wywołaniem `main`. Szczegóły zależą jednak od toolchaina, skryptu
 linkera, architektury i konfiguracji projektu.
 
-------------------------------------------------------------------------
+---
 
 ## 4. Nieokreślona wartość zmiennej lokalnej
 
@@ -20389,7 +20312,7 @@ linkera, architektury i konfiguracji projektu.
 
 Rozważmy kod:
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -20409,11 +20332,11 @@ liczbową.
 
 Nie wolno zakładać, że zmienna będzie zawierała:
 
--   zero;
--   wartość z poprzedniego uruchomienia;
--   wartość pozostawioną przez inną funkcję;
--   „śmieci", które można dowolnie interpretować;
--   stałą wartość zależną od konkretnego kompilatora.
+- zero;
+- wartość z poprzedniego uruchomienia;
+- wartość pozostawioną przez inną funkcję;
+- „śmieci", które można dowolnie interpretować;
+- stałą wartość zależną od konkretnego kompilatora.
 
 W praktyce wynik może zmieniać się między kompilacjami, poziomami
 optymalizacji, uruchomieniami, a nawet kolejnymi wywołaniami funkcji. Co
@@ -20425,7 +20348,7 @@ okoliczności.
 
 Najprostsze rozwiązanie to jawna inicjalizacja:
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -20441,7 +20364,7 @@ int main(void)
 Jeżeli wartość ma zostać wyznaczona później, należy zapewnić, że każda
 ścieżka wykonania nada jej wartość przed pierwszym odczytem:
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -20465,7 +20388,7 @@ zainicjalizowany przez przypisanie.
 
 Jeszcze czytelniej można zainicjalizować obiekt od razu:
 
-``` c
+```c
 int measurement = -1;
 
 if (sensor_available) {
@@ -20497,7 +20420,7 @@ wyniku jako stabilnego kontraktu.
 
 Szczególnie niebezpieczny jest niezainicjalizowany wskaźnik:
 
-``` c
+```c
 void process(void)
 {
     int *buffer;
@@ -20513,7 +20436,7 @@ dostępu.
 
 Bezpieczniejszy wzorzec:
 
-``` c
+```c
 void process(void)
 {
     int storage = 0;
@@ -20531,19 +20454,19 @@ może być użyty zgodnie z regułami języka.
 W standardzie C występują pojęcia, które bywają w potocznym języku
 mieszane:
 
--   **indeterminate value** --- wartość nieokreślona; może być wartością
-    nieustaloną albo reprezentacją pułapkową (trap representation),
-    jeśli dany typ ją dopuszcza;
--   **unspecified value** --- jedna z dopuszczonych przez standard
-    możliwości, której wybór nie musi być dokumentowany;
--   **undefined behavior** --- zachowanie, dla którego standard nie
-    nakłada wymagań.
+- **indeterminate value** --- wartość nieokreślona; może być wartością
+  nieustaloną albo reprezentacją pułapkową (trap representation),
+  jeśli dany typ ją dopuszcza;
+- **unspecified value** --- jedna z dopuszczonych przez standard
+  możliwości, której wybór nie musi być dokumentowany;
+- **undefined behavior** --- zachowanie, dla którego standard nie
+  nakłada wymagań.
 
 Nie są to synonimy. W praktyce początkujący powinien przyjąć prostą
 regułę: nie odczytuj obiektu automatycznego, dopóki nie masz pewności,
 że otrzymał poprawną wartość.
 
-------------------------------------------------------------------------
+---
 
 ## 5. Inicjalizacja częściowa
 
@@ -20559,7 +20482,7 @@ reguły inicjalizacji, ale również może być inicjalizowana listą.
 
 ### 5.2. Tablica z mniejszą liczbą inicjalizatorów
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -20576,7 +20499,7 @@ int main(void)
 
 Wynik:
 
-``` text
+```text
 12
 15
 0
@@ -20592,7 +20515,7 @@ częściowej gwarantuje wartości zerowe dla pominiętych elementów.
 
 ### 5.3. Tablica inicjalizowana zerem
 
-``` c
+```c
 int samples[16] = { 0 };
 ```
 
@@ -20604,7 +20527,7 @@ definiowania.
 
 Nie należy mylić go z:
 
-``` c
+```c
 int samples[16];
 ```
 
@@ -20613,7 +20536,7 @@ nie są automatycznie zerowane.
 
 ### 5.4. Struktura z inicjalizacją częściową
 
-``` c
+```c
 struct SensorConfig {
     unsigned int sample_rate;
     unsigned int timeout_ms;
@@ -20639,7 +20562,7 @@ Inicjalizacja częściowa jest poprawna, ale w kodzie produkcyjnym warto
 rozważyć, czy zapis jest wystarczająco czytelny. Jeżeli struktura ma
 wiele pól, inicjalizatory wskazane często lepiej dokumentują intencję.
 
-------------------------------------------------------------------------
+---
 
 ## 6. Inicjalizacja agregatów
 
@@ -20647,7 +20570,7 @@ wiele pól, inicjalizatory wskazane często lepiej dokumentują intencję.
 
 Tablicę można zainicjalizować listą wartości:
 
-``` c
+```c
 int channels[4] = { 10, 20, 30, 40 };
 ```
 
@@ -20656,7 +20579,7 @@ Kolejne wartości odpowiadają kolejnym elementom tablicy.
 Można pominąć rozmiar tablicy, jeśli kompilator może wywnioskować go z
 liczby elementów inicjalizatora:
 
-``` c
+```c
 int channels[] = { 10, 20, 30, 40 };
 ```
 
@@ -20670,7 +20593,7 @@ ograniczeń języka.
 
 Tablica znakowa może być zainicjalizowana literałem tekstowym:
 
-``` c
+```c
 char device_name[] = "sensor";
 ```
 
@@ -20679,7 +20602,7 @@ Tablica zawiera znaki `s`, `e`, `n`, `s`, `o`, `r` oraz kończący znak
 
 Można też określić rozmiar jawnie:
 
-``` c
+```c
 char label[8] = "sensor";
 ```
 
@@ -20687,7 +20610,7 @@ Pozostały element zostanie wyzerowany.
 
 Uwaga: tablica znakowa jest obiektem modyfikowalnym:
 
-``` c
+```c
 char name[] = "sensor";
 name[0] = 'S';
 ```
@@ -20696,7 +20619,7 @@ Natomiast literał tekstowy użyty bezpośrednio jako wyrażenie nie
 powinien być modyfikowany. Próba modyfikacji literału tekstowego przez
 wskaźnik prowadzi do niezdefiniowanego zachowania:
 
-``` c
+```c
 const char *name = "sensor";
 ```
 
@@ -20707,7 +20630,7 @@ ten wskaźnik.
 
 Strukturę można inicjalizować zgodnie z kolejnością deklaracji pól:
 
-``` c
+```c
 struct Point {
     int x;
     int y;
@@ -20727,7 +20650,7 @@ zawiera wiele pól o podobnych typach.
 
 Agregaty mogą zawierać inne agregaty:
 
-``` c
+```c
 struct Point {
     int x;
     int y;
@@ -20756,7 +20679,7 @@ Unia przechowuje swoje pola w tym samym obszarze pamięci. W typowej
 inicjalizacji listą bez wskazania pola inicjalizowany jest pierwszy
 nazwany element:
 
-``` c
+```c
 union Value {
     int integer;
     float real;
@@ -20767,7 +20690,7 @@ union Value value = { .integer = 42 };
 
 Można też użyć inicjalizatora wskazanego:
 
-``` c
+```c
 union Value value = { .real = 3.5f };
 ```
 
@@ -20776,7 +20699,7 @@ jaki dostęp do jej reprezentacji jest dozwolony. Nie należy traktować
 unii jako automatycznego, bezpiecznego mechanizmu konwersji dowolnych
 typów.
 
-------------------------------------------------------------------------
+---
 
 ## 7. Designated initializers --- inicjalizatory wskazane
 
@@ -20788,7 +20711,7 @@ na kolejności pól, kod wskazuje je jawnie.
 
 Przykład:
 
-``` c
+```c
 struct DeviceConfig {
     unsigned int baud_rate;
     unsigned int timeout_ms;
@@ -20804,7 +20727,7 @@ struct DeviceConfig config = {
 
 Zapis jest bardziej odporny na pomyłki niż inicjalizacja pozycyjna:
 
-``` c
+```c
 struct DeviceConfig config = { 115200, 100, 0 };
 ```
 
@@ -20816,7 +20739,7 @@ zachowują czytelne powiązanie wartości z nazwą pola.
 
 Ogólna postać:
 
-``` c
+```c
 struct Typ obiekt = {
     .nazwa_pola = wyrażenie,
     .inne_pole = wyrażenie
@@ -20825,7 +20748,7 @@ struct Typ obiekt = {
 
 Przykład:
 
-``` c
+```c
 struct DeviceConfig config = {
     .parity_enabled = 1,
     .baud_rate = 9600
@@ -20837,7 +20760,7 @@ deklaracji pól. Wartości są przypisywane do wskazanych pól.
 
 Pola pominięte w inicjalizatorze są inicjalizowane zerowo:
 
-``` c
+```c
 struct DeviceConfig config = {
     .baud_rate = 9600
 };
@@ -20850,7 +20773,7 @@ zerowe.
 
 Dla tablic można wskazać indeks:
 
-``` c
+```c
 int lookup_table[8] = {
     [0] = 10,
     [3] = 40,
@@ -20860,10 +20783,10 @@ int lookup_table[8] = {
 
 Pozostałe elementy zostaną wyzerowane. W efekcie:
 
--   `lookup_table[0]` ma wartość `10`;
--   `lookup_table[3]` ma wartość `40`;
--   `lookup_table[7]` ma wartość `80`;
--   wszystkie pozostałe elementy mają wartość `0`.
+- `lookup_table[0]` ma wartość `10`;
+- `lookup_table[3]` ma wartość `40`;
+- `lookup_table[7]` ma wartość `80`;
+- wszystkie pozostałe elementy mają wartość `0`.
 
 To przydatne, gdy inicjalizowana tablica jest rzadka lub indeksy mają
 znaczenie semantyczne.
@@ -20872,7 +20795,7 @@ znaczenie semantyczne.
 
 Można łączyć wskazywanie pól i indeksów:
 
-``` c
+```c
 struct Point {
     int x;
     int y;
@@ -20914,7 +20837,7 @@ Jeżeli kod ma być kompilowany jako C, ustaw odpowiedni tryb kompilatora,
 na przykład `-std=c17`. Nie zapisuj pliku `.c` w sposób, który
 przypadkowo polega na rozszerzeniach kompilatora albo na regułach C++.
 
-------------------------------------------------------------------------
+---
 
 ## 8. Inicjalizacja obiektów o różnym czasie przechowywania
 
@@ -20923,7 +20846,7 @@ przypadkowo polega na rozszerzeniach kompilatora albo na regułach C++.
 Obiekty lokalne bez `static`, zdefiniowane w bloku, mają zwykle
 automatyczny czas przechowywania:
 
-``` c
+```c
 void update(void)
 {
     int counter = 0;
@@ -20937,7 +20860,7 @@ wartość początkowa jest ponownie ustalana na `0`.
 
 Jeżeli zapis wyglądałby tak:
 
-``` c
+```c
 void update(void)
 {
     int counter;
@@ -20953,7 +20876,7 @@ Jest to błąd.
 
 Dodanie `static` do lokalnego obiektu zmienia jego czas przechowywania:
 
-``` c
+```c
 void update(void)
 {
     static unsigned int counter;
@@ -20967,7 +20890,7 @@ funkcji.
 
 Przykład:
 
-``` c
+```c
 #include <stdio.h>
 
 void print_call_number(void)
@@ -20990,7 +20913,7 @@ int main(void)
 
 Wynik:
 
-``` text
+```text
 Wywolanie: 1
 Wywolanie: 2
 Wywolanie: 3
@@ -21004,7 +20927,7 @@ dowolnym wynikiem obliczanym przy każdym wejściu do funkcji.
 
 ### 8.3. Obiekt na poziomie pliku
 
-``` c
+```c
 unsigned int system_ticks;
 static unsigned int error_count = 0;
 ```
@@ -21023,7 +20946,7 @@ obiektu.
 Pamięć uzyskana przez `malloc` nie jest automatycznie inicjalizowana
 zerami:
 
-``` c
+```c
 #include <stdlib.h>
 
 int main(void)
@@ -21046,7 +20969,7 @@ wartość przez `*value = 25` przed odczytem.
 
 Jeśli potrzebna jest pamięć wyzerowana, można użyć `calloc`:
 
-``` c
+```c
 int *values = calloc(8, sizeof *values);
 ```
 
@@ -21061,7 +20984,7 @@ pamięć dokładnie raz. W systemach embedded dynamiczna alokacja bywa
 ograniczana lub całkowicie wyłączana z uwagi na fragmentację,
 przewidywalność czasu wykonania i ograniczoną pamięć.
 
-------------------------------------------------------------------------
+---
 
 ## 9. Kompletny przykład: konfiguracja urządzenia
 
@@ -21070,7 +20993,7 @@ inicjalizację częściową i użycie wartości w funkcji. Jest to program
 hostowy --- nie odwołuje się do konkretnego MCU ani rejestrów
 sprzętowych.
 
-``` c
+```c
 #include <stdbool.h>
 #include <stdio.h>
 
@@ -21125,7 +21048,7 @@ int main(void)
 
 Kompilacja:
 
-``` sh
+```sh
 gcc -std=c17 -Wall -Wextra -Wpedantic -Wconversion \
     -Wshadow -Wstrict-prototypes -O0 \
     uart_config.c -o uart_config
@@ -21157,7 +21080,7 @@ struktura odpowiada układowi rejestrów UART konkretnego mikrokontrolera.
 Nie należy kopiować jej bezpośrednio do adresu rejestru ani zakładać, że
 układ pól w pamięci odpowiada układowi sprzętowemu.
 
-------------------------------------------------------------------------
+---
 
 ## 10. Perspektywa embedded
 
@@ -21166,7 +21089,7 @@ układ pól w pamięci odpowiada układowi sprzętowemu.
 W firmware często tworzy się struktury opisujące konfigurację
 sterownika:
 
-``` c
+```c
 struct GpioConfig {
     unsigned int pin;
     unsigned int mode;
@@ -21188,7 +21111,7 @@ producenta lub warstwy HAL.
 W praktyce warto stosować typy wyliczeniowe i nazwy symboliczne zamiast
 nieopisanych liczb:
 
-``` c
+```c
 enum GpioMode {
     GPIO_MODE_INPUT,
     GPIO_MODE_OUTPUT
@@ -21214,15 +21137,15 @@ dokumentacją konkretnego układu.
 W typowym firmware obiekty inicjalizowane i nieinicjalizowane mogą być
 umieszczane przez toolchain w różnych sekcjach:
 
--   `.data` --- zwykle obiekty zainicjalizowane, których początkowe
-    wartości są przechowywane w obrazie programu i kopiowane do RAM
-    podczas startu;
--   `.bss` --- zwykle obiekty statyczne bez jawnego inicjalizatora lub z
-    inicjalizacją zerową; startup code zeruje tę sekcję;
--   `.rodata` --- często dane tylko do odczytu, np. niektóre stałe i
-    literały;
--   sekcje niestandardowe --- zależne od projektu, kompilatora,
-    atrybutów i skryptu linkera.
+- `.data` --- zwykle obiekty zainicjalizowane, których początkowe
+  wartości są przechowywane w obrazie programu i kopiowane do RAM
+  podczas startu;
+- `.bss` --- zwykle obiekty statyczne bez jawnego inicjalizatora lub z
+  inicjalizacją zerową; startup code zeruje tę sekcję;
+- `.rodata` --- często dane tylko do odczytu, np. niektóre stałe i
+  literały;
+- sekcje niestandardowe --- zależne od projektu, kompilatora,
+  atrybutów i skryptu linkera.
 
 Nazwy te są konwencją toolchainów i formatu plików obiektowych, a nie
 składnią języka C. Standard C nie nakazuje istnienia sekcji `.data` ani
@@ -21253,17 +21176,17 @@ wykonywanym po resecie.
 
 W firmware lokalne zmienne mogą reprezentować:
 
--   wynik odczytu ADC;
--   liczbę odebranych bajtów;
--   indeks bufora DMA;
--   stan parsera protokołu;
--   kod błędu;
--   wynik funkcji sterownika;
--   licznik prób ponowienia.
+- wynik odczytu ADC;
+- liczbę odebranych bajtów;
+- indeks bufora DMA;
+- stan parsera protokołu;
+- kod błędu;
+- wynik funkcji sterownika;
+- licznik prób ponowienia.
 
 Przykład błędnego kodu:
 
-``` c
+```c
 void process_sample(void)
 {
     unsigned int sample;
@@ -21281,7 +21204,7 @@ przekaże dalej niepoprawną wartość.
 
 Bezpieczniejsza wersja:
 
-``` c
+```c
 #include <stdbool.h>
 
 bool adc_read(unsigned int *sample);
@@ -21319,7 +21242,7 @@ Nie należy używać `volatile` jako zamiennika mechanizmów synchronizacji.
 Zagadnienia te zostaną rozwinięte w dalszych rozdziałach dotyczących
 kwalifikatorów typów, przerwań, DMA i współbieżności.
 
-------------------------------------------------------------------------
+---
 
 ## 11. Pułapki i typowe błędy
 
@@ -21327,7 +21250,7 @@ kwalifikatorów typów, przerwań, DMA i współbieżności.
 
 Błędne:
 
-``` c
+```c
 void reset_counter(void)
 {
     int counter;
@@ -21337,7 +21260,7 @@ void reset_counter(void)
 
 Poprawne:
 
-``` c
+```c
 void reset_counter(void)
 {
     int counter = 0;
@@ -21355,7 +21278,7 @@ czytelny wzorzec.
 
 Błędne:
 
-``` c
+```c
 int result;
 
 if (condition) {
@@ -21370,7 +21293,7 @@ odczytem.
 
 Poprawne rozwiązania:
 
-``` c
+```c
 int result = 0;
 
 if (condition) {
@@ -21382,7 +21305,7 @@ use_result(result);
 
 albo:
 
-``` c
+```c
 if (!condition) {
     return;
 }
@@ -21398,7 +21321,7 @@ wartością zastępczą.
 
 Kod:
 
-``` c
+```c
 struct NetworkConfig {
     unsigned int port;
     unsigned int retry_count;
@@ -21412,7 +21335,7 @@ jest poprawny, ale czytelnik musi znać kolejność pól, aby wiedzieć,
 które ustawienia są jawne. W kodzie konfiguracyjnym zwykle lepszy będzie
 zapis:
 
-``` c
+```c
 struct NetworkConfig config = {
     .port = 443U,
     .retry_count = 3U,
@@ -21429,7 +21352,7 @@ inicjalizacji typowanej.
 
 Przykład:
 
-``` c
+```c
 #include <string.h>
 
 unsigned char buffer[32];
@@ -21454,7 +21377,7 @@ Obiekt `const` musi otrzymać wartość w sposób zgodny z regułami
 inicjalizacji. Nie można później użyć przypisania, aby zmienić jego
 wartość:
 
-``` c
+```c
 const unsigned int device_id = 7U;
 
 /* device_id = 8U; */ /* Niedozwolone. */
@@ -21463,45 +21386,49 @@ const unsigned int device_id = 7U;
 Jeśli wartość ma się zmieniać w trakcie działania programu, obiekt nie
 powinien być zadeklarowany jako `const`.
 
-------------------------------------------------------------------------
+---
 
 ## 12. Standard C a implementacja i platforma
 
-  -----------------------------------------------------------------------
-  Zagadnienie             Co wynika ze standardu  Co może zależeć od
-                          C?                      implementacji lub
-                                                  platformy?
-  ----------------------- ----------------------- -----------------------
-  Deklaracja i definicja  Znaczenie deklaracji,   Diagnostyka kompilatora
-                          definicji i czasu       i szczegóły organizacji
-                          przechowywania          plików
+---
 
-  Inicjalizacja lokalna   Reguły inicjalizatora i Fizyczne miejsce
-                          wartości obiektu        przechowywania po
-                                                  optymalizacji
+Zagadnienie Co wynika ze standardu Co może zależeć od
+C? implementacji lub
+platformy?
 
-  Inicjalizacja zerowa    Semantyczna wartość     Konkretna reprezentacja
-                          zero odpowiednia dla    bitowa i organizacja
-                          typu                    pamięci
+---
 
-  Tablice i struktury     Reguły inicjalizacji    Padding, wyrównanie i
-                          agregatów               układ ABI
+Deklaracja i definicja Znaczenie deklaracji, Diagnostyka kompilatora
+definicji i czasu i szczegóły organizacji
+przechowywania plików
 
-  Designated initializers Dostępne w C99 i        Obsługa w trybach
-                          późniejszych            rozszerzeń i starszych
-                          standardach             kompilatorach
+Inicjalizacja lokalna Reguły inicjalizatora i Fizyczne miejsce
+wartości obiektu przechowywania po
+optymalizacji
 
-  `.data` i `.bss`        Standard C nie          Toolchain, format
-                          definiuje tych nazw     obiektowy, linker
-                          sekcji                  script
+Inicjalizacja zerowa Semantyczna wartość Konkretna reprezentacja
+zero odpowiednia dla bitowa i organizacja
+typu pamięci
 
-  Reset MCU               Standard C nie opisuje  Stan rejestrów, startup
-                          resetu konkretnego MCU  code, sekwencja resetu
+Tablice i struktury Reguły inicjalizacji Padding, wyrównanie i
+agregatów układ ABI
 
-  `malloc` i `calloc`     Semantyka funkcji       Dostępność i
-                          biblioteki standardowej implementacja sterty w
-                                                  środowisku embedded
-  -----------------------------------------------------------------------
+Designated initializers Dostępne w C99 i Obsługa w trybach
+późniejszych rozszerzeń i starszych
+standardach kompilatorach
+
+`.data` i `.bss` Standard C nie Toolchain, format
+definiuje tych nazw obiektowy, linker
+sekcji script
+
+Reset MCU Standard C nie opisuje Stan rejestrów, startup
+resetu konkretnego MCU code, sekwencja resetu
+
+`malloc` i `calloc` Semantyka funkcji Dostępność i
+biblioteki standardowej implementacja sterty w
+środowisku embedded
+
+---
 
 ### 12.1. Standard C
 
@@ -21531,7 +21458,7 @@ określa rzeczywiste połączenia, np. który pin jest podłączony do diody
 LED. Żaden z tych elementów nie zmienia podstawowych reguł inicjalizacji
 obiektów w C.
 
-------------------------------------------------------------------------
+---
 
 ## 13. Ćwiczenia
 
@@ -21540,7 +21467,7 @@ obiektów w C.
 Dla każdego zapisu określ, czy jest deklaracją, definicją, czy jednym i
 drugim:
 
-``` c
+```c
 extern int state;
 int state = 1;
 static int errors;
@@ -21555,13 +21482,13 @@ poziomie pliku i wewnątrz funkcji nie ma identycznego statusu.
 
 Określ wartości elementów po inicjalizacji:
 
-``` c
+```c
 int values[6] = { 2, 4, 6 };
 ```
 
 Następnie zmień deklarację na:
 
-``` c
+```c
 int values[6];
 ```
 
@@ -21572,7 +21499,7 @@ różnicę.
 
 Znajdź problem:
 
-``` c
+```c
 int read_value(int available)
 {
     int value;
@@ -21592,7 +21519,7 @@ domyślną, drugie z wcześniejszym zakończeniem funkcji.
 
 Zdefiniuj strukturę:
 
-``` c
+```c
 struct MotorConfig {
     unsigned int max_rpm;
     unsigned int ramp_ms;
@@ -21620,7 +21547,7 @@ lokalnym obiektem automatycznym i wyjaśnij różnicę.
 
 Masz strukturę konfiguracji ADC:
 
-``` c
+```c
 struct AdcConfig {
     unsigned int channel;
     unsigned int resolution_bits;
@@ -21637,7 +21564,7 @@ zostać zweryfikowane w dokumentacji konkretnego MCU.
 
 Skompiluj przykłady z tej lekcji z opcjami:
 
-``` sh
+```sh
 gcc -std=c17 -Wall -Wextra -Wpedantic -Wconversion -Wshadow
 ```
 
@@ -21645,7 +21572,7 @@ Następnie spróbuj skompilować kod z inicjalizatorami wskazanymi w trybie
 C90. Zapisz, jakie komunikaty otrzymujesz i wyjaśnij, dlaczego składnia
 nie należy do podstawowego języka C90.
 
-------------------------------------------------------------------------
+---
 
 ## 14. Pytania kontrolne
 
@@ -21673,7 +21600,7 @@ nie należy do podstawowego języka C90.
 15. Dlaczego poprawna inicjalizacja nie rozwiązuje automatycznie
     problemów współbieżnego dostępu?
 
-------------------------------------------------------------------------
+---
 
 ## 15. Mini-projekt --- bezpieczna konfiguracja modułu
 
@@ -21686,10 +21613,10 @@ utworzenie konfiguracji niestandardowej i drukować jej zawartość.
 ### Wymagania
 
 1.  Zdefiniuj strukturę `MeasurementConfig` z polami:
-    -   `sample_rate_hz`;
-    -   `timeout_ms`;
-    -   `channel`;
-    -   `enabled`.
+    - `sample_rate_hz`;
+    - `timeout_ms`;
+    - `channel`;
+    - `enabled`.
 2.  Przygotuj domyślną konfigurację z użyciem inicjalizatorów
     wskazanych.
 3.  Upewnij się, że wszystkie pola mają jawnie określone wartości.
@@ -21703,7 +21630,7 @@ utworzenie konfiguracji niestandardowej i drukować jej zawartość.
 
 ### Szkielet
 
-``` c
+```c
 #include <stdbool.h>
 #include <stdio.h>
 
@@ -21769,18 +21696,18 @@ int main(void)
 
 ### Zadania rozszerzające
 
--   Dodaj funkcję tworzącą konfigurację z wartości przekazanych jako
-    argumenty.
--   Zdecyduj, czy konfiguracja wyłączonego modułu może mieć zerową
-    częstotliwość próbkowania.
--   Dodaj pole określające tryb pracy jako `enum`.
--   Przygotuj tablicę trzech konfiguracji z inicjalizatorami wskazanymi.
--   Rozdziel deklaracje funkcji do pliku nagłówkowego, a definicje do
-    pliku źródłowego.
--   Skompiluj projekt z ostrzeżeniami i usuń wszystkie ostrzeżenia,
-    które wynikają z kodu.
+- Dodaj funkcję tworzącą konfigurację z wartości przekazanych jako
+  argumenty.
+- Zdecyduj, czy konfiguracja wyłączonego modułu może mieć zerową
+  częstotliwość próbkowania.
+- Dodaj pole określające tryb pracy jako `enum`.
+- Przygotuj tablicę trzech konfiguracji z inicjalizatorami wskazanymi.
+- Rozdziel deklaracje funkcji do pliku nagłówkowego, a definicje do
+  pliku źródłowego.
+- Skompiluj projekt z ostrzeżeniami i usuń wszystkie ostrzeżenia,
+  które wynikają z kodu.
 
-------------------------------------------------------------------------
+---
 
 ## 16. Podsumowanie
 
@@ -21819,27 +21746,26 @@ przechowywania i łączeniem. Pozwoli to zrozumieć, gdzie obiekt jest
 widoczny, jak długo istnieje i jak udostępniać go pomiędzy plikami
 projektu.
 
-
 # 3.2. Zakres identyfikatorów
 
 ## Cel lekcji
 
 Po ukończeniu tej lekcji będziesz umieć:
 
--   wyjaśnić, czym jest zakres identyfikatora (scope) w języku C;
--   odróżniać zakres blokowy, plikowy i zakres prototypu funkcji;
--   rozumieć szczególne zasady zakresu nazw etykiet instrukcji;
--   określać, od którego miejsca w kodzie identyfikator jest widoczny;
--   analizować zagnieżdżone bloki i reguły przesłaniania nazw;
--   rozpoznawać sytuacje, w których lokalna deklaracja ukrywa nazwę
-    zadeklarowaną wcześniej;
--   odróżniać zakres identyfikatora od czasu przechowywania obiektu i
-    łączenia (linkage);
--   projektować nazwy zmiennych, funkcji, typów i makr w sposób
-    ograniczający konflikty;
--   poprawnie dzielić program na pliki nagłówkowe i źródłowe;
--   rozumieć znaczenie zakresu nazw w projektach embedded, sterownikach
-    i firmware.
+- wyjaśnić, czym jest zakres identyfikatora (scope) w języku C;
+- odróżniać zakres blokowy, plikowy i zakres prototypu funkcji;
+- rozumieć szczególne zasady zakresu nazw etykiet instrukcji;
+- określać, od którego miejsca w kodzie identyfikator jest widoczny;
+- analizować zagnieżdżone bloki i reguły przesłaniania nazw;
+- rozpoznawać sytuacje, w których lokalna deklaracja ukrywa nazwę
+  zadeklarowaną wcześniej;
+- odróżniać zakres identyfikatora od czasu przechowywania obiektu i
+  łączenia (linkage);
+- projektować nazwy zmiennych, funkcji, typów i makr w sposób
+  ograniczający konflikty;
+- poprawnie dzielić program na pliki nagłówkowe i źródłowe;
+- rozumieć znaczenie zakresu nazw w projektach embedded, sterownikach
+  i firmware.
 
 Zakres identyfikatora jest jedną z podstawowych reguł organizujących kod
 C. Określa, w jakiej części programu można używać danej nazwy do
@@ -21856,7 +21782,7 @@ innymi pojęcia czasu przechowywania (storage duration) i łączenia
 (linkage). Te trzy zagadnienia są ze sobą powiązane, ale nie wolno ich
 utożsamiać.
 
-------------------------------------------------------------------------
+---
 
 ## 1. Czym jest zakres identyfikatora?
 
@@ -21867,7 +21793,7 @@ funkcji, typu, etykiety lub innego elementu języka.
 
 Przykłady identyfikatorów:
 
-``` c
+```c
 int temperature;
 void read_sensor(void);
 
@@ -21880,11 +21806,11 @@ typedef unsigned int counter_t;
 
 W tym przykładzie identyfikatorami są między innymi:
 
--   `temperature`;
--   `read_sensor`;
--   `DeviceConfig`;
--   `timeout`;
--   `counter_t`.
+- `temperature`;
+- `read_sensor`;
+- `DeviceConfig`;
+- `timeout`;
+- `counter_t`.
 
 Zakres określa obszar tekstu programu, w którym dana deklaracja jest
 widoczna. Nie każda nazwa jest widoczna wszędzie. Zależy to od rodzaju
@@ -21909,7 +21835,7 @@ Nie należy zakładać, że każdy identyfikator zadeklarowany wewnątrz
 funkcji ma „zakres funkcji". Zmienne lokalne mają zakres blokowy. Zakres
 funkcji jest szczególną regułą dotyczącą etykiet używanych przez `goto`.
 
-------------------------------------------------------------------------
+---
 
 ## 2. Zakres blokowy
 
@@ -21920,7 +21846,7 @@ C jest zwykle ograniczony nawiasami klamrowymi `{` i `}`.
 
 Przykład:
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -21938,7 +21864,7 @@ deklaracji do końca bloku funkcji `main`.
 
 Poza tym blokiem nazwa `temperature` nie jest dostępna:
 
-``` c
+```c
 int main(void)
 {
     {
@@ -21963,7 +21889,7 @@ Identyfikator nie jest widoczny w całym bloku od jego początku. Jego
 zakres zaczyna się w miejscu deklaracji, z uwzględnieniem szczególnych
 reguł języka dotyczących deklaratorów.
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -21987,7 +21913,7 @@ deklaracji, co prowadzi do ważnej pułapki omówionej dalej.
 Parametry funkcji mają zakres blokowy. Dla definicji funkcji ich zakres
 obejmuje blok funkcji.
 
-``` c
+```c
 #include <stdio.h>
 
 void print_value(int value)
@@ -22007,7 +21933,7 @@ Deklaracja zmiennej w inicjalizatorze pętli `for` ma zakres obejmujący
 pozostałą część deklaracji pętli, warunek, wyrażenie iteracyjne i
 kontrolowany blok.
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -22033,7 +21959,7 @@ którym ma znaczenie.
 Bloki mogą występować wewnątrz instrukcji warunkowych, pętli i innych
 bloków:
 
-``` c
+```c
 void process(int enabled)
 {
     if (enabled) {
@@ -22056,7 +21982,7 @@ występuje blok. Zakres tworzy blok `{ ... }`. W C deklaracje mogą
 występować w blokach, a nie jako dowolne pojedyncze instrukcje w każdej
 pozycji.
 
-------------------------------------------------------------------------
+---
 
 ## 3. Zakres plikowy
 
@@ -22068,7 +21994,7 @@ deklaratora i trwa do końca jednostki translacji.
 
 Przykład:
 
-``` c
+```c
 #include <stdio.h>
 
 int system_state = 0;
@@ -22095,7 +22021,7 @@ Jednostka translacji (translation unit) to wynik przetworzenia pliku
 
 Przykładowo:
 
-``` c
+```c
 #include "device.h"
 #include <stdint.h>
 
@@ -22119,15 +22045,15 @@ Słowo kluczowe `static` na poziomie pliku nadaje identyfikatorowi
 łączenie wewnętrzne (internal linkage). Nie zmienia samego rodzaju
 zakresu --- nadal jest to zakres plikowy.
 
-``` c
+```c
 int public_counter = 0;
 static int private_counter = 0;
 ```
 
 Oba identyfikatory mają zakres plikowy, ale różnią się łączeniem:
 
--   `public_counter` ma zwykle łączenie zewnętrzne;
--   `private_counter` ma łączenie wewnętrzne.
+- `public_counter` ma zwykle łączenie zewnętrzne;
+- `private_counter` ma łączenie wewnętrzne.
 
 W konsekwencji `private_counter` nie jest dostępny przez tę samą nazwę z
 innych jednostek translacji.
@@ -22138,7 +22064,7 @@ To typowy sposób ukrywania szczegółów implementacyjnych modułu.
 
 Deklaracje funkcji na poziomie pliku również mają zakres plikowy:
 
-``` c
+```c
 static int calculate_checksum(const unsigned char *data,
                               unsigned int length)
 {
@@ -22161,15 +22087,15 @@ globalnymi. To określenie jest użyteczne, ale nieprecyzyjne.
 
 Należy rozdzielać:
 
--   zakres plikowy --- gdzie nazwa jest widoczna w jednostce translacji;
--   łączenie --- czy deklaracje w różnych jednostkach translacji mogą
-    oznaczać ten sam obiekt lub funkcję;
--   czas przechowywania --- jak długo istnieje obiekt.
+- zakres plikowy --- gdzie nazwa jest widoczna w jednostce translacji;
+- łączenie --- czy deklaracje w różnych jednostkach translacji mogą
+  oznaczać ten sam obiekt lub funkcję;
+- czas przechowywania --- jak długo istnieje obiekt.
 
 Obiekt zdefiniowany na poziomie pliku ma statyczny czas przechowywania.
 Może jednak mieć łączenie wewnętrzne lub zewnętrzne.
 
-------------------------------------------------------------------------
+---
 
 ## 4. Zakres prototypu funkcji
 
@@ -22180,7 +22106,7 @@ występujących w deklaratorze funkcji, który nie jest definicją funkcji.
 
 Przykład:
 
-``` c
+```c
 int calculate(int left, int right);
 ```
 
@@ -22188,7 +22114,7 @@ Identyfikatory `left` i `right` mają zakres prototypu funkcji. Ich nazwy
 służą do opisania parametrów w deklaracji, ale nie są dostępne w kodzie
 po średniku.
 
-``` c
+```c
 int calculate(int left, int right);
 
 int main(void)
@@ -22200,7 +22126,7 @@ int main(void)
 
 Nazwy parametrów w prototypie są opcjonalne:
 
-``` c
+```c
 int calculate(int, int);
 ```
 
@@ -22211,7 +22137,7 @@ Oba zapisy deklarują funkcję o dwóch parametrach typu `int`.
 Warto podawać nazwy parametrów w publicznych nagłówkach, ponieważ
 dokumentują przeznaczenie argumentów:
 
-``` c
+```c
 unsigned int crc16(const unsigned char *data,
                    unsigned int length);
 ```
@@ -22227,7 +22153,7 @@ API.
 W deklaracjach parametrów funkcji zapis tablicowy jest dostosowywany do
 typu wskaźnikowego. Przykładowo:
 
-``` c
+```c
 void process_samples(unsigned int samples[16]);
 ```
 
@@ -22237,7 +22163,7 @@ gwarantowanym rozmiarze 16 elementów.
 
 Można spotkać również:
 
-``` c
+```c
 void process_samples(unsigned int samples[]);
 ```
 
@@ -22250,7 +22176,7 @@ funkcji.
 
 W prototypie mogą występować także deklaracje typów, na przykład:
 
-``` c
+```c
 void process(struct Packet *packet);
 ```
 
@@ -22260,7 +22186,7 @@ struktury. Deklaracje typów w listach parametrów mają szczególne reguły,
 dlatego w publicznych nagłówkach zwykle lepiej deklarować typy
 wcześniej:
 
-``` c
+```c
 struct Packet;
 
 void process(struct Packet *packet);
@@ -22269,7 +22195,7 @@ void process(struct Packet *packet);
 Wtedy `struct Packet` jest zadeklarowany na poziomie pliku, a prototyp
 używa tej samej deklaracji typu.
 
-------------------------------------------------------------------------
+---
 
 ## 5. Zakres funkcji --- etykiety instrukcji
 
@@ -22280,7 +22206,7 @@ używana z instrukcją `goto`.
 
 Przykład:
 
-``` c
+```c
 void process(int error)
 {
     if (error) {
@@ -22302,7 +22228,7 @@ niezależnie od tego, w którym bloku została zadeklarowana.
 
 Etykieta:
 
-``` c
+```c
 cleanup:
 ```
 
@@ -22312,7 +22238,7 @@ nazwą miejsca w kodzie, do którego może prowadzić `goto`.
 Etykiety mają osobną przestrzeń nazw. Oznacza to, że nazwa etykiety może
 być taka sama jak nazwa zmiennej:
 
-``` c
+```c
 void example(void)
 {
     int cleanup = 10;
@@ -22332,7 +22258,7 @@ ponieważ pogarsza to czytelność.
 Ponieważ zakres etykiety obejmuje całą funkcję, można wykonać skok do
 etykiety z innego bloku:
 
-``` c
+```c
 void example(int condition)
 {
     if (condition) {
@@ -22358,7 +22284,7 @@ W praktyce `goto` bywa użyteczne w kodzie C do wspólnej ścieżki
 sprzątania zasobów, ale powinno być stosowane oszczędnie i w sposób
 czytelny.
 
-------------------------------------------------------------------------
+---
 
 ## 6. Zagnieżdżone bloki
 
@@ -22367,7 +22293,7 @@ czytelny.
 Blok może zawierać kolejny blok. Wewnętrzny blok tworzy własny zakres
 dla zadeklarowanych w nim identyfikatorów.
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -22401,7 +22327,7 @@ Zakres identyfikatora zadeklarowanego w bloku zewnętrznym obejmuje
 zagnieżdżone bloki, chyba że zostanie przesłonięty przez inną deklarację
 o tej samej nazwie.
 
-``` c
+```c
 void update(void)
 {
     int status = 1;
@@ -22425,7 +22351,7 @@ Oba bloki wewnętrzne mogą używać `status`.
 Dodatkowy blok można wykorzystać do ograniczenia zakresu zmiennych
 tymczasowych:
 
-``` c
+```c
 void process_packet(void)
 {
     /* Przygotowanie danych. */
@@ -22447,7 +22373,7 @@ Takie bloki mogą poprawiać czytelność, ale nie powinny być dodawane
 mechanicznie. Warto ograniczać zakres zmiennych do najmniejszego
 sensownego obszaru, w którym są potrzebne.
 
-------------------------------------------------------------------------
+---
 
 ## 7. Przesłanianie nazw (shadowing)
 
@@ -22460,7 +22386,7 @@ oznacza nową, bliższą deklarację.
 
 Przykład:
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -22480,7 +22406,7 @@ int main(void)
 
 Wynik:
 
-``` text
+```text
 Wewnetrzna: 20
 Zewnetrzna: 10
 ```
@@ -22496,7 +22422,7 @@ o tej samej nazwie, których zakresy częściowo się pokrywają.
 Parametr również może zostać przesłonięty przez deklarację w bloku
 wewnętrznym:
 
-``` c
+```c
 void process(int value)
 {
     {
@@ -22519,7 +22445,7 @@ dobry powód.
 
 Nazwa lokalna może przesłonić nazwę zadeklarowaną na poziomie pliku:
 
-``` c
+```c
 #include <stdio.h>
 
 int system_state = 1;
@@ -22551,7 +22477,7 @@ rozwiązaniem jest zmiana nazwy lokalnej.
 
 Przykład:
 
-``` c
+```c
 int system_state = 1;
 
 void process(void)
@@ -22572,7 +22498,7 @@ obiektów, funkcji i typedefów.
 
 Przykład:
 
-``` c
+```c
 struct Device {
     int state;
 };
@@ -22586,7 +22512,7 @@ do różnych przestrzeni nazw.
 
 Inny przykład:
 
-``` c
+```c
 typedef int status_t;
 
 void process(void)
@@ -22604,18 +22530,18 @@ Może to być legalne, ale bardzo nieczytelne. Po takiej deklaracji zapis
 
 W C występują odrębne przestrzenie nazw, między innymi:
 
--   etykiety instrukcji;
--   znaczniki struktur, unii i wyliczeń;
--   zwykłe identyfikatory: obiekty, funkcje, nazwy typedef i
-    wyliczeniowe stałe;
--   nazwy członków struktur i unii --- osobno dla każdego typu struktury
-    lub unii.
+- etykiety instrukcji;
+- znaczniki struktur, unii i wyliczeń;
+- zwykłe identyfikatory: obiekty, funkcje, nazwy typedef i
+  wyliczeniowe stałe;
+- nazwy członków struktur i unii --- osobno dla każdego typu struktury
+  lub unii.
 
 Dlatego nie każda powtarzająca się nazwa oznacza przesłanianie.
 Przykładowo pole `state` w dwóch różnych strukturach nie powoduje
 konfliktu:
 
-``` c
+```c
 struct Motor {
     int state;
 };
@@ -22628,7 +22554,7 @@ struct Sensor {
 Dostęp do pól odbywa się przez obiekt i operator `.` lub `->`, więc
 nazwy pól są rozróżniane w kontekście konkretnej struktury.
 
-------------------------------------------------------------------------
+---
 
 ## 8. Dobre nazewnictwo i unikanie konfliktów
 
@@ -22639,7 +22565,7 @@ pozwalać kompilatorowi odróżnić go od innych identyfikatorów.
 
 Porównaj:
 
-``` c
+```c
 int x;
 int y;
 int z;
@@ -22647,7 +22573,7 @@ int z;
 
 z:
 
-``` c
+```c
 unsigned int received_bytes;
 unsigned int expected_length;
 unsigned int checksum;
@@ -22664,7 +22590,7 @@ protokołów.
 
 Dla zmiennych lokalnych używaj nazw opisujących ich rolę:
 
-``` c
+```c
 void receive_packet(void)
 {
     unsigned int received_length = 0U;
@@ -22680,7 +22606,7 @@ void receive_packet(void)
 W krótkich pętlach nazwy takie jak `i` lub `j` mogą być wystarczające,
 jeśli ich znaczenie jest oczywiste:
 
-``` c
+```c
 for (unsigned int i = 0U; i < 8U; ++i) {
     /* Operacja na kolejnym elemencie. */
 }
@@ -22693,7 +22619,7 @@ W dłuższych funkcjach warto stosować nazwy bardziej precyzyjne.
 W większym projekcie warto stosować prefiksy dla publicznych symboli
 modułów:
 
-``` c
+```c
 int uart_init(void);
 int uart_write(const unsigned char *data, unsigned int length);
 
@@ -22707,7 +22633,7 @@ symboli.
 
 Dla obiektów globalnych również można stosować prefiksy:
 
-``` c
+```c
 extern unsigned int system_tick_count;
 extern int communication_last_error;
 ```
@@ -22720,7 +22646,7 @@ nazewnictwo na granicach modułów.
 Elementy, które nie są częścią publicznego API, powinny zwykle mieć
 łączenie wewnętrzne:
 
-``` c
+```c
 static unsigned int retry_counter;
 
 static int validate_frame(const unsigned char *frame,
@@ -22742,14 +22668,14 @@ końca jednostki translacji.
 
 Przykład:
 
-``` c
+```c
 #define UART_BUFFER_SIZE 128U
 ```
 
 W projektach warto używać dla makr nazw wyróżniających się, często
 wielkimi literami i prefiksem modułu:
 
-``` c
+```c
 #define UART_RX_BUFFER_SIZE 128U
 #define ADC_MAX_CHANNELS 16U
 ```
@@ -22761,7 +22687,7 @@ używanymi w innych nagłówkach lub kodzie.
 Makra warto chronić przed wielokrotnym dołączeniem nagłówka przez
 include guards:
 
-``` c
+```c
 #ifndef UART_CONFIG_H
 #define UART_CONFIG_H
 
@@ -22787,14 +22713,14 @@ podkreślenia.
 
 Nie używaj na przykład:
 
-``` c
+```c
 /* Nie zalecane — nazwa może należeć do przestrzeni zarezerwowanej. */
 /* int __internal_state; */
 ```
 
 Zamiast tego:
 
-``` c
+```c
 static int internal_state;
 ```
 
@@ -22802,21 +22728,23 @@ static int internal_state;
 
 Projekt powinien mieć jednolitą konwencję. Przykładowo:
 
-  Element             Przykładowa konwencja
-  ------------------- --------------------------------
-  Zmienne lokalne     `received_length`
-  Parametry           `buffer`, `length`
-  Funkcje publiczne   `uart_init()`
-  Funkcje prywatne    `static uart_validate_frame()`
-  Typy `typedef`      `uart_config_t`
-  Stałe makra         `UART_RX_BUFFER_SIZE`
-  Wartości `enum`     `UART_MODE_NORMAL`
-  Pola struktur       `timeout_ms`
+Element Przykładowa konwencja
+
+---
+
+Zmienne lokalne `received_length`
+Parametry `buffer`, `length`
+Funkcje publiczne `uart_init()`
+Funkcje prywatne `static uart_validate_frame()`
+Typy `typedef` `uart_config_t`
+Stałe makra `UART_RX_BUFFER_SIZE`
+Wartości `enum` `UART_MODE_NORMAL`
+Pola struktur `timeout_ms`
 
 To propozycja, a nie wymóg standardu C. Ważniejsza od konkretnego stylu
 jest konsekwencja i zgodność z konwencją istniejącego projektu.
 
-------------------------------------------------------------------------
+---
 
 ## 9. Zakres, czas przechowywania i łączenie --- trzy różne pojęcia
 
@@ -22828,7 +22756,7 @@ Zakres odpowiada na pytanie:
 
 Przykład:
 
-``` c
+```c
 void process(void)
 {
     int temporary = 10;
@@ -22846,16 +22774,16 @@ Czas przechowywania odpowiada na pytanie:
 
 Najważniejsze kategorie to:
 
--   automatyczny czas przechowywania;
--   statyczny czas przechowywania;
--   przydzielony czas przechowywania (allocated storage duration);
--   w C11 i późniejszych standardach także czas przechowywania związany
-    z wątkami (thread storage duration), jeśli implementacja obsługuje
-    odpowiednie mechanizmy.
+- automatyczny czas przechowywania;
+- statyczny czas przechowywania;
+- przydzielony czas przechowywania (allocated storage duration);
+- w C11 i późniejszych standardach także czas przechowywania związany
+  z wątkami (thread storage duration), jeśli implementacja obsługuje
+  odpowiednie mechanizmy.
 
 Przykład:
 
-``` c
+```c
 void process(void)
 {
     int automatic_value = 10;
@@ -22868,8 +22796,8 @@ void process(void)
 
 Oba obiekty mają zakres blokowy, ale różny czas przechowywania:
 
--   `automatic_value` ma automatyczny czas przechowywania;
--   `persistent_value` ma statyczny czas przechowywania.
+- `automatic_value` ma automatyczny czas przechowywania;
+- `persistent_value` ma statyczny czas przechowywania.
 
 ### 9.3. Łączenie (linkage)
 
@@ -22880,13 +22808,13 @@ Oba obiekty mają zakres blokowy, ale różny czas przechowywania:
 
 Najważniejsze rodzaje łączenia to:
 
--   brak łączenia (no linkage);
--   łączenie wewnętrzne (internal linkage);
--   łączenie zewnętrzne (external linkage).
+- brak łączenia (no linkage);
+- łączenie wewnętrzne (internal linkage);
+- łączenie zewnętrzne (external linkage).
 
 Przykład:
 
-``` c
+```c
 int global_value = 10;
 static int private_value = 20;
 
@@ -22900,40 +22828,44 @@ void process(void)
 
 Typowo:
 
--   `global_value` ma zakres plikowy, statyczny czas przechowywania i
-    łączenie zewnętrzne;
--   `private_value` ma zakres plikowy, statyczny czas przechowywania i
-    łączenie wewnętrzne;
--   `local_value` ma zakres blokowy, automatyczny czas przechowywania i
-    brak łączenia.
+- `global_value` ma zakres plikowy, statyczny czas przechowywania i
+  łączenie zewnętrzne;
+- `private_value` ma zakres plikowy, statyczny czas przechowywania i
+  łączenie wewnętrzne;
+- `local_value` ma zakres blokowy, automatyczny czas przechowywania i
+  brak łączenia.
 
 ### 9.4. Tabela porównawcza
 
-  -----------------------------------------------------------------------
-  Właściwość        Zakres            Czas              Łączenie
-                                      przechowywania    
-  ----------------- ----------------- ----------------- -----------------
-  Główne pytanie    Gdzie nazwa jest  Jak długo         Czy deklaracje
-                    widoczna?         istnieje obiekt?  mogą oznaczać ten
-                                                        sam byt?
+---
 
-  Dotyczy           Identyfikatorów   Obiektów          Identyfikatorów
-                                                        obiektów i
-                                                        funkcji
+Właściwość Zakres Czas Łączenie
+przechowywania
 
-  Przykład          Zakres blokowy    Automatyczny      Zewnętrzne
+---
 
-  Zależność od `{}` Często tak        Nie bezpośrednio  Nie bezpośrednio
+Główne pytanie Gdzie nazwa jest Jak długo Czy deklaracje
+widoczna? istnieje obiekt? mogą oznaczać ten
+sam byt?
 
-  `static`          Nie zawsze        Może zmienić czas Może zmienić
-                    zmienia zakres    przechowywania    łączenie
-  -----------------------------------------------------------------------
+Dotyczy Identyfikatorów Obiektów Identyfikatorów
+obiektów i
+funkcji
+
+Przykład Zakres blokowy Automatyczny Zewnętrzne
+
+Zależność od `{}` Często tak Nie bezpośrednio Nie bezpośrednio
+
+`static` Nie zawsze Może zmienić czas Może zmienić
+zmienia zakres przechowywania łączenie
+
+---
 
 Nie należy mówić, że zmienna jest „globalna" i na tej podstawie wyciągać
 wszystkich wniosków o jej widoczności, czasie życia i łączeniu. Każdą z
 tych właściwości należy analizować osobno.
 
-------------------------------------------------------------------------
+---
 
 ## 10. Organizacja kodu w wielu plikach
 
@@ -22944,7 +22876,7 @@ użytkownikom modułu:
 
 `counter.h`:
 
-``` c
+```c
 #ifndef COUNTER_H
 #define COUNTER_H
 
@@ -22961,7 +22893,7 @@ Nagłówek nie musi ujawniać prywatnych obiektów i funkcji pomocniczych.
 
 `counter.c`:
 
-``` c
+```c
 #include "counter.h"
 
 static unsigned int counter_value = 0U;
@@ -22993,7 +22925,7 @@ pliku źródłowym.
 
 `main.c`:
 
-``` c
+```c
 #include <stdio.h>
 #include "counter.h"
 
@@ -23011,7 +22943,7 @@ int main(void)
 
 Kompilacja z GCC:
 
-``` sh
+```sh
 gcc -std=c17 -Wall -Wextra -Wpedantic -Wconversion \
     main.c counter.c -o counter_demo
 ```
@@ -23021,11 +22953,11 @@ gcc -std=c17 -Wall -Wextra -Wpedantic -Wconversion \
 Bezpośredni dostęp do stanu modułu z wielu plików powoduje silne
 powiązanie komponentów:
 
--   wiele miejsc może modyfikować ten sam obiekt;
--   trudniej ustalić, kto odpowiada za zmianę stanu;
--   trudniej dodać walidację i synchronizację;
--   zmiana reprezentacji danych może wymagać modyfikacji wielu plików;
--   testowanie modułu staje się trudniejsze.
+- wiele miejsc może modyfikować ten sam obiekt;
+- trudniej ustalić, kto odpowiada za zmianę stanu;
+- trudniej dodać walidację i synchronizację;
+- zmiana reprezentacji danych może wymagać modyfikacji wielu plików;
+- testowanie modułu staje się trudniejsze.
 
 Lepszym rozwiązaniem jest udostępnianie funkcji lub jasno określonego
 API, które kontroluje dostęp do danych.
@@ -23034,13 +22966,13 @@ W systemach embedded ma to dodatkowe znaczenie: stan sterownika powinien
 być modyfikowany przez przewidziane operacje, a nie przez przypadkowe
 zapisy z dowolnej części firmware.
 
-------------------------------------------------------------------------
+---
 
 ## 11. Pułapki i typowe błędy
 
 ### 11.1. Użycie identyfikatora przed deklaracją
 
-``` c
+```c
 void process(void)
 {
     /* value = 10; */ /* Brak wcześniejszej deklaracji. */
@@ -23055,7 +22987,7 @@ zostanie użyty.
 
 ### 11.2. Przesłonięcie zmiennej globalnej
 
-``` c
+```c
 int error_code;
 
 void process(void)
@@ -23073,7 +23005,7 @@ API modułu.
 
 ### 11.3. Używanie zmiennej poza zakresem
 
-``` c
+```c
 void process(void)
 {
     if (1) {
@@ -23092,8 +23024,8 @@ zadeklarowany w odpowiednim zakresie zewnętrznym.
 
 `static` nie oznacza zawsze tego samego w każdym kontekście:
 
--   na poziomie pliku wpływa na łączenie, nadając łączenie wewnętrzne;
--   wewnątrz bloku nadaje obiektowi statyczny czas przechowywania.
+- na poziomie pliku wpływa na łączenie, nadając łączenie wewnętrzne;
+- wewnątrz bloku nadaje obiektowi statyczny czas przechowywania.
 
 Nie należy mówić, że `static` zawsze „robi zmienną globalną". Lokalny
 `static` pozostaje widoczny wyłącznie w zakresie bloku, w którym został
@@ -23104,7 +23036,7 @@ zadeklarowany.
 Nie należy umieszczać zwykłej definicji zmiennej globalnej w nagłówku
 dołączanym do wielu plików:
 
-``` c
+```c
 /* Niepoprawny wzorzec dla wspólnego nagłówka. */
 /* int system_state = 0; */
 ```
@@ -23113,7 +23045,7 @@ Zamiast tego:
 
 `system_state.h`:
 
-``` c
+```c
 #ifndef SYSTEM_STATE_H
 #define SYSTEM_STATE_H
 
@@ -23124,7 +23056,7 @@ extern int system_state;
 
 `system_state.c`:
 
-``` c
+```c
 #include "system_state.h"
 
 int system_state = 0;
@@ -23138,7 +23070,7 @@ ograniczać publiczny interfejs do niezbędnych elementów.
 
 ### 11.7. Nieświadome przesłanianie typedef
 
-``` c
+```c
 typedef unsigned int size_type;
 
 void process(void)
@@ -23155,7 +23087,7 @@ i może powodować błędy składniowe w dalszej części bloku.
 
 ### 11.8. Zakładanie, że nazwy pól struktury są globalne
 
-``` c
+```c
 struct A {
     int value;
 };
@@ -23170,7 +23102,7 @@ nie zwykłym identyfikatorem o zakresie plikowym.
 
 ### 11.9. Skok `goto` do kodu używającego niezainicjalizowanego obiektu
 
-``` c
+```c
 void process(int error)
 {
     if (error) {
@@ -23193,7 +23125,7 @@ etykiety.
 W C trzeba dokładnie analizować przepływ sterowania, zakres i czas życia
 obiektów.
 
-------------------------------------------------------------------------
+---
 
 ## 12. Perspektywa embedded
 
@@ -23201,21 +23133,21 @@ obiektów.
 
 W firmware moduły zwykle odpowiadają za konkretne peryferia lub funkcje:
 
--   `gpio`;
--   `uart`;
--   `spi`;
--   `i2c`;
--   `adc`;
--   `timer`;
--   `flash`;
--   `watchdog`.
+- `gpio`;
+- `uart`;
+- `spi`;
+- `i2c`;
+- `adc`;
+- `timer`;
+- `flash`;
+- `watchdog`.
 
 Każdy moduł powinien ujawniać ograniczony interfejs publiczny, a
 wewnętrzne zmienne i funkcje pomocnicze pozostawiać prywatne.
 
 Przykład:
 
-``` c
+```c
 /* uart_driver.h */
 
 #ifndef UART_DRIVER_H
@@ -23230,7 +23162,7 @@ bool uart_write(const unsigned char *data, size_t length);
 #endif
 ```
 
-``` c
+```c
 /* uart_driver.c */
 
 #include "uart_driver.h"
@@ -23278,7 +23210,7 @@ automatycznie, że dostęp jest bezpieczny.
 
 Przykładowo:
 
-``` c
+```c
 static volatile unsigned int timer_ticks;
 ```
 
@@ -23306,56 +23238,60 @@ dostępna w innym MCU. Zakres C nie czyni kodu przenośnym sprzętowo.
 
 Dobre ograniczenie zakresu pomaga:
 
--   uniknąć przypadkowego zapisu do stanu sterownika;
--   zmniejszyć liczbę symboli eksportowanych przez firmware;
--   ograniczyć konflikty nazw podczas linkowania;
--   ułatwić testowanie modułów;
--   wymieniać implementację bez zmiany użytkowników API;
--   kontrolować dostęp do zasobów sprzętowych.
+- uniknąć przypadkowego zapisu do stanu sterownika;
+- zmniejszyć liczbę symboli eksportowanych przez firmware;
+- ograniczyć konflikty nazw podczas linkowania;
+- ułatwić testowanie modułów;
+- wymieniać implementację bez zmiany użytkowników API;
+- kontrolować dostęp do zasobów sprzętowych.
 
 W praktyce `static` na poziomie pliku jest jednym z podstawowych
 narzędzi enkapsulacji w klasycznym C.
 
-------------------------------------------------------------------------
+---
 
 ## 13. Standard C a implementacja i platforma
 
-  -----------------------------------------------------------------------------------------
-  Zagadnienie    Standard C       Kompilator/toolchain   Architektura/ABI   MCU/SDK/board
-  -------------- ---------------- ---------------------- ------------------ ---------------
-  Zakres blokowy Definiuje reguły Sprawdza poprawność i  Zwykle nie zmienia Nie zmienia
-                 widoczności      generuje diagnostykę   reguł zakresu      reguł języka
+---
 
-  Zakres plikowy Definiuje        Przetwarza jednostki   Nie określa        Nie zmienia
-                 widoczność do    translacji             widoczności nazw w reguł zakresu
-                 końca jednostki                         C                  
-                 translacji                                                 
+Zagadnienie Standard C Kompilator/toolchain Architektura/ABI MCU/SDK/board
 
-  Zakres         Definiuje zakres Sprawdza deklaracje    Może wpływać na    Nie zmienia
-  prototypu      nazw parametrów                         ABI funkcji, nie   zakresu
-                 prototypu                               na zakres nazw     
+---
 
-  Zakres funkcji Dotyczy etykiet  Implementuje `goto`    Określa sposób     Nie zmienia
-                 instrukcji       zgodnie z językiem     realizacji skoków  reguły
+Zakres blokowy Definiuje reguły Sprawdza poprawność i Zwykle nie zmienia Nie zmienia
+widoczności generuje diagnostykę reguł zakresu reguł języka
 
-  `static` na    Nadaje łączenie  Generuje symbole       Format symboli     Nie zmienia
-  poziomie pliku wewnętrzne       lokalne dla jednostki  zależy od          semantyki C
-                                  translacji             ABI/formatu        
-                                                         obiektowego        
+Zakres plikowy Definiuje Przetwarza jednostki Nie określa Nie zmienia
+widoczność do translacji widoczności nazw w reguł zakresu
+końca jednostki C  
+ translacji
 
-  `static` w     Statyczny czas   Rozmieszcza obiekt w   Określa            Startup code
-  bloku          przechowywania   odpowiedniej sekcji    reprezentację i    przygotowuje
-                 obiektu                                 dostęp             pamięć
+Zakres Definiuje zakres Sprawdza deklaracje Może wpływać na Nie zmienia
+prototypu nazw parametrów ABI funkcji, nie zakresu
+prototypu na zakres nazw
 
-  Nagłówki       Nie są osobnym   Preprocesor rozwija    Nie dotyczy        SDK dostarcza
-                 mechanizmem      dyrektywy              bezpośrednio       własne nagłówki
-                 zakresu; po                                                
-                 `#include` tekst                                           
-                 jest                                                       
-                 przetwarzany w                                             
-                 jednostce                                                  
-                 translacji                                                 
-  -----------------------------------------------------------------------------------------
+Zakres funkcji Dotyczy etykiet Implementuje `goto` Określa sposób Nie zmienia
+instrukcji zgodnie z językiem realizacji skoków reguły
+
+`static` na Nadaje łączenie Generuje symbole Format symboli Nie zmienia
+poziomie pliku wewnętrzne lokalne dla jednostki zależy od semantyki C
+translacji ABI/formatu  
+ obiektowego
+
+`static` w Statyczny czas Rozmieszcza obiekt w Określa Startup code
+bloku przechowywania odpowiedniej sekcji reprezentację i przygotowuje
+obiektu dostęp pamięć
+
+Nagłówki Nie są osobnym Preprocesor rozwija Nie dotyczy SDK dostarcza
+mechanizmem dyrektywy bezpośrednio własne nagłówki
+zakresu; po  
+ `#include` tekst  
+ jest  
+ przetwarzany w  
+ jednostce  
+ translacji
+
+---
 
 ### 13.1. Standard C
 
@@ -23382,7 +23318,7 @@ określa fizyczne połączenia. Te elementy wpływają na to, jakie nazwy są
 dostępne w projekcie i co oznaczają, ale nie zmieniają podstawowej
 semantyki zakresu C.
 
-------------------------------------------------------------------------
+---
 
 ## 14. Ćwiczenia
 
@@ -23390,7 +23326,7 @@ semantyki zakresu C.
 
 Dla każdego identyfikatora określ rodzaj zakresu:
 
-``` c
+```c
 int global_state;
 
 static int internal_state;
@@ -23413,7 +23349,7 @@ Wskaż zakres `global_state`, `internal_state`, `process`, `input`,
 
 ### Ćwiczenie 2 --- znajdź błąd zakresu
 
-``` c
+```c
 void process(void)
 {
     {
@@ -23431,7 +23367,7 @@ Wyjaśnij, dlaczego kod jest niepoprawny. Zmień deklarację tak, aby
 
 Przewidź wynik:
 
-``` c
+```c
 #include <stdio.h>
 
 int state = 1;
@@ -23456,13 +23392,13 @@ Wskaż, który obiekt jest używany w każdym wywołaniu `printf`.
 
 Wyjaśnij różnicę między:
 
-``` c
+```c
 int compare(int left, int right);
 ```
 
 a:
 
-``` c
+```c
 int compare(int, int);
 ```
 
@@ -23477,7 +23413,7 @@ dlaczego etykieta jest widoczna z różnych bloków tej samej funkcji.
 
 Porównaj:
 
-``` c
+```c
 static int file_counter;
 
 void process(void)
@@ -23498,7 +23434,7 @@ korzystał wyłącznie z publicznych funkcji.
 
 Wyjaśnij, dlaczego poniższy kod jest mylący:
 
-``` c
+```c
 typedef unsigned int counter_t;
 
 void process(void)
@@ -23514,15 +23450,15 @@ Zmień nazwę zmiennej, aby nie przesłaniała nazwy typu.
 
 Przejrzyj fragment własnego projektu C i znajdź:
 
--   nazwy przesłaniające inne identyfikatory;
--   zbyt ogólne nazwy publicznych funkcji;
--   niepotrzebnie eksportowane zmienne;
--   makra bez prefiksów modułu;
--   identyfikatory zaczynające się od podkreślenia.
+- nazwy przesłaniające inne identyfikatory;
+- zbyt ogólne nazwy publicznych funkcji;
+- niepotrzebnie eksportowane zmienne;
+- makra bez prefiksów modułu;
+- identyfikatory zaczynające się od podkreślenia.
 
 Zaproponuj spójny zestaw nazw po refaktoryzacji.
 
-------------------------------------------------------------------------
+---
 
 ## 15. Pytania kontrolne
 
@@ -23553,7 +23489,7 @@ Zaproponuj spójny zestaw nazw po refaktoryzacji.
     rozpoczynających się od podkreślenia?
 18. Jak zakres pomaga w projektowaniu sterowników i modułów firmware?
 
-------------------------------------------------------------------------
+---
 
 ## 16. Mini-projekt --- enkapsulowany moduł licznika zdarzeń
 
@@ -23569,9 +23505,9 @@ między zakresem plikowym, blokowym, łączeniem wewnętrznym i zewnętrznym.
 2.  Utwórz plik `event_counter.c`.
 3.  Utwórz plik `main.c`.
 4.  W pliku nagłówkowym umieść deklaracje publicznych funkcji:
-    -   `event_counter_reset`;
-    -   `event_counter_increment`;
-    -   `event_counter_get`.
+    - `event_counter_reset`;
+    - `event_counter_increment`;
+    - `event_counter_get`.
 5.  W pliku implementacji zadeklaruj licznik jako obiekt `static` na
     poziomie pliku.
 6.  Dodaj co najmniej jedną prywatną funkcję pomocniczą `static`.
@@ -23582,7 +23518,7 @@ między zakresem plikowym, blokowym, łączeniem wewnętrznym i zewnętrznym.
 
 ### Plik `event_counter.h`
 
-``` c
+```c
 #ifndef EVENT_COUNTER_H
 #define EVENT_COUNTER_H
 
@@ -23595,7 +23531,7 @@ void event_counter_increment(void);
 
 ### Plik `event_counter.c`
 
-``` c
+```c
 #include "event_counter.h"
 
 static unsigned int event_counter_value = 0U;
@@ -23623,7 +23559,7 @@ void event_counter_increment(void)
 
 ### Plik `main.c`
 
-``` c
+```c
 #include <stdio.h>
 
 #include "event_counter.h"
@@ -23644,7 +23580,7 @@ int main(void)
 
 Kompilacja:
 
-``` sh
+```sh
 gcc -std=c17 -Wall -Wextra -Wpedantic -Wconversion \
     -Wshadow -Wstrict-prototypes \
     main.c event_counter.c -o event_counter
@@ -23652,21 +23588,21 @@ gcc -std=c17 -Wall -Wextra -Wpedantic -Wconversion \
 
 Oczekiwany wynik:
 
-``` text
+```text
 Liczba zdarzen: 3
 ```
 
 ### Analiza projektu
 
--   `event_counter_value` ma zakres plikowy, statyczny czas
-    przechowywania i łączenie wewnętrzne.
--   `event_counter_clear_internal` ma zakres plikowy i łączenie
-    wewnętrzne.
--   Publiczne funkcje mają zakres plikowy i łączenie zewnętrzne.
--   Parametry i zmienne lokalne, jeśli zostaną dodane, będą miały zakres
-    blokowy.
--   `main` nie ma bezpośredniego dostępu do prywatnego stanu modułu.
--   Nagłówek deklaruje interfejs, a plik `.c` zawiera implementację.
+- `event_counter_value` ma zakres plikowy, statyczny czas
+  przechowywania i łączenie wewnętrzne.
+- `event_counter_clear_internal` ma zakres plikowy i łączenie
+  wewnętrzne.
+- Publiczne funkcje mają zakres plikowy i łączenie zewnętrzne.
+- Parametry i zmienne lokalne, jeśli zostaną dodane, będą miały zakres
+  blokowy.
+- `main` nie ma bezpośredniego dostępu do prywatnego stanu modułu.
+- Nagłówek deklaruje interfejs, a plik `.c` zawiera implementację.
 
 ### Zadania rozszerzające
 
@@ -23680,7 +23616,7 @@ Liczba zdarzen: 3
 6.  Włącz `-Wshadow` i celowo wprowadź przesłanianie nazwy, aby
     sprawdzić, czy kompilator zgłosi ostrzeżenie.
 
-------------------------------------------------------------------------
+---
 
 ## 17. Podsumowanie
 
@@ -23726,19 +23662,19 @@ rozróżnić widoczność nazwy od okresu istnienia obiektu.
 
 Po ukończeniu tej lekcji będziesz potrafić:
 
--   wyjaśnić, czym różnią się **czas życia obiektu** (*lifetime*) i
-    **zakres identyfikatora** (*scope*);
--   rozpoznać cztery kategorie czasu przechowywania obiektów w języku C:
-    `automatic`, `static`, `allocated` i `thread`;
--   określić, kiedy obiekt lokalny, globalny, lokalny `static` lub
-    obiekt zaalokowany dynamicznie przestaje istnieć;
--   zrozumieć, dlaczego zwrócenie adresu zwykłej zmiennej lokalnej
-    prowadzi do wiszącego wskaźnika;
--   poprawnie zarządzać pamięcią przy użyciu `malloc`, `calloc`,
-    `realloc` i `free`;
--   odróżnić gwarancje standardu C od typowych implementacji
-    wykorzystujących stos, stertę lub sekcje pamięci;
--   stosować te zasady przy projektowaniu bezpiecznego firmware.
+- wyjaśnić, czym różnią się **czas życia obiektu** (_lifetime_) i
+  **zakres identyfikatora** (_scope_);
+- rozpoznać cztery kategorie czasu przechowywania obiektów w języku C:
+  `automatic`, `static`, `allocated` i `thread`;
+- określić, kiedy obiekt lokalny, globalny, lokalny `static` lub
+  obiekt zaalokowany dynamicznie przestaje istnieć;
+- zrozumieć, dlaczego zwrócenie adresu zwykłej zmiennej lokalnej
+  prowadzi do wiszącego wskaźnika;
+- poprawnie zarządzać pamięcią przy użyciu `malloc`, `calloc`,
+  `realloc` i `free`;
+- odróżnić gwarancje standardu C od typowych implementacji
+  wykorzystujących stos, stertę lub sekcje pamięci;
+- stosować te zasady przy projektowaniu bezpiecznego firmware.
 
 ## 1. Obiekt, pamięć i czas życia -- podstawowe pojęcia
 
@@ -23747,12 +23683,12 @@ Po ukończeniu tej lekcji będziesz potrafić:
 W języku C **obiekt** to obszar pamięci, którego zawartość może
 reprezentować wartość. Obiektem może być między innymi:
 
--   zmienna lokalna,
--   zmienna globalna,
--   obiekt zadeklarowany z modyfikatorem `static`,
--   element tablicy,
--   pole struktury,
--   obiekt utworzony przez funkcję alokującą pamięć, np. `malloc`.
+- zmienna lokalna,
+- zmienna globalna,
+- obiekt zadeklarowany z modyfikatorem `static`,
+- element tablicy,
+- pole struktury,
+- obiekt utworzony przez funkcję alokującą pamięć, np. `malloc`.
 
 Nie należy utożsamiać obiektu wyłącznie ze zmienną nazwaną w kodzie.
 Pamięć zwrócona przez `malloc` również może przechowywać obiekt, mimo że
@@ -23760,7 +23696,7 @@ sam blok pamięci nie ma własnej nazwy identyfikatora.
 
 Przykład:
 
-``` c
+```c
 int global_counter;  /* obiekt o static storage duration */
 
 void process(void)
@@ -23779,14 +23715,14 @@ lub wskaźnik.
 
 W uproszczeniu:
 
--   obiekt o automatycznym czasie przechowywania zwykle istnieje od
-    wejścia w odpowiedni blok do opuszczenia tego bloku;
--   obiekt o statycznym czasie przechowywania istnieje przez cały czas
-    wykonania programu;
--   obiekt o zaalokowanym czasie przechowywania istnieje od udanej
-    alokacji do zwolnienia pamięci;
--   obiekt o wątkowym czasie przechowywania istnieje przez czas życia
-    odpowiedniego wątku.
+- obiekt o automatycznym czasie przechowywania zwykle istnieje od
+  wejścia w odpowiedni blok do opuszczenia tego bloku;
+- obiekt o statycznym czasie przechowywania istnieje przez cały czas
+  wykonania programu;
+- obiekt o zaalokowanym czasie przechowywania istnieje od udanej
+  alokacji do zwolnienia pamięci;
+- obiekt o wątkowym czasie przechowywania istnieje przez czas życia
+  odpowiedniego wątku.
 
 To rozróżnienie jest ważne: **wskaźnik może nadal zawierać adres, mimo
 że obiekt, na który wskazywał, już nie istnieje**. Samo posiadanie
@@ -23797,24 +23733,28 @@ adresu nie przedłuża czasu życia obiektu.
 Standard C definiuje kategorie czasu przechowywania, które określają
 czas istnienia obiektu. Współczesny C wyróżnia:
 
-  -----------------------------------------------------------------------
-  Kategoria               Typowy sposób           Kiedy kończy się czas
-                          utworzenia              życia?
-  ----------------------- ----------------------- -----------------------
-  `automatic`             zwykły obiekt lokalny   przy opuszczeniu bloku,
-                                                  w którym obiekt został
-                                                  zadeklarowany
+---
 
-  `static`                obiekt globalny lub     przez cały czas
-                          lokalny `static`        działania programu
+Kategoria Typowy sposób Kiedy kończy się czas
+utworzenia życia?
 
-  `allocated`             obiekt w pamięci        po zwolnieniu
-                          uzyskanej przez         zaalokowanej pamięci
-                          alokator                
+---
 
-  `thread`                obiekt zadeklarowany z  przy zakończeniu wątku
-                          `_Thread_local`         
-  -----------------------------------------------------------------------
+`automatic` zwykły obiekt lokalny przy opuszczeniu bloku,
+w którym obiekt został
+zadeklarowany
+
+`static` obiekt globalny lub przez cały czas
+lokalny `static` działania programu
+
+`allocated` obiekt w pamięci po zwolnieniu
+uzyskanej przez zaalokowanej pamięci
+alokator
+
+`thread` obiekt zadeklarowany z przy zakończeniu wątku
+`_Thread_local`
+
+---
 
 W materiałach dla początkujących najczęściej spotyka się trzy pierwsze
 kategorie. Czas przechowywania `thread` również jest częścią języka C i
@@ -23832,7 +23772,7 @@ każdy obiekt zaalokowany znajdował się na obszarze nazywanym stertą.
 Obiekt zadeklarowany wewnątrz bloku bez specyfikatora `static`, `extern`
 lub `_Thread_local` ma zwykle automatyczny czas przechowywania.
 
-``` c
+```c
 #include <stdio.h>
 
 void print_value(void)
@@ -23863,7 +23803,7 @@ zachowania programu.
 
 ### 2.2. Automatyczne obiekty w zagnieżdżonych blokach
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -23891,15 +23831,15 @@ ponieważ jego blok nie został jeszcze opuszczony.
 Warto zauważyć, że zakres i czas życia są ze sobą powiązane, ale nie są
 tym samym pojęciem:
 
--   **zakres** odpowiada na pytanie: gdzie identyfikator jest widoczny w
-    kodzie;
--   **czas życia** odpowiada na pytanie: kiedy istnieje sam obiekt.
+- **zakres** odpowiada na pytanie: gdzie identyfikator jest widoczny w
+  kodzie;
+- **czas życia** odpowiada na pytanie: kiedy istnieje sam obiekt.
 
 ### 2.3. Parametry funkcji
 
 Parametry funkcji również mają automatyczny czas przechowywania.
 
-``` c
+```c
 #include <stdio.h>
 
 void show_number(int number)
@@ -23924,7 +23864,7 @@ optymalizacji kompilatora.
 
 ### 2.4. Automatyczne obiekty nie są automatycznie inicjalizowane do zera
 
-``` c
+```c
 #include <stdio.h>
 
 int main(void)
@@ -23948,13 +23888,13 @@ określoną wartość.
 Najbezpieczniej inicjalizować obiekty w miejscu deklaracji, jeśli jest
 to możliwe:
 
-``` c
+```c
 int retry_count = 0;
 ```
 
 ### 2.5. Obiekty automatyczne i rekurencja
 
-``` c
+```c
 #include <stdio.h>
 
 void countdown(int value)
@@ -23988,7 +23928,7 @@ bywa ograniczony i ustalany w konfiguracji projektu.
 
 Obiekt zadeklarowany na poziomie pliku ma statyczny czas przechowywania.
 
-``` c
+```c
 #include <stdio.h>
 
 int system_status;  /* static storage duration */
@@ -24013,7 +23953,7 @@ wynikowego, a nie nazwa kategorii zdefiniowanej przez standard C.
 Słowo kluczowe `static` użyte przy deklaracji obiektu wewnątrz funkcji
 nadaje mu statyczny czas przechowywania.
 
-``` c
+```c
 #include <stdio.h>
 
 void count_calls(void)
@@ -24036,7 +23976,7 @@ int main(void)
 
 Wynik:
 
-``` text
+```text
 Wywolanie: 1
 Wywolanie: 2
 Wywolanie: 3
@@ -24044,11 +23984,11 @@ Wywolanie: 3
 
 `calls`:
 
--   ma zakres blokowy -- jego nazwa jest widoczna tylko wewnątrz
-    `count_calls`;
--   ma statyczny czas przechowywania -- obiekt istnieje przez cały czas
-    działania programu;
--   zachowuje wartość pomiędzy wywołaniami funkcji.
+- ma zakres blokowy -- jego nazwa jest widoczna tylko wewnątrz
+  `count_calls`;
+- ma statyczny czas przechowywania -- obiekt istnieje przez cały czas
+  działania programu;
+- zachowuje wartość pomiędzy wywołaniami funkcji.
 
 To jeden z najważniejszych przykładów pokazujących, że **zakres
 identyfikatora i czas życia obiektu to różne właściwości**.
@@ -24060,7 +24000,7 @@ rozpoczęciem wykonywania programu (w sensie modelu abstrakcyjnego
 języka). W C inicjalizator obiektu o statycznym czasie przechowywania
 musi spełniać wymagania dotyczące stałego wyrażenia inicjalizującego.
 
-``` c
+```c
 void example(void)
 {
     static int first_value = 10;
@@ -24081,7 +24021,7 @@ Na poziomie pliku `static` wpływa na **linkage** identyfikatora: funkcja
 lub obiekt ma wtedy zwykle linkage wewnętrzne, czyli jest dostępny tylko
 w obrębie danej jednostki translacji.
 
-``` c
+```c
 /* module.c */
 
 static unsigned int internal_counter;
@@ -24103,9 +24043,9 @@ również ma linkage wewnętrzne.
 
 Nie należy mylić dwóch zastosowań `static`:
 
--   wewnątrz funkcji: przede wszystkim zmienia czas przechowywania
-    obiektu na statyczny;
--   na poziomie pliku: wpływa na linkage identyfikatora.
+- wewnątrz funkcji: przede wszystkim zmienia czas przechowywania
+  obiektu na statyczny;
+- na poziomie pliku: wpływa na linkage identyfikatora.
 
 ## 4. Allocated storage duration -- pamięć alokowana dynamicznie
 
@@ -24116,17 +24056,17 @@ Program może wtedy poprosić środowisko wykonawcze o obszar pamięci.
 
 Standardowa biblioteka C udostępnia między innymi:
 
--   `malloc` -- alokuje blok pamięci o podanym rozmiarze;
--   `calloc` -- alokuje pamięć dla tablicy i ustawia wszystkie bity
-    przydzielonego obszaru na zero;
--   `realloc` -- zmienia rozmiar wcześniej zaalokowanego bloku;
--   `free` -- zwalnia blok pamięci.
+- `malloc` -- alokuje blok pamięci o podanym rozmiarze;
+- `calloc` -- alokuje pamięć dla tablicy i ustawia wszystkie bity
+  przydzielonego obszaru na zero;
+- `realloc` -- zmienia rozmiar wcześniej zaalokowanego bloku;
+- `free` -- zwalnia blok pamięci.
 
 Deklaracje znajdują się w nagłówku `<stdlib.h>`.
 
 ### 4.2. `malloc` -- alokacja pamięci
 
-``` c
+```c
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -24172,7 +24112,7 @@ nazwy typu.
 
 ### 4.3. `calloc`
 
-``` c
+```c
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -24202,7 +24142,7 @@ wartości każdego typu C, np. dowolnego wskaźnika.
 
 ### 4.4. `free` kończy czas życia obiektów w bloku
 
-``` c
+```c
 #include <stdlib.h>
 
 int main(void)
@@ -24236,7 +24176,7 @@ obiektu, na który wskaźnik wcześniej wskazywał.
 bezpośrednio nadpisywać jedynego wskaźnika wynikiem `realloc`, jeśli
 trzeba zachować możliwość zwolnienia starego bloku po niepowodzeniu.
 
-``` c
+```c
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -24281,13 +24221,13 @@ int main(void)
 
 Ważne reguły:
 
--   przy niepowodzeniu `realloc` dla niezerowego rozmiaru oryginalny
-    blok pozostaje zaalokowany;
--   po powodzeniu należy używać zwróconego wskaźnika;
--   wcześniejsze wskaźniki do wnętrza starego bloku nie powinny być
-    dalej używane po udanej realokacji;
--   należy kontrolować przepełnienie obliczenia
-    `new_count * sizeof *values`.
+- przy niepowodzeniu `realloc` dla niezerowego rozmiaru oryginalny
+  blok pozostaje zaalokowany;
+- po powodzeniu należy używać zwróconego wskaźnika;
+- wcześniejsze wskaźniki do wnętrza starego bloku nie powinny być
+  dalej używane po udanej realokacji;
+- należy kontrolować przepełnienie obliczenia
+  `new_count * sizeof *values`.
 
 Przykład powyżej zakłada, że mnożenie rozmiaru nie przepełnia `size_t`.
 W kodzie produkcyjnym rozmiary wejściowe powinny być walidowane przed
@@ -24299,7 +24239,7 @@ C11 wprowadził `_Thread_local`. Obiekt zadeklarowany z tym
 specyfikatorem ma osobną instancję dla każdego wątku, a jego czas życia
 jest związany z czasem życia danego wątku.
 
-``` c
+```c
 #include <threads.h>
 #include <stdio.h>
 
@@ -24349,27 +24289,31 @@ które nie muszą być tym samym co `_Thread_local`.
 
 Te trzy pojęcia opisują różne aspekty identyfikatorów i obiektów.
 
-  -----------------------------------------------------------------------
-  Pojęcie                 Na jakie pytanie        Przykład
-                          odpowiada?              
-  ----------------------- ----------------------- -----------------------
-  Scope (zakres)          Gdzie nazwa jest        nazwa lokalna wewnątrz
-                          widoczna?               funkcji
+---
 
-  Storage duration        Jak długo istnieje      `automatic`, `static`,
-                          obiekt?                 `allocated`, `thread`
+Pojęcie Na jakie pytanie Przykład
+odpowiada?
 
-  Linkage                 Czy deklaracje w        `static` na poziomie
-                          różnych                 pliku daje zwykle
-                          zakresach/jednostkach   linkage wewnętrzne
-                          translacji odnoszą się  
-                          do tego samego          
-                          identyfikatora?         
-  -----------------------------------------------------------------------
+---
+
+Scope (zakres) Gdzie nazwa jest nazwa lokalna wewnątrz
+widoczna? funkcji
+
+Storage duration Jak długo istnieje `automatic`, `static`,
+obiekt? `allocated`, `thread`
+
+Linkage Czy deklaracje w `static` na poziomie
+różnych pliku daje zwykle
+zakresach/jednostkach linkage wewnętrzne
+translacji odnoszą się  
+ do tego samego  
+ identyfikatora?
+
+---
 
 Przykład łączący zakres i czas przechowywania:
 
-``` c
+```c
 #include <stdio.h>
 
 void update(void)
@@ -24389,17 +24333,17 @@ int main(void)
 }
 ```
 
--   `state` ma zakres blokowy i statyczny czas przechowywania;
--   `temporary` ma zakres blokowy i automatyczny czas przechowywania;
--   obie nazwy są widoczne tylko wewnątrz `update`;
--   `state` zachowuje wartość między wywołaniami, a `temporary` jest
-    tworzony ponownie dla każdego wywołania.
+- `state` ma zakres blokowy i statyczny czas przechowywania;
+- `temporary` ma zakres blokowy i automatyczny czas przechowywania;
+- obie nazwy są widoczne tylko wewnątrz `update`;
+- `state` zachowuje wartość między wywołaniami, a `temporary` jest
+  tworzony ponownie dla każdego wywołania.
 
 ## 7. Kiedy obiekt przestaje istnieć?
 
 ### 7.1. Automatyczny obiekt
 
-``` c
+```c
 int *bad_pointer(void)
 {
     int local = 42;
@@ -24410,7 +24354,7 @@ int *bad_pointer(void)
 Po zakończeniu `bad_pointer` obiekt `local` przestaje istnieć. Zwrócony
 wskaźnik nie może być używany do odczytu ani zapisu dawnego obiektu.
 
-To klasyczny przykład **wiszącego wskaźnika** (*dangling pointer*).
+To klasyczny przykład **wiszącego wskaźnika** (_dangling pointer_).
 
 Nie naprawia problemu fakt, że w danym uruchomieniu „wartość nadal
 wygląda poprawnie". Pamięć może zostać użyta przez kolejne wywołania
@@ -24422,7 +24366,7 @@ momencie.
 **Alternatywa A -- przekazanie wskaźnika do obiektu należącego do
 wywołującego:**
 
-``` c
+```c
 #include <stdbool.h>
 
 bool make_value(int *output)
@@ -24449,7 +24393,7 @@ int main(void)
 
 **Alternatywa B -- obiekt o statycznym czasie przechowywania:**
 
-``` c
+```c
 int *get_value(void)
 {
     static int value = 42;
@@ -24463,7 +24407,7 @@ dostępie i utrudniać testowanie.
 
 **Alternatywa C -- alokacja dynamiczna:**
 
-``` c
+```c
 #include <stdlib.h>
 
 int *create_value(void)
@@ -24480,7 +24424,7 @@ int *create_value(void)
 
 Wywołujący przejmuje odpowiedzialność za zwolnienie pamięci:
 
-``` c
+```c
 int *value = create_value();
 
 if (value == NULL) {
@@ -24498,7 +24442,7 @@ chęci „obejścia" kończącego się czasu życia zmiennej lokalnej.
 
 ### 7.3. Wskaźnik do elementu tablicy lokalnej
 
-``` c
+```c
 int *invalid_element(void)
 {
     int samples[4] = { 10, 20, 30, 40 };
@@ -24512,7 +24456,7 @@ pojedynczej zmiennej lokalnej.
 
 ### 7.4. Wskaźnik po `free`
 
-``` c
+```c
 int *data = malloc(sizeof *data);
 
 if (data != NULL) {
@@ -24530,7 +24474,7 @@ wskaźnikowej.
 
 Nie unieważnia ono innych kopii adresu:
 
-``` c
+```c
 int *first = malloc(sizeof *first);
 
 if (first != NULL) {
@@ -24549,7 +24493,7 @@ Po zwolnieniu bloku również `second` nie może być dereferencjonowany.
 
 ### 8.1. Użycie po zwolnieniu (use-after-free)
 
-``` c
+```c
 int *value = malloc(sizeof *value);
 
 if (value != NULL) {
@@ -24563,7 +24507,7 @@ if (value != NULL) {
 
 ### 8.2. Podwójne zwolnienie (double free)
 
-``` c
+```c
 int *value = malloc(sizeof *value);
 
 if (value != NULL) {
@@ -24574,7 +24518,7 @@ if (value != NULL) {
 
 ### 8.3. Wyciek pamięci (memory leak)
 
-``` c
+```c
 void leak_memory(void)
 {
     int *value = malloc(sizeof *value);
@@ -24595,7 +24539,7 @@ systemie długo działającym może to stopniowo wyczerpać zasoby.
 
 ### 8.4. Zwrócenie wskaźnika do lokalnej tablicy
 
-``` c
+```c
 char *get_message(void)
 {
     char message[] = "Hello";
@@ -24609,7 +24553,7 @@ własności i współbieżności.
 
 ### 8.5. Utrata wskaźnika przy `realloc`
 
-``` c
+```c
 /* Ryzykowny wzorzec: */
 values = realloc(values, new_size);
 ```
@@ -24629,16 +24573,16 @@ Zakres nazwy pozostaje blokowy. Zmienia się czas przechowywania obiektu.
 
 W firmware często spotyka się następujące wzorce:
 
--   globalne obiekty przechowujące stan sterownika;
--   lokalne zmienne automatyczne używane podczas obsługi funkcji;
--   lokalne `static` zachowujące stan między wywołaniami;
--   bufory o stałym rozmiarze, których czas życia obejmuje cały moduł;
--   bufory przydzielane dynamicznie -- jeśli projekt dopuszcza alokację
-    dynamiczną.
+- globalne obiekty przechowujące stan sterownika;
+- lokalne zmienne automatyczne używane podczas obsługi funkcji;
+- lokalne `static` zachowujące stan między wywołaniami;
+- bufory o stałym rozmiarze, których czas życia obejmuje cały moduł;
+- bufory przydzielane dynamicznie -- jeśli projekt dopuszcza alokację
+  dynamiczną.
 
 Przykład modułu sterownika z prywatnym stanem:
 
-``` c
+```c
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -24671,7 +24615,7 @@ nagłówek zapewniający deklarację `NULL`; można też użyć jawnego
 sprawdzenia wskaźnika zgodnego z przyjętym stylem projektu. Wersja
 kompletna:
 
-``` c
+```c
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -24708,12 +24652,12 @@ Moduł udostępnia operacje, a nie bezpośredni dostęp do swojej zmiennej.
 W systemach embedded dynamiczna alokacja może być niepożądana z kilku
 powodów:
 
--   ograniczona ilość RAM;
--   fragmentacja sterty;
--   nieprzewidywalny lub zmienny czas wykonania alokatora;
--   trudniejsza analiza najgorszego przypadku;
--   ryzyko wycieków i błędów własności;
--   brak odpowiedniej implementacji alokatora w danym środowisku.
+- ograniczona ilość RAM;
+- fragmentacja sterty;
+- nieprzewidywalny lub zmienny czas wykonania alokatora;
+- trudniejsza analiza najgorszego przypadku;
+- ryzyko wycieków i błędów własności;
+- brak odpowiedniej implementacji alokatora w danym środowisku.
 
 Nie oznacza to, że `malloc` jest zawsze zakazane. W niektórych systemach
 RTOS lub urządzeniach z większą ilością pamięci alokacja dynamiczna jest
@@ -24722,7 +24666,7 @@ czasowych.
 
 ### 9.3. Bufory statyczne jako alternatywa
 
-``` c
+```c
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -24772,7 +24716,7 @@ reguły czasu życia z samego standardu C.
 W RTOS każde zadanie często otrzymuje własny stos. Duże lokalne tablice
 i głęboka rekurencja mogą zużyć znaczną część stosu zadania.
 
-``` c
+```c
 void process_packet(void)
 {
     uint8_t temporary_buffer[1024];
@@ -24801,49 +24745,53 @@ kompilatora/SDK.
 
 ## 10. Standard C a implementacja platformy
 
-  -----------------------------------------------------------------------
-  Warstwa                 Co należy do tej        Przykładowe pytanie
-                          warstwy?                
-  ----------------------- ----------------------- -----------------------
-  C standard              kategorie czasu         Kiedy obiekt
-                          przechowywania, reguły  automatyczny przestaje
-                          czasu życia, semantyka  istnieć?
-                          `malloc` i `free`       
+---
 
-  Compiler/toolchain      optymalizacja, układ    Do której sekcji trafi
-                          sekcji, linker script,  obiekt globalny?
-                          implementacja alokatora 
+Warstwa Co należy do tej Przykładowe pytanie
+warstwy?
 
-  Architecture / ABI      rejestry, konwencja     Jak przekazywany jest
-                          wywołań, organizacja    parametr funkcji?
-                          stosu, wyrównanie       
+---
 
-  MCU vendor              mapa pamięci, pamięć    Który obszar RAM jest
-                          SRAM/Flash, dostępność  dostępny dla DMA?
-                          regionów                
+C standard kategorie czasu Kiedy obiekt
+przechowywania, reguły automatyczny przestaje
+czasu życia, semantyka istnieć?
+`malloc` i `free`
 
-  SDK/HAL/RTOS            API zadań, bufory,      Jak przydzielić stos
-                          alokatory RTOS,         zadania?
-                          synchronizacja          
+Compiler/toolchain optymalizacja, układ Do której sekcji trafi
+sekcji, linker script, obiekt globalny?
+implementacja alokatora
 
-  Board                   fizyczna pamięć i       Ile RAM faktycznie
-                          połączenia konkretnej   znajduje się na płytce?
-                          płytki                  
-  -----------------------------------------------------------------------
+Architecture / ABI rejestry, konwencja Jak przekazywany jest
+wywołań, organizacja parametr funkcji?
+stosu, wyrównanie
+
+MCU vendor mapa pamięci, pamięć Który obszar RAM jest
+SRAM/Flash, dostępność dostępny dla DMA?
+regionów
+
+SDK/HAL/RTOS API zadań, bufory, Jak przydzielić stos
+alokatory RTOS, zadania?
+synchronizacja
+
+Board fizyczna pamięć i Ile RAM faktycznie
+połączenia konkretnej znajduje się na płytce?
+płytki
+
+---
 
 ### 10.1. Czego standard C nie obiecuje?
 
 Standard C nie gwarantuje, że:
 
--   wszystkie obiekty automatyczne są przechowywane na stosie;
--   obiekty dynamiczne są przechowywane na obszarze nazywanym stertą;
--   alokacja dynamiczna zawsze się powiedzie;
--   `malloc` ma stały czas wykonania;
--   lokalny `static` jest automatycznie bezpieczny w środowisku
-    wielowątkowym;
--   obiekt przekazany do DMA pozostanie poprawny po zakończeniu jego
-    czasu życia;
--   zmienna `volatile` zapewnia synchronizację między wątkami.
+- wszystkie obiekty automatyczne są przechowywane na stosie;
+- obiekty dynamiczne są przechowywane na obszarze nazywanym stertą;
+- alokacja dynamiczna zawsze się powiedzie;
+- `malloc` ma stały czas wykonania;
+- lokalny `static` jest automatycznie bezpieczny w środowisku
+  wielowątkowym;
+- obiekt przekazany do DMA pozostanie poprawny po zakończeniu jego
+  czasu życia;
+- zmienna `volatile` zapewnia synchronizację między wątkami.
 
 Takie właściwości trzeba sprawdzić w dokumentacji kompilatora, ABI, MCU,
 RTOS i konkretnej płytki.
@@ -24875,7 +24823,7 @@ RTOS i konkretnej płytki.
 
 Określ kategorię czasu przechowywania każdego obiektu:
 
-``` c
+```c
 int global_value;
 
 void example(void)
@@ -24899,7 +24847,7 @@ funkcją, mimo że sam obiekt istnieje przez cały czas działania programu.
 
 Popraw funkcję:
 
-``` c
+```c
 int *get_number(void)
 {
     int number = 25;
@@ -24914,7 +24862,7 @@ odpowiedzialności za pamięć.
 
 Przeanalizuj:
 
-``` c
+```c
 int *data = malloc(10 * sizeof *data);
 
 if (data == NULL) {
@@ -24950,7 +24898,7 @@ rejestrów konkretnego MCU.
 Dla każdego obiektu w poniższym kodzie opisz zakres, czas przechowywania
 i moment zakończenia czasu życia:
 
-``` c
+```c
 static int module_state;
 
 void process(int input)
@@ -24997,18 +24945,18 @@ void process(int input)
 
 Zaprojektuj mały moduł przechowujący próbki pomiarowe. Moduł ma:
 
--   przechowywać maksymalnie 16 próbek typu `uint16_t`;
--   nie używać dynamicznej alokacji;
--   zachowywać dane pomiędzy wywołaniami funkcji;
--   udostępniać funkcję dodania próbki;
--   udostępniać funkcję odczytu próbki po indeksie;
--   nie ujawniać bezpośrednio wewnętrznego bufora.
+- przechowywać maksymalnie 16 próbek typu `uint16_t`;
+- nie używać dynamicznej alokacji;
+- zachowywać dane pomiędzy wywołaniami funkcji;
+- udostępniać funkcję dodania próbki;
+- udostępniać funkcję odczytu próbki po indeksie;
+- nie ujawniać bezpośrednio wewnętrznego bufora.
 
 ### Przykładowa implementacja
 
 Plik `sample_buffer.h`:
 
-``` c
+```c
 #ifndef SAMPLE_BUFFER_H
 #define SAMPLE_BUFFER_H
 
@@ -25028,7 +24976,7 @@ size_t sample_buffer_count(void);
 
 Plik `sample_buffer.c`:
 
-``` c
+```c
 #include "sample_buffer.h"
 
 static uint16_t samples[SAMPLE_BUFFER_CAPACITY];
@@ -25069,7 +25017,7 @@ size_t sample_buffer_count(void)
 
 Plik `main.c`:
 
-``` c
+```c
 #include <stdio.h>
 #include "sample_buffer.h"
 
@@ -25097,21 +25045,21 @@ int main(void)
 
 Kompilacja przykładowa z GCC:
 
-``` sh
+```sh
 gcc -std=c11 -Wall -Wextra -Wpedantic -Wconversion \
     main.c sample_buffer.c -o sample_buffer
 ```
 
 ### Co należy przeanalizować?
 
--   `samples` ma statyczny czas przechowywania i linkage wewnętrzne;
--   `sample_count` ma statyczny czas przechowywania i linkage
-    wewnętrzne;
--   parametry funkcji i lokalne zmienne mają automatyczny czas
-    przechowywania;
--   moduł nie przekazuje na zewnątrz wskaźnika do swojego wewnętrznego
-    bufora;
--   pamięć jest przewidywalna i nie wymaga alokatora.
+- `samples` ma statyczny czas przechowywania i linkage wewnętrzne;
+- `sample_count` ma statyczny czas przechowywania i linkage
+  wewnętrzne;
+- parametry funkcji i lokalne zmienne mają automatyczny czas
+  przechowywania;
+- moduł nie przekazuje na zewnątrz wskaźnika do swojego wewnętrznego
+  bufora;
+- pamięć jest przewidywalna i nie wymaga alokatora.
 
 W wersji produkcyjnej trzeba jeszcze określić zachowanie przy
 równoczesnym dostępie z wielu zadań lub z ISR. Samo użycie obiektów
@@ -25119,23 +25067,23 @@ statycznych nie zapewnia synchronizacji.
 
 ## 15. Podsumowanie
 
--   **Storage duration** opisuje czas przechowywania obiektu.
--   **Lifetime** opisuje okres, w którym obiekt istnieje.
--   **Scope** określa, gdzie widoczna jest nazwa.
--   Zwykłe zmienne lokalne i parametry funkcji mają zazwyczaj
-    automatyczny czas przechowywania.
--   Obiekty globalne i lokalne `static` mają statyczny czas
-    przechowywania.
--   Pamięć uzyskana przez `malloc` ma zaalokowany czas przechowywania i
-    musi być odpowiednio zwolniona.
--   `_Thread_local` zapewnia osobną instancję obiektu dla każdego wątku.
--   Wskaźnik nie przedłuża czasu życia obiektu.
--   Zwracanie adresu zwykłej zmiennej lokalnej jest błędem.
--   Po `free` nie wolno korzystać z obiektów z danego bloku.
--   W embedded czas życia buforów jest szczególnie ważny przy DMA, RTOS,
-    ISR i komunikacji między modułami.
--   Stos, sterta i sekcje pamięci są szczegółami implementacji, które
-    należy weryfikować w dokumentacji toolchaina i platformy.
+- **Storage duration** opisuje czas przechowywania obiektu.
+- **Lifetime** opisuje okres, w którym obiekt istnieje.
+- **Scope** określa, gdzie widoczna jest nazwa.
+- Zwykłe zmienne lokalne i parametry funkcji mają zazwyczaj
+  automatyczny czas przechowywania.
+- Obiekty globalne i lokalne `static` mają statyczny czas
+  przechowywania.
+- Pamięć uzyskana przez `malloc` ma zaalokowany czas przechowywania i
+  musi być odpowiednio zwolniona.
+- `_Thread_local` zapewnia osobną instancję obiektu dla każdego wątku.
+- Wskaźnik nie przedłuża czasu życia obiektu.
+- Zwracanie adresu zwykłej zmiennej lokalnej jest błędem.
+- Po `free` nie wolno korzystać z obiektów z danego bloku.
+- W embedded czas życia buforów jest szczególnie ważny przy DMA, RTOS,
+  ISR i komunikacji między modułami.
+- Stos, sterta i sekcje pamięci są szczegółami implementacji, które
+  należy weryfikować w dokumentacji toolchaina i platformy.
 
 **Najważniejsza zasada:** zanim przekażesz wskaźnik do innej funkcji,
 zadania, sterownika lub kontrolera DMA, ustal, kto jest właścicielem

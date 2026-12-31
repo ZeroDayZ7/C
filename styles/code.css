@@ -1,0 +1,15 @@
+/* Code block defaults. Goldmark preserves the declared language class. */
+pre, code, kbd, samp { font-family: "Cascadia Code", "DejaVu Sans Mono", Consolas, monospace; }
+code { font-size: .88em; }
+pre {
+  padding: .9em 1em;
+  border: 1px solid #dbe3e8;
+  border-radius: 4px;
+  background: #f5f7f8;
+  color: #20252b;
+  font-size: 8.5pt;
+  line-height: 1.45;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

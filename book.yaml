@@ -1,0 +1,12 @@
+title: "C"
+language: pl-PL
+theme: technical
+styles:
+  - styles/code.css
+source:
+  chapters:
+    - title: "C"
+      directory: "chapters"
+output:
+  directory: output
+  filename: "c.pdf"
