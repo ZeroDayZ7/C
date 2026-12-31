@@ -1,6 +1,6 @@
 ![Okładka książki](./cover.png)
 
-<div style="page-break-after: always;"></div>
+<div class="page"></div>
 
 # Kolejność realizacji materiałów
 
