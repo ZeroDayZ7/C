@@ -1,4 +1,4 @@
-![Okładka książki](./cover.png)
+![Okładka książki](./assets/images//covers/cover.png)
 
 <div class="page"></div>
 

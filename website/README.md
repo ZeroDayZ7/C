@@ -6,7 +6,7 @@ Statyczny landing page zbudowany w HTML, CSS i JavaScript — bez frameworków i
 
 Otwórz `index.html` w przeglądarce. Strona korzysta z istniejących materiałów w katalogu głównym repozytorium:
 
-- `../cover.png` — okładka;
+- `../assets/images/cover/cover.png` — okładka;
 - `../Schemat kompilacji programu w C.png` — schemat kompilacji;
 - `../c-embedded.pdf` — książka do pobrania.
 
