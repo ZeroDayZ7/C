@@ -32,8 +32,8 @@ jobs:
           echo "Validating source files..."
 
           test -s website/index.html
-          test -d website/css
-          test -d website/js
+          test -s website/css/style.css
+          test -s website/js/main.js
           test -d website/assets
           test -s assets/images/covers/cover.png
           test -s assets/images/diagrams/schemat-kompilacji-programu-w-c.png
@@ -47,43 +47,19 @@ jobs:
           cp website/index.html _site/index.html
           cp -R website/css website/js website/assets _site/
 
-          cp assets/images/covers/cover.png _site/cover.png
-          cp assets/images/diagrams/schemat-kompilacji-programu-w-c.png \
-            _site/schemat-kompilacji-programu-w-c.png
+          mkdir -p _site/assets/images
+
+          cp -R assets/images/. _site/assets/images/
 
           cp c-embedded.pdf _site/c-embedded.pdf
-
-          echo "Updating asset paths..."
-
-          python3 - <<'PY'
-          from pathlib import Path
-
-          page = Path("_site/index.html")
-          html = page.read_text(encoding="utf-8")
-
-          replacements = {
-              "../c-embedded.pdf": "c-embedded.pdf",
-              "../assets/images/covers/cover.png": "cover.png",
-              "../assets/images/diagrams/schemat-kompilacji-programu-w-c.png":
-                  "schemat-kompilacji-programu-w-c.png",
-          }
-
-          for old, new in replacements.items():
-              if old not in html:
-                  raise SystemExit(
-                      f"Expected asset reference was not found in website/index.html: {old}"
-                  )
-
-              html = html.replace(old, new)
-
-          page.write_text(html, encoding="utf-8")
-          PY
 
           echo "Validating generated site..."
 
           test -s _site/index.html
-          test -s _site/cover.png
-          test -s _site/schemat-kompilacji-programu-w-c.png
+          test -s _site/css/style.css
+          test -s _site/js/main.js
+          test -s _site/assets/images/covers/cover.png
+          test -s _site/assets/images/diagrams/schemat-kompilacji-programu-w-c.png
           test -s _site/c-embedded.pdf
 
           echo "Build completed successfully."
