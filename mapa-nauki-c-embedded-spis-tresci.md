@@ -47,8 +47,6 @@ Każdy przyszły plik powinien – odpowiednio do tematu – zawierać:
 
 Nie należy przedstawiać przykładu dla jednego mikrokontrolera jako uniwersalnej reguły dla całego embedded.
 
----
-
 ## Docelowy rezultat nauki
 
 Po przejściu głównej ścieżki powinieneś umieć:
@@ -286,7 +284,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Rzutowanie.
 - Priorytet i łączność operatorów.
 
-### 4.5. Operacje bitowe `[ISTNIEJE]`
+### 4.5. Operacje bitowe
 
 - System binarny.
 - AND, OR, XOR, NOT.
@@ -388,7 +386,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 
 ## 7. Tablice, tekst i bufory
 
-### 7.1. Tablice `[ISTNIEJE]`
+### 7.1. Tablice
 
 - Deklaracja tablic.
 - Inicjalizacja.
@@ -402,7 +400,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - `sizeof` tablicy.
 - Tablica a wskaźnik.
 
-### 7.2. Tablice znaków i tekst `[ISTNIEJE]`
+### 7.2. Tablice znaków i tekst
 
 - Typ `char`.
 - Łańcuchy zakończone `'\0'`.
@@ -418,7 +416,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - UTF-8 i bajty.
 - Tekst a surowe dane binarne.
 
-### 7.3. Bufory `[ISTNIEJE]`
+### 7.3. Bufory
 
 - Bufor wejściowy i wyjściowy.
 - Bufory stałej wielkości.
@@ -449,7 +447,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 
 ## 8. Wskaźniki i pamięć
 
-### 8.1. Wskaźniki – fundamenty `[ISTNIEJE]`
+### 8.1. Wskaźniki – fundamenty
 
 - Adres obiektu.
 - Operator `&`.
@@ -463,7 +461,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Wskaźnik stały.
 - Wskaźnik do stałego obiektu.
 
-### 8.2. Arytmetyka wskaźników `[ISTNIEJE]`
+### 8.2. Arytmetyka wskaźników
 
 - Zależność przesunięcia od typu.
 - Wskaźniki i tablice.
@@ -475,7 +473,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Wskaźniki do różnych typów.
 - `uintptr_t` i adresy.
 
-### 8.3. Wskaźniki zaawansowane `[ISTNIEJE]`
+### 8.3. Wskaźniki zaawansowane
 
 - Wskaźnik do wskaźnika.
 - `void *`.
@@ -488,7 +486,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Wskaźniki generyczne.
 - Callbacki z `void *context`.
 
-### 8.4. Pamięć dynamiczna `[ISTNIEJE]`
+### 8.4. Pamięć dynamiczna
 
 - `malloc`.
 - `calloc`.
@@ -504,7 +502,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Wzorce zarządzania pamięcią.
 - Dlaczego dynamiczna alokacja jest ograniczana w embedded?
 
-### 8.5. Model pamięci programu `[ISTNIEJE]`
+### 8.5. Model pamięci programu
 
 - Flash / pamięć programu.
 - RAM.
@@ -537,7 +535,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 
 ## 9. Struktury, enum, typedef i union
 
-### 9.1. Struktury `[ISTNIEJE]`
+### 9.1. Struktury
 
 - Definicja `struct`.
 - Tworzenie obiektów.
@@ -552,7 +550,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Struktury jako interfejs danych.
 - `const struct *`.
 
-### 9.2. Układ struktury `[ISTNIEJE]`
+### 9.2. Układ struktury
 
 - `sizeof(struct)`.
 - Padding.
@@ -566,7 +564,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - `_Static_assert`.
 - Kontrola layoutu.
 
-### 9.3. Typy wyliczeniowe `[ISTNIEJE]`
+### 9.3. Typy wyliczeniowe
 
 - `enum`.
 - Wartości automatyczne.
@@ -578,7 +576,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Ograniczenia enum w protokołach.
 - Walidacja wartości pochodzącej z zewnątrz.
 
-### 9.4. `typedef` `[ISTNIEJE]`
+### 9.4. `typedef`
 
 - Alias typu.
 - `typedef struct`.
@@ -588,7 +586,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Kiedy `typedef` pomaga, a kiedy przeszkadza?
 - Typy z `<stdint.h>`.
 
-### 9.5. Unie `[ISTNIEJE]`
+### 9.5. Unie
 
 - `union`.
 - Wspólny obszar pamięci.
@@ -614,7 +612,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 
 ## 10. Preprocesor, nagłówki i moduły
 
-### 10.1. Preprocesor `[ISTNIEJE]`
+### 10.1. Preprocesor
 
 - Etapy przetwarzania.
 - `#include`.
@@ -630,7 +628,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Predefined macros.
 - Makra zależne od kompilatora.
 
-### 10.2. Makra `[ISTNIEJE]`
+### 10.2. Makra
 
 - Makra obiektowe.
 - Makra funkcyjne.
@@ -644,7 +642,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Makra do rejestrów.
 - Dlaczego funkcja `static inline` bywa lepsza?
 
-### 10.3. Pliki `.h` i `.c` `[ISTNIEJE]`
+### 10.3. Pliki `.h` i `.c`
 
 - Rola nagłówka.
 - Rola pliku źródłowego.
@@ -657,7 +655,7 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Minimalizowanie include.
 - Samowystarczalne nagłówki.
 
-### 10.4. Linkage i symbole `[ISTNIEJE]`
+### 10.4. Linkage i symbole
 
 - `extern`.
 - `static`.
@@ -683,13 +681,11 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Moduły aplikacyjne.
 - Unikanie cyklicznych zależności.
 
----
-
 # CZĘŚĆ II – C na poziomie zaawansowanym
 
 ## 11. Kompilacja, asembler i linker
 
-### 11.1. Pełny proces budowania `[ROZWINĄĆ]`
+### 11.1. Pełny proces budowania
 
 - Preprocessing.
 - Kompilacja do kodu pośredniego.
@@ -1002,8 +998,6 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Testowanie kodu zależnego od hardware.
 - Testy deterministyczne.
 
----
-
 # CZĘŚĆ III – Architektura komputera i elektronika dla programisty
 
 ## 16. Systemy liczbowe i cyfrowa reprezentacja danych
@@ -1202,8 +1196,6 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Dokumentacja bootloadera.
 - Dokumentacja SDK/HAL.
 - Weryfikacja rewizji układu.
-
----
 
 # CZĘŚĆ IV – Embedded C i bare-metal
 
@@ -1635,8 +1627,6 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Własność bufora.
 - Unikanie modyfikacji podczas transferu.
 
----
-
 # CZĘŚĆ V – Komunikacja i interfejsy sprzętowe
 
 ## 30. UART i USART
@@ -1850,8 +1840,6 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - MIPI – przegląd.
 - SWD/JTAG jako interfejsy debugowania.
 
----
-
 # CZĘŚĆ VI – Architektura firmware i projektowanie urządzeń
 
 ## 35. Architektura aplikacji embedded
@@ -2053,8 +2041,6 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Secure update.
 - Zarządzanie wersją.
 
----
-
 # CZĘŚĆ VII – RTOS i systemy czasu rzeczywistego
 
 ## 40. Wprowadzenie do RTOS
@@ -2202,8 +2188,6 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Porównanie RTOS.
 - Portowanie aplikacji.
 - POSIX w embedded.
-
----
 
 # CZĘŚĆ VIII – ARM Cortex-M i platformy sprzętowe
 
@@ -2366,8 +2350,6 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Embedded RISC-V MCU.
 - Debugowanie.
 
----
-
 # CZĘŚĆ IX – Komunikacja sieciowa i IoT
 
 ## 46. Podstawy sieci dla embedded
@@ -2460,8 +2442,6 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Uwierzytelnianie.
 - Autoryzacja.
 - Zarządzanie tożsamością urządzenia.
-
----
 
 # CZĘŚĆ X – Bezpieczeństwo, niezawodność i jakość firmware
 
@@ -2590,8 +2570,6 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Safety vs security.
 - Traceability.
 
----
-
 # CZĘŚĆ XI – Optymalizacja i wydajność
 
 ## 51. Optymalizacja kodu C
@@ -2682,8 +2660,6 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Interrupt rate.
 - Rozmiar ramki.
 - Narzut protokołu.
-
----
 
 # CZĘŚĆ XII – Narzędzia, workflow i profesjonalny proces wytwarzania
 
@@ -2823,8 +2799,6 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Automatyczne pomiary.
 - Raport z testów.
 
----
-
 # CZĘŚĆ XIII – Projekty praktyczne i laboratoria
 
 > Projekty powinny rosnąć stopniowo. Każdy projekt warto realizować w osobnym repozytorium lub katalogu, z README, schematem połączeń, opisem testów i listą znanych ograniczeń.
@@ -2936,8 +2910,6 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Przetestuj odzyskiwanie po błędzie komunikacji.
 - Zbuduj firmware dla dwóch konfiguracji sprzętowych.
 
----
-
 # CZĘŚĆ XIV – Tematy specjalistyczne i dalszy rozwój
 
 ## 60. DSP i przetwarzanie sygnałów
@@ -3031,8 +3003,6 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - Dokumentacja techniczna.
 - Zarządzanie konfiguracją.
 
----
-
 # CZĘŚĆ XV – Słownik, ściągi i materiały referencyjne
 
 ## 66. Słownik pojęć C
@@ -3114,8 +3084,6 @@ Po przejściu głównej ścieżki powinieneś umieć:
 - CERT C.
 - MISRA C.
 - Dokumentacja narzędzi debug.
-
----
 
 # **1.1. Czym jest język C?**
 

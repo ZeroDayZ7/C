@@ -1,0 +1,10 @@
+# CMDR PDF Connection
+# Kolejność plików określa kolejność dokumentów w wynikowym PDF.
+
+extension: pdf
+
+output: combined.pdf
+
+files:
+  - "00"
+  - "01"
