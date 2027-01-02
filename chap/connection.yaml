@@ -6,5 +6,8 @@ extension: pdf
 output: combined.pdf
 
 files:
-  - "00"
-  - "01"
+  - "00-01"
+  - "02"
+  - "03"
+  - "04"
+  - "05"
